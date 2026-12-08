@@ -7,41 +7,41 @@
   <meta name="description" content="Yang Li — full-stack software engineer in Los Angeles. Scalable cloud systems, AWS, Java, Python, React." />
   <meta name="theme-color" content="#05060a" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2305060a'/><text x='50' y='68' font-size='58' text-anchor='middle' fill='%237cf9ff' font-family='monospace' font-weight='700'>Y</text></svg>" />
-  <link rel="alternate" hreflang="en" href="?lang=en" />
-  <link rel="alternate" hreflang="zh-CN" href="?lang=zh" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Space+Grotesk:wght@400;500;700&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=5" />
+  <link rel="canonical" href="https://markyangl.github.io/personal-site/" />
+  <link rel="alternate" hreflang="en" href="https://markyangl.github.io/personal-site/?lang=en" />
+  <link rel="alternate" hreflang="zh-CN" href="https://markyangl.github.io/personal-site/?lang=zh" />
+
+  <!-- Share preview (WeChat / LinkedIn / X / Slack …) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://markyangl.github.io/personal-site/" />
+  <meta property="og:title" content="Yang Li · Full-Stack Software Engineer" />
+  <meta property="og:description" content="Full-stack software engineer in Los Angeles. 4 years building scalable cloud systems — AWS, Java, Python, React." />
+  <meta property="og:image" content="https://markyangl.github.io/personal-site/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Yang Li · Full-Stack Software Engineer" />
+  <meta name="twitter:description" content="Full-stack software engineer in Los Angeles. 4 years building scalable cloud systems." />
+  <meta name="twitter:image" content="https://markyangl.github.io/personal-site/og.png" />
+
+  <link rel="preload" href="fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="style.css?v=6" />
 </head>
 <body>
-  <!-- loader -->
-  <div id="loader">
-    <div class="loader-inner">
-      <div class="loader-count"><span id="loader-num">0</span>%</div>
-      <div class="loader-bar"><i id="loader-fill"></i></div>
-      <div class="loader-log" id="loader-log"></div>
-    </div>
-  </div>
-
   <canvas id="bg"></canvas>
-  <div class="noise"></div>
-  <div class="cursor" id="cursor"></div>
-  <div class="cursor-dot" id="cursor-dot"></div>
   <div class="progress" id="progress"></div>
 
   <header class="nav">
-    <a href="#top" class="logo" data-magnetic>Y<span>.</span></a>
+    <a href="#top" class="logo">Y<span>.</span></a>
     <nav>
-      <a href="#about" data-magnetic data-i18n="nav.about">About</a>
-      <a href="#work" data-magnetic data-i18n="nav.work">Work</a>
-      <a href="#journey" data-magnetic data-i18n="nav.journey">Journey</a>
-      <a href="#terminal" data-magnetic data-i18n="nav.terminal">Terminal</a>
-      <a href="#contact" data-magnetic data-i18n="nav.contact">Contact</a>
+      <a href="#about" data-i18n="nav.about">About</a>
+      <a href="#work" data-i18n="nav.work">Highlights</a>
+      <a href="#journey" data-i18n="nav.journey">Journey</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
     </nav>
     <div class="nav-right">
-      <button class="kbd-hint" id="open-term" data-magnetic data-i18n="nav.openTerm"><kbd>/</kbd> Open terminal</button>
-      <button class="lang" id="lang-toggle" data-magnetic aria-label="Switch language">
+      <button class="kbd-hint" id="open-term" data-i18n="nav.openTerm"><kbd>/</kbd> Terminal</button>
+      <button class="lang" id="lang-toggle" aria-label="Switch language">
         <span data-l="en">EN</span><i>/</i><span data-l="zh">中</span>
       </button>
     </div>
@@ -50,21 +50,19 @@
   <main id="top">
     <!-- HERO -->
     <section class="hero">
-      <div class="hero-tag reveal"><span class="pulse"></span> <span data-i18n="hero.tag">Currently building something cool</span></div>
+      <div class="hero-tag reveal"><span class="pulse"></span> <span data-i18n="hero.tag">Full-Stack Software Engineer · Los Angeles</span></div>
       <h1 class="hero-title">
         <span class="line"><span class="scramble" id="hello" data-text="Hi, I'm">Hi, I'm</span></span>
         <span class="sr-only">Yang Li</span>
       </h1>
       <div class="hero-stage" id="stage" aria-hidden="true">
-        <span class="big gradient scramble stage-fallback" data-text="YANG">YANG</span>
+        <span class="big gradient stage-fallback">YANG</span>
       </div>
       <p class="stage-hint reveal" data-i18n="hero.hint">✦ Sweep across the name · click anywhere for a shockwave</p>
-      <p class="hero-sub reveal">
-        <span class="typed" id="typed"></span><span class="caret">▌</span>
-      </p>
+      <p class="hero-sub reveal" data-i18n="hero.sub">I build scalable cloud systems — from AWS microservices to real-time image pipelines.</p>
       <div class="hero-cta reveal">
-        <a href="#work" class="btn primary" data-magnetic><span data-i18n="hero.cta">See my work</span></a>
-        <a href="https://github.com/MARKYangL" target="_blank" rel="noopener" class="btn ghost" data-magnetic><span>GitHub ↗</span></a>
+        <a href="#work" class="btn primary"><span data-i18n="hero.cta">See highlights</span></a>
+        <a href="https://www.linkedin.com/in/yang-li-836444268/" target="_blank" rel="noopener" class="btn ghost"><span>LinkedIn ↗</span></a>
       </div>
       <div class="scroll-hint"><span></span><b data-i18n="hero.scroll">SCROLL</b></div>
     </section>
@@ -82,9 +80,9 @@
       </div>
       <div class="about-grid">
         <div class="about-text reveal">
-          <p class="lead" data-i18n="about.lead">I turn <em>ideas</em> into <em>things that run</em>.</p>
-          <p data-i18n="about.p1">I write code, build products and tinker with new tech. Great work lives where engineering meets taste — it should be fast, and it should feel good.</p>
-          <p data-i18n="about.p2">When I'm not coding, I'm probably reading, listening to music, or naming my next side project.</p>
+          <p class="lead" data-i18n="about.lead">I build <em>scalable systems</em> that <em>stay fast</em>.</p>
+          <p data-i18n="about.p1"></p>
+          <p data-i18n="about.p2"></p>
         </div>
         <div class="stats">
           <div class="stat reveal" data-tilt><b data-count="4" data-suffix="+">0</b><span data-i18n="stats.years">years of experience</span></div>
@@ -95,12 +93,13 @@
       </div>
     </section>
 
-    <!-- WORK -->
+    <!-- HIGHLIGHTS -->
     <section id="work" class="section">
       <div class="section-head reveal">
         <span class="idx">02</span>
-        <h2 data-i18n="work.title">Selected Work</h2>
+        <h2 data-i18n="work.title">Highlights</h2>
       </div>
+      <p class="section-sub reveal" data-i18n="work.sub">Selected team projects I've contributed to.</p>
       <div class="cards" id="cards"></div>
     </section>
 
@@ -113,38 +112,16 @@
       <ol class="timeline" id="timeline"></ol>
     </section>
 
-    <!-- TERMINAL -->
-    <section id="terminal" class="section">
-      <div class="section-head reveal">
-        <span class="idx">04</span>
-        <h2 data-i18n="terminal.title">Terminal</h2>
-      </div>
-      <div class="term reveal" id="term">
-        <div class="term-bar">
-          <i></i><i></i><i></i>
-          <span>yang@universe: ~</span>
-        </div>
-        <div class="term-body" id="term-body">
-          <div id="term-out"></div>
-          <div class="term-line">
-            <span class="prompt">yang@universe:~$</span>
-            <input id="term-in" autocomplete="off" spellcheck="false" aria-label="Terminal input" />
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- CONTACT -->
     <section id="contact" class="section contact">
       <div class="section-head reveal">
-        <span class="idx">05</span>
+        <span class="idx">04</span>
         <h2 data-i18n="contact.title">Contact</h2>
       </div>
-      <h3 class="contact-big reveal" data-i18n="contact.big">Let's build<br /><span class="gradient">something epic.</span></h3>
+      <h3 class="contact-big reveal" data-i18n="contact.big">Let's build<br /><span class="gradient">something great.</span></h3>
       <div class="contact-links reveal">
-        <a href="https://github.com/MARKYangL" target="_blank" rel="noopener" data-magnetic>GitHub</a>
-        <a href="https://www.linkedin.com/in/yang-li-836444268/" target="_blank" rel="noopener" data-magnetic>LinkedIn</a>
-        <a href="mailto:hello@example.com" data-magnetic>Email</a>
+        <a href="https://www.linkedin.com/in/yang-li-836444268/" target="_blank" rel="noopener" class="primary-link"><span data-i18n="contact.linkedin">Connect on LinkedIn</span> ↗</a>
+        <a href="https://github.com/MARKYangL" target="_blank" rel="noopener">GitHub</a>
       </div>
     </section>
   </main>
@@ -154,6 +131,24 @@
     <span id="clock"></span>
   </footer>
 
-  <script src="main.js?v=5"></script>
+  <!-- Terminal (pop-up, press / to open, Esc to close) -->
+  <div class="term-overlay" id="term-overlay" hidden>
+    <div class="term" id="term" role="dialog" aria-modal="true" aria-label="Terminal">
+      <div class="term-bar">
+        <button class="term-dot close" id="term-close" aria-label="Close"></button><i></i><i></i>
+        <span>yang@universe: ~</span>
+        <kbd class="term-esc">Esc</kbd>
+      </div>
+      <div class="term-body" id="term-body">
+        <div id="term-out"></div>
+        <div class="term-line">
+          <span class="prompt">yang@universe:~$</span>
+          <input id="term-in" autocomplete="off" spellcheck="false" aria-label="Terminal input" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="main.js?v=6"></script>
 </body>
 </html>

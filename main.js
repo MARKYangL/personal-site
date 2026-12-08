@@ -6,10 +6,6 @@ const DEFAULT_LANG = "en";
 
 const CONFIG = {
   name: "Yang Li",
-  taglines: {
-    en: ["Full-Stack Software Engineer", "4 years building scalable cloud systems", "Java · Python · C++ · C# · React", "From high-speed cameras to AWS microservices"],
-    zh: ["全栈软件工程师", "4 年可扩展云系统开发经验", "Java · Python · C++ · C# · React", "从高速相机系统到 AWS 微服务"],
-  },
   skills: ["Java", "Python", "C++", "C#", "JavaScript", "React", "Node.js", "SQL", "PostgreSQL", "MongoDB", "Docker", "Kubernetes", "AWS", "Azure", "GCP", "Jenkins", "Power BI"],
   // link is optional — leave it out and the card has no arrow / is not clickable
   projects: [
@@ -52,7 +48,6 @@ const CONFIG = {
   ],
   contact: {
     github: "https://github.com/MARKYangL",
-    email: "hello@example.com",
     linkedin: "https://www.linkedin.com/in/yang-li-836444268/",
   },
 };
@@ -60,9 +55,10 @@ const CONFIG = {
 /* UI strings — 界面文字 */
 const I18N = {
   en: {
-    "nav.about": "About", "nav.work": "Work", "nav.journey": "Journey", "nav.terminal": "Terminal", "nav.contact": "Contact",
-    "nav.openTerm": "<kbd>/</kbd> Open terminal",
-    "hero.tag": "Full-Stack Software Engineer · Los Angeles", "hero.hello": "Hi, I'm", "hero.cta": "See my work", "hero.scroll": "SCROLL",
+    "nav.about": "About", "nav.work": "Highlights", "nav.journey": "Journey", "nav.contact": "Contact",
+    "nav.openTerm": "<kbd>/</kbd> Terminal",
+    "hero.tag": "Full-Stack Software Engineer · Los Angeles", "hero.hello": "Hi, I'm", "hero.cta": "See highlights",
+    "hero.sub": "I build scalable cloud systems — from AWS microservices to real-time image pipelines.", "hero.scroll": "SCROLL",
     "hero.hint": "✦ Sweep across the name · click anywhere for a shockwave",
     "hero.hintTouch": "✦ Drag across the name · tap for a shockwave",
     "about.title": "About",
@@ -70,16 +66,17 @@ const I18N = {
     "about.p1": "Full-stack software engineer with 4 years of experience designing and shipping cloud-based solutions — from distributed microservices on AWS to real-time image processing for high-speed camera systems.",
     "about.p2": "I care about operational excellence and performance: fewer outages, faster queries, less manual work. I work fluently in both English and Chinese.",
     "stats.years": "years of experience", "stats.uptime": "uptime in production", "stats.accuracy": "model accuracy", "stats.faster": "faster ticket resolution",
-    "work.title": "Selected Work", "journey.title": "Journey", "terminal.title": "Terminal", "contact.title": "Contact",
+    "work.title": "Highlights", "work.sub": "Selected team projects I've contributed to.", "journey.title": "Journey", "contact.title": "Contact",
+    "contact.linkedin": "Connect on LinkedIn",
     "contact.big": "Let's build<br /><span class=\"gradient\">something great.</span>",
     clock: "Los Angeles", locale: "en-US",
-    boot: ["[ok] Initializing universe…", "[ok] Loading particle engine…", "[ok] Injecting caffeine…", "[ok] Calibrating curiosity…", "[ok] All systems go ✦"],
     meta: "Yang Li — full-stack software engineer in Los Angeles. Scalable cloud systems, AWS, Java, Python, React.",
   },
   zh: {
-    "nav.about": "关于", "nav.work": "作品", "nav.journey": "经历", "nav.terminal": "终端", "nav.contact": "联系",
-    "nav.openTerm": "<kbd>/</kbd> 打开终端",
-    "hero.tag": "全栈软件工程师 · 洛杉矶", "hero.hello": "你好，我是", "hero.cta": "看看作品", "hero.scroll": "向下滚动",
+    "nav.about": "关于", "nav.work": "项目", "nav.journey": "经历", "nav.contact": "联系",
+    "nav.openTerm": "<kbd>/</kbd> 终端",
+    "hero.tag": "全栈软件工程师 · 洛杉矶", "hero.hello": "你好，我是", "hero.cta": "查看项目亮点",
+    "hero.sub": "我做可扩展的云端系统——从 AWS 微服务到实时图像处理管道。", "hero.scroll": "向下滚动",
     "hero.hint": "✦ 用鼠标扫过名字 · 点击任意处释放冲击波",
     "hero.hintTouch": "✦ 手指划过名字 · 轻触释放冲击波",
     "about.title": "关于我",
@@ -87,10 +84,10 @@ const I18N = {
     "about.p1": "4 年经验的全栈软件工程师，设计并交付云端解决方案——从 AWS 上的分布式微服务，到高速相机系统的实时图像处理。",
     "about.p2": "我在意稳定性和性能：更少的故障、更快的查询、更少的重复劳动。中英文都能流利工作。",
     "stats.years": "年开发经验", "stats.uptime": "线上可用性", "stats.accuracy": "模型准确率", "stats.faster": "工单处理提速",
-    "work.title": "精选作品", "journey.title": "经历", "terminal.title": "交互终端", "contact.title": "联系",
-    "contact.big": "一起<br /><span class=\"gradient\">做点牛逼的事？</span>",
+    "work.title": "项目亮点", "work.sub": "我参与过的部分团队项目。", "journey.title": "经历", "contact.title": "联系",
+    "contact.linkedin": "在 LinkedIn 上联系我",
+    "contact.big": "一起<br /><span class=\"gradient\">做点了不起的事。</span>",
     clock: "洛杉矶时间", locale: "zh-CN",
-    boot: ["[ok] 初始化宇宙…", "[ok] 加载粒子引擎…", "[ok] 注入咖啡因…", "[ok] 校准好奇心…", "[ok] 一切就绪 ✦"],
     meta: "Yang Li —— 洛杉矶的全栈软件工程师，专注可扩展云系统、AWS、Java、Python、React。",
   },
 };
@@ -171,27 +168,9 @@ function setLang(next) {
 }
 $("#lang-toggle").addEventListener("click", () => setLang(lang === "en" ? "zh" : "en"));
 
-/* ---------------- Loader ---------------- */
-(function boot() {
-  let n = 0;
-  const num = $("#loader-num"), fill = $("#loader-fill"), log = $("#loader-log");
-  const lines = t("boot");
-  const tick = () => {
-    n = Math.min(100, n + Math.random() * 9 + 3);
-    num.textContent = Math.floor(n);
-    fill.style.width = n + "%";
-    const li = Math.min(lines.length - 1, Math.floor((n / 100) * lines.length));
-    log.innerHTML = lines.slice(Math.max(0, li - 2), li + 1).join("<br>");
-    if (n < 100) setTimeout(tick, reduced ? 0 : 60);
-    else setTimeout(() => { $("#loader").classList.add("done"); start(); }, 300);
-  };
-  tick();
-})();
-
 function start() {
   if (particles) particles.start();
   $$(".scramble").forEach((el, i) => setTimeout(() => scramble(el), i * 250));
-  typeLoop();
   setTimeout(() => $$(".hero .reveal").forEach((el) => el.classList.add("in")), 200);
 }
 
@@ -212,24 +191,6 @@ function scramble(el) {
   };
   run();
 }
-
-/* ---------------- Typewriter (restarts on language switch) ---------------- */
-let typeGen = 0;
-async function typeLoop() {
-  const gen = ++typeGen;
-  const el = $("#typed");
-  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-  const alive = () => gen === typeGen;
-  for (let i = 0; alive(); i++) {
-    const list = L(CONFIG.taglines);
-    const s = list[i % list.length];
-    for (let k = 1; k <= s.length && alive(); k++) { el.textContent = s.slice(0, k); await wait(55); }
-    await wait(1800);
-    for (let k = s.length; k >= 0 && alive(); k--) { el.textContent = s.slice(0, k); await wait(25); }
-    await wait(300);
-  }
-}
-langListeners.push(() => { if (typeGen) { $("#typed").textContent = ""; typeLoop(); } });
 
 /* ================================================================
  *  WebGL particle engine
@@ -502,13 +463,13 @@ const particles = (function () {
   addEventListener("blur", () => (m.in = false));
   let click = [0, 0, -99];
   addEventListener("pointerdown", (e) => {
-    if (e.target.closest("a, button, input, .term")) return;
+    if (e.target.closest("a, button, input, .term-overlay")) return;
     const [x, y] = toWorld(e.clientX, e.clientY);
     click = [x, y, time];
   });
 
   /* ---------- scroll → shape ---------- */
-  const anchors = [".hero", "#about", "#work", "#journey", "#terminal"].map((s) => $(s));
+  const anchors = [".hero", "#about", "#work", "#journey", "#contact"].map((s) => $(s));
   let lastScroll = scrollY, scrollVel = 0;
   function weights() {
     const mid = scrollY + innerHeight * 0.5;
@@ -582,39 +543,8 @@ const particles = (function () {
   return { start: () => (started = true) };
 })();
 
-/* ---------------- 自定义光标 & 磁吸 ---------------- */
+/* ---------------- Tilt cards (desktop only) ---------------- */
 if (fine) {
-  const cur = $("#cursor"), dot = $("#cursor-dot");
-  let x = innerWidth / 2, y = innerHeight / 2, cx = x, cy = y;
-  addEventListener("pointermove", (e) => {
-    x = e.clientX; y = e.clientY;
-    dot.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
-  });
-  (function loop() {
-    cx += (x - cx) * 0.18; cy += (y - cy) * 0.18;
-    cur.style.transform = `translate(${cx}px, ${cy}px) translate(-50%, -50%)`;
-    requestAnimationFrame(loop);
-  })();
-  document.addEventListener("pointerover", (e) => {
-    if (e.target.closest("a, button, input, [data-magnetic]")) cur.classList.add("hover");
-  });
-  document.addEventListener("pointerout", (e) => {
-    if (e.target.closest("a, button, input, [data-magnetic]")) cur.classList.remove("hover");
-  });
-
-  $$("[data-magnetic]").forEach((el) => {
-    el.addEventListener("pointermove", (e) => {
-      const r = el.getBoundingClientRect();
-      const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
-      el.style.transform = `translate(${dx * 0.3}px, ${dy * 0.3}px)`;
-    });
-    el.addEventListener("pointerleave", () => {
-      el.style.transition = "transform .5s cubic-bezier(.2,.8,.2,1)";
-      el.style.transform = "";
-      setTimeout(() => (el.style.transition = ""), 500);
-    });
-  });
-
   /* 3D 倾斜卡片 + 光斑 */
   $$("[data-tilt]").forEach((el) => {
     el.addEventListener("pointermove", (e) => {
@@ -722,7 +652,7 @@ langListeners.push(tickClock);
     whoami: () => T().whoami,
     skills: () => CONFIG.skills.map((s) => `<span class="p">▸</span> ${s}`).join("\n"),
     projects: () => CONFIG.projects.map((p, i) => `<b>[${i + 1}]</b> ${L(p.title)} <span class="p">${p.metric} ${L(p.metricLabel)}</span>`).join("\n"),
-    contact: () => `GitHub:   <b>${CONFIG.contact.github}</b>\nEmail:    <b>${CONFIG.contact.email}</b>\nLinkedIn: <b>${CONFIG.contact.linkedin}</b>`,
+    contact: () => `LinkedIn: <b>${CONFIG.contact.linkedin}</b>\nGitHub:   <b>${CONFIG.contact.github}</b>`,
     github: () => { open(CONFIG.contact.github, "_blank"); return T().opening; },
     date: () => new Date().toLocaleString(t("locale")),
     neofetch: () => `<b>       ▄▄▄▄▄▄▄       </b>  <span class="p">yang</span>@<span class="p">universe</span>
@@ -768,11 +698,29 @@ langListeners.push(tickClock);
   });
   $("#term").addEventListener("click", () => input.focus({ preventScroll: true }));
 
-  const openTerm = () => { $("#terminal").scrollIntoView({ behavior: "smooth" }); setTimeout(() => input.focus({ preventScroll: true }), 600); };
+  const overlay = $("#term-overlay");
+  let lastFocus = null;
+  const openTerm = () => {
+    if (!overlay.hidden) return;
+    lastFocus = document.activeElement;
+    overlay.hidden = false;
+    document.body.style.overflow = "hidden";
+    input.focus({ preventScroll: true });
+  };
+  const closeTerm = () => {
+    if (overlay.hidden) return;
+    overlay.hidden = true;
+    document.body.style.overflow = "";
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  };
   $("#open-term").addEventListener("click", openTerm);
+  $("#term-close").addEventListener("click", closeTerm);
+  overlay.addEventListener("click", (e) => { if (e.target === overlay) closeTerm(); });
   addEventListener("keydown", (e) => {
-    if (e.key === "/" && document.activeElement !== input) { e.preventDefault(); openTerm(); }
+    if (e.key === "Escape") closeTerm();
+    else if (e.key === "/" && overlay.hidden && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) { e.preventDefault(); openTerm(); }
   });
+  cmds.exit = () => { setTimeout(closeTerm, 150); return "bye 👋"; };
 })();
 
 /* ---------------- 彩蛋：矩阵雨 ---------------- */
@@ -809,3 +757,5 @@ function matrixRain() {
 
 console.log("%c Hi there 👋 ", "background:linear-gradient(90deg,#7cf9ff,#a46bff,#ff5fa2);color:#05060a;font-size:20px;font-weight:bold;padding:6px 12px;border-radius:6px");
 console.log("Found your way here? Press / or try ↑↑↓↓←→←→BA on the page.");
+
+start();
