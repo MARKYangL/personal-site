@@ -205,7 +205,8 @@ html:not(.webgl) .stage-hint { display: none; }
 .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .stat {
   border: 1px solid var(--line); border-radius: 20px; padding: 28px 24px;
-  background: linear-gradient(160deg, rgba(255,255,255,.04), rgba(255,255,255,0));
+  background: linear-gradient(160deg, rgba(22,25,36,.85), rgba(10,12,18,.8));
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
   transform-style: preserve-3d; transition: border-color .3s;
 }
 .stat:hover { border-color: rgba(124,249,255,.4); }
@@ -217,7 +218,8 @@ html:not(.webgl) .stage-hint { display: none; }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 22px; }
 .card {
   position: relative; border-radius: 24px; padding: 32px; min-height: 300px;
-  border: 1px solid var(--line); background: rgba(12,14,22,.7); overflow: hidden;
+  border: 1px solid var(--line); background: rgba(12,14,22,.82); overflow: hidden;
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
   display: flex; flex-direction: column; justify-content: space-between;
   transform-style: preserve-3d; will-change: transform;
   transition: border-color .3s;
@@ -230,6 +232,9 @@ html:not(.webgl) .stage-hint { display: none; }
 .card:hover { border-color: rgba(164,107,255,.4); }
 .card .num { font: 12px var(--mono); color: var(--muted); }
 .card .emoji { font-size: 44px; margin: 18px 0; transform: translateZ(40px); display: inline-block; }
+.card .metric { margin: 22px 0 18px; transform: translateZ(40px); }
+.card .metric b { display: block; font: 800 clamp(40px, 4.5vw, 56px)/1 var(--mono); letter-spacing: -2px; }
+.card .metric span { font: 12px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .1em; }
 .card h3 { font-size: 26px; margin-bottom: 10px; transform: translateZ(30px); }
 .card p { color: var(--muted); line-height: 1.7; transform: translateZ(20px); }
 .card .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }

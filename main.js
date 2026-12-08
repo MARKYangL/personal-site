@@ -5,36 +5,56 @@
 const DEFAULT_LANG = "en";
 
 const CONFIG = {
+  name: "Yang Li",
   taglines: {
-    en: ["Full-Stack Developer", "I turn ideas into products", "Open source enthusiast", "console.log('Hello, World!')"],
-    zh: ["全栈开发者 / Full-Stack Developer", "把想法变成产品的人", "热爱开源，热爱折腾", "console.log('Hello, World!')"],
+    en: ["Full-Stack Software Engineer", "4 years building scalable cloud systems", "Java · Python · C++ · C# · React", "From high-speed cameras to AWS microservices"],
+    zh: ["全栈软件工程师", "4 年可扩展云系统开发经验", "Java · Python · C++ · C# · React", "从高速相机系统到 AWS 微服务"],
   },
-  skills: ["TypeScript", "React", "Node.js", "Python", "Go", "Rust", "Linux", "Docker", "PostgreSQL", "WebGL", "AI / LLM", "Design"],
+  skills: ["Java", "Python", "C++", "C#", "JavaScript", "React", "Node.js", "SQL", "PostgreSQL", "MongoDB", "Docker", "Kubernetes", "AWS", "Azure", "GCP", "Jenkins", "Power BI"],
+  // link is optional — leave it out and the card has no arrow / is not clickable
   projects: [
-    { emoji: "🚀", title: "Project Nova", tags: ["TypeScript", "WebSocket", "CRDT"], link: "https://github.com/MARKYangL",
-      desc: { en: "A high-performance real-time collaboration platform for thousands of concurrent editors.", zh: "一个高性能的实时协作平台，支持千人同时在线编辑。" } },
-    { emoji: "🧠", title: "Mind Engine", tags: ["Python", "LLM", "RAG"], link: "https://github.com/MARKYangL",
-      desc: { en: "An LLM-powered personal knowledge base that organizes, searches and links your notes.", zh: "基于大模型的个人知识库，自动整理、检索和关联你的笔记。" } },
-    { emoji: "🌌", title: "Stellar UI", tags: ["React", "Motion", "CSS"], link: "https://github.com/MARKYangL",
-      desc: { en: "A component library with physics-based motion — every interaction feels tactile.", zh: "一套带物理动效的组件库，让每一次交互都有手感。" } },
-    { emoji: "⚡", title: "Bolt CLI", tags: ["Rust", "CLI"], link: "https://github.com/MARKYangL",
-      desc: { en: "A blazing-fast command-line tool written in Rust. Starts in under 5ms.", zh: "用 Rust 写的极速命令行工具，启动时间 < 5ms。" } },
-    { emoji: "🎮", title: "Pixel Arena", tags: ["Canvas", "Go", "Game"], link: "https://github.com/MARKYangL",
-      desc: { en: "A multiplayer pixel battle game in the browser. Born on a weekend.", zh: "浏览器里的多人像素对战小游戏，周末项目的产物。" } },
-    { emoji: "📡", title: "Signal", tags: ["Go", "Docker", "Grafana"], link: "https://github.com/MARKYangL",
-      desc: { en: "A lightweight service monitoring dashboard. One-line deploy, alerts included.", zh: "轻量级服务监控面板，一行命令部署，支持告警推送。" } },
+    { metric: "99.9%", metricLabel: { en: "uptime", zh: "可用性" },
+      title: { en: "Cloud Microservices Platform", zh: "云端微服务平台" },
+      desc: { en: "Designed and deployed a scalable microservices architecture on AWS, keeping 99.9% uptime while cutting operational costs by 10%.", zh: "在 AWS 上设计并部署可扩展的微服务架构，保持 99.9% 可用性，同时降低 10% 运维成本。" },
+      tags: ["AWS", "Microservices", "Docker"] },
+    { metric: "95%", metricLabel: { en: "accuracy", zh: "准确率" },
+      title: { en: "Cat & Dog Image Classifier", zh: "猫狗图像分类器" },
+      desc: { en: "A TensorFlow deep learning model deployed on AWS SageMaker with a web interface for real-time predictions. GPU acceleration cut latency by 20%.", zh: "基于 TensorFlow 的深度学习模型，部署在 AWS SageMaker 上，配有实时预测的网页界面；GPU 加速让延迟降低 20%。" },
+      tags: ["TensorFlow", "SageMaker", "GPU"] },
+    { metric: "+15%", metricLabel: { en: "transmission efficiency", zh: "传输效率" },
+      title: { en: "Real-Time API for High-Speed Cameras", zh: "高速相机实时 API" },
+      desc: { en: "RESTful APIs that process high-speed image data, with a back end optimized for real-time processing and high availability.", zh: "处理高速图像数据的 RESTful API，后端针对实时处理和高可用做了优化。" },
+      tags: ["Python", "REST", "Docker"] },
+    { metric: "−20%", metricLabel: { en: "API response time", zh: "API 响应时间" },
+      title: { en: "Full-Stack Web Application", zh: "全栈 Web 应用" },
+      desc: { en: "React front end, Node.js back end and PostgreSQL, with query optimization and caching, shipped through Jenkins CI/CD pipelines.", zh: "React 前端 + Node.js 后端 + PostgreSQL，通过查询优化和缓存提速，用 Jenkins CI/CD 持续交付。" },
+      tags: ["React", "Node.js", "PostgreSQL", "Jenkins"] },
+    { metric: "+15%", metricLabel: { en: "processing speed", zh: "处理速度" },
+      title: { en: "Real-Time Image Processing", zh: "实时图像处理算法" },
+      desc: { en: "Designed and optimized real-time image processing algorithms for high-speed camera systems, working closely with hardware engineers.", zh: "为高速相机系统设计并优化实时图像处理算法，与硬件工程师紧密配合解决系统集成问题。" },
+      tags: ["Python", "Computer Vision", "Performance"] },
+    { metric: "−30%", metricLabel: { en: "ticket resolution time", zh: "工单处理时间" },
+      title: { en: "Workflow Automation", zh: "工作流自动化" },
+      desc: { en: "Automated data analysis workflows with Python and Power BI, and tuned PostgreSQL indexes to make database queries 25% faster.", zh: "用 Python 和 Power BI 自动化数据分析流程，并优化 PostgreSQL 索引，让数据库查询提速 25%。" },
+      tags: ["Python", "Power BI", "PostgreSQL"] },
   ],
   timeline: [
-    { time: { en: "2026 — Now", zh: "2026 — 现在" }, title: { en: "Indie Hacker & Open Source", zh: "独立开发 & 开源" },
-      desc: { en: "Building the products I want to exist and shipping open-source projects.", zh: "做自己想做的产品，持续输出开源项目。" } },
-    { time: { en: "2023 — 2026", zh: "2023 — 2026" }, title: { en: "Senior Engineer @ Tech Company", zh: "高级工程师 @ 某科技公司" },
-      desc: { en: "Owned core system architecture and led the team through several key launches.", zh: "负责核心系统架构，带领团队交付多个关键项目。" } },
-    { time: { en: "2021 — 2023", zh: "2021 — 2023" }, title: { en: "Full-Stack Engineer @ Startup", zh: "全栈工程师 @ 某创业公司" },
-      desc: { en: "Built the product from zero to one, front end to back end.", zh: "从 0 到 1 搭建产品，前后端一把梭。" } },
-    { time: { en: "2017 — 2021", zh: "2017 — 2021" }, title: { en: "B.S. Computer Science @ University", zh: "计算机科学 @ 某大学" },
-      desc: { en: "Wrote my first Hello World. Never stopped since.", zh: "写下第一行 Hello World，从此停不下来。" } },
+    { time: { en: "Aug 2023 — Present", zh: "2023.08 — 至今" }, title: { en: "Full Stack Engineer · MK Bear Present LTD", zh: "全栈工程师 · MK Bear Present LTD" },
+      desc: { en: "Los Angeles. AWS microservices at 99.9% uptime, a React + Node.js web app that raised user engagement by 20%, and PostgreSQL tuning for 25% faster queries.", zh: "洛杉矶。AWS 微服务保持 99.9% 可用性；React + Node.js 网页应用让用户参与度提升 20%；PostgreSQL 调优让查询提速 25%。" } },
+    { time: { en: "Dec 2021 — Aug 2023", zh: "2021.12 — 2023.08" }, title: { en: "Software Developer · Jin Hui Technology Smart Co., Ltd", zh: "软件开发工程师 · Jin Hui Technology Smart Co., Ltd" },
+      desc: { en: "Remote. Real-time image processing for high-speed camera systems (+15% speed), performance testing, latency optimization and technical documentation.", zh: "远程。为高速相机系统开发实时图像处理（速度提升 15%），负责性能测试、延迟优化和技术文档。" } },
+    { time: { en: "Sep 2021 — Nov 2021", zh: "2021.09 — 2021.11" }, title: { en: "Software Developer Intern · Jin Hui Technology", zh: "软件开发实习生 · Jin Hui Technology" },
+      desc: { en: "Integrated AI models into data pipelines (+20% prediction accuracy) and automated preprocessing, cutting manual work by 25%.", zh: "把 AI 模型接入数据管道（预测准确率提升 20%），自动化数据预处理，减少 25% 人工工作量。" } },
+    { time: { en: "Oct 2019 — Aug 2021", zh: "2019.10 — 2021.08" }, title: { en: "Hardware & Software Technician · Self-Employed", zh: "软硬件技术支持 · 自由职业" },
+      desc: { en: "Handled 50+ client requests a day and built Python diagnostic tools that cut troubleshooting time by 40%.", zh: "每天处理 50+ 客户请求，开发 Python 诊断工具，让排障时间缩短 40%。" } },
+    { time: { en: "2023", zh: "2023" }, title: { en: "Associate's, Software Engineering · Centennial College", zh: "软件工程副学士 · Centennial College" }, desc: { en: "", zh: "" } },
+    { time: { en: "2020", zh: "2020" }, title: { en: "Bachelor's, Computer Science · Dalhousie University", zh: "计算机科学学士 · Dalhousie University" }, desc: { en: "", zh: "" } },
   ],
-  contact: { github: "https://github.com/MARKYangL", email: "hello@example.com" },
+  contact: {
+    github: "https://github.com/MARKYangL",
+    email: "hello@example.com",
+    linkedin: "https://www.linkedin.com/in/yang-li-836444268/",
+  },
 };
 
 /* UI strings — 界面文字 */
@@ -42,36 +62,36 @@ const I18N = {
   en: {
     "nav.about": "About", "nav.work": "Work", "nav.journey": "Journey", "nav.terminal": "Terminal", "nav.contact": "Contact",
     "nav.openTerm": "<kbd>/</kbd> Open terminal",
-    "hero.tag": "Currently building something cool", "hero.hello": "Hi, I'm", "hero.cta": "See my work", "hero.scroll": "SCROLL",
+    "hero.tag": "Full-Stack Software Engineer · Los Angeles", "hero.hello": "Hi, I'm", "hero.cta": "See my work", "hero.scroll": "SCROLL",
     "hero.hint": "✦ Sweep across the name · click anywhere for a shockwave",
     "hero.hintTouch": "✦ Drag across the name · tap for a shockwave",
     "about.title": "About",
-    "about.lead": "I turn <em>ideas</em> into <em>things that run</em>.",
-    "about.p1": "I write code, build products and tinker with new tech. Great work lives where engineering meets taste — it should be fast, and it should feel good.",
-    "about.p2": "When I'm not coding, I'm probably reading, listening to music, or naming my next side project.",
-    "stats.repos": "repositories", "stats.commits": "commits", "stats.coffee": "cups of coffee", "stats.curiosity": "curiosity",
+    "about.lead": "I build <em>scalable systems</em> that <em>stay fast</em>.",
+    "about.p1": "Full-stack software engineer with 4 years of experience designing and shipping cloud-based solutions — from distributed microservices on AWS to real-time image processing for high-speed camera systems.",
+    "about.p2": "I care about operational excellence and performance: fewer outages, faster queries, less manual work. I work fluently in both English and Chinese.",
+    "stats.years": "years of experience", "stats.uptime": "uptime in production", "stats.accuracy": "model accuracy", "stats.faster": "faster ticket resolution",
     "work.title": "Selected Work", "journey.title": "Journey", "terminal.title": "Terminal", "contact.title": "Contact",
-    "contact.big": "Let's build<br /><span class=\"gradient\">something epic.</span>",
-    clock: "Beijing Time", locale: "en-US",
+    "contact.big": "Let's build<br /><span class=\"gradient\">something great.</span>",
+    clock: "Los Angeles", locale: "en-US",
     boot: ["[ok] Initializing universe…", "[ok] Loading particle engine…", "[ok] Injecting caffeine…", "[ok] Calibrating curiosity…", "[ok] All systems go ✦"],
-    meta: "Yang — developer, maker, explorer.",
+    meta: "Yang Li — full-stack software engineer in Los Angeles. Scalable cloud systems, AWS, Java, Python, React.",
   },
   zh: {
     "nav.about": "关于", "nav.work": "作品", "nav.journey": "经历", "nav.terminal": "终端", "nav.contact": "联系",
     "nav.openTerm": "<kbd>/</kbd> 打开终端",
-    "hero.tag": "正在构建一些很酷的东西", "hero.hello": "你好，我是", "hero.cta": "看看作品", "hero.scroll": "向下滚动",
+    "hero.tag": "全栈软件工程师 · 洛杉矶", "hero.hello": "你好，我是", "hero.cta": "看看作品", "hero.scroll": "向下滚动",
     "hero.hint": "✦ 用鼠标扫过名字 · 点击任意处释放冲击波",
     "hero.hintTouch": "✦ 手指划过名字 · 轻触释放冲击波",
     "about.title": "关于我",
-    "about.lead": "我喜欢把 <em>想法</em> 变成 <em>能跑的东西</em>。",
-    "about.p1": "写代码、做产品、折腾新技术。相信好的作品是工程与审美的交集——既要跑得快，也要看着爽。",
-    "about.p2": "不写代码的时候，大概在读书、听歌、或者在想下一个 side project 叫什么名字。",
-    "stats.repos": "个仓库", "stats.commits": "次提交", "stats.coffee": "杯咖啡", "stats.curiosity": "好奇心",
+    "about.lead": "我做 <em>可扩展</em>、<em>跑得快</em> 的系统。",
+    "about.p1": "4 年经验的全栈软件工程师，设计并交付云端解决方案——从 AWS 上的分布式微服务，到高速相机系统的实时图像处理。",
+    "about.p2": "我在意稳定性和性能：更少的故障、更快的查询、更少的重复劳动。中英文都能流利工作。",
+    "stats.years": "年开发经验", "stats.uptime": "线上可用性", "stats.accuracy": "模型准确率", "stats.faster": "工单处理提速",
     "work.title": "精选作品", "journey.title": "经历", "terminal.title": "交互终端", "contact.title": "联系",
     "contact.big": "一起<br /><span class=\"gradient\">做点牛逼的事？</span>",
-    clock: "北京时间", locale: "zh-CN",
+    clock: "洛杉矶时间", locale: "zh-CN",
     boot: ["[ok] 初始化宇宙…", "[ok] 加载粒子引擎…", "[ok] 注入咖啡因…", "[ok] 校准好奇心…", "[ok] 一切就绪 ✦"],
-    meta: "Yang 的个人主页 —— 开发者 / 创造者 / 探索者",
+    meta: "Yang Li —— 洛杉矶的全栈软件工程师，专注可扩展云系统、AWS、Java、Python、React。",
   },
 };
 
@@ -96,16 +116,16 @@ $("#marquee").innerHTML = [...CONFIG.skills, ...CONFIG.skills].map((s) => `<span
 $("#cards").innerHTML = CONFIG.projects
   .map(
     (p, i) => `
-  <a class="card reveal" href="${p.link}" target="_blank" rel="noopener" data-tilt>
+  <${p.link ? `a href="${p.link}" target="_blank" rel="noopener"` : "div"} class="card reveal" data-tilt>
     <div>
       <div class="num">0${i + 1}</div>
-      <span class="arrow">↗</span>
-      <div class="emoji">${p.emoji}</div>
-      <h3>${p.title}</h3>
+      ${p.link ? '<span class="arrow">↗</span>' : ""}
+      <div class="metric"><b class="gradient">${p.metric}</b><span data-proj-metric="${i}"></span></div>
+      <h3 data-proj-title="${i}"></h3>
       <p data-proj="${i}"></p>
     </div>
     <div class="tags">${p.tags.map((t) => `<span>${t}</span>`).join("")}</div>
-  </a>`
+  </${p.link ? "a" : "div"}>`
   )
   .join("");
 $("#timeline").innerHTML = CONFIG.timeline
@@ -120,11 +140,14 @@ function applyLang() {
   if (!fine) $(".stage-hint").innerHTML = t("hero.hintTouch");
   $("#hello").dataset.text = t("hero.hello");
   $$("[data-proj]").forEach((el) => (el.textContent = L(CONFIG.projects[el.dataset.proj].desc)));
+  $$("[data-proj-title]").forEach((el) => (el.textContent = L(CONFIG.projects[el.dataset.projTitle].title)));
+  $$("[data-proj-metric]").forEach((el) => (el.textContent = L(CONFIG.projects[el.dataset.projMetric].metricLabel)));
   $$("[data-tl]").forEach((li) => {
     const it = CONFIG.timeline[li.dataset.tl];
     li.querySelector("time").textContent = L(it.time);
     li.querySelector("h3").textContent = L(it.title);
     li.querySelector("p").textContent = L(it.desc);
+    li.querySelector("p").hidden = !L(it.desc);
   });
   $$("#lang-toggle [data-l]").forEach((s) => s.classList.toggle("on", s.dataset.l === lang));
   langListeners.forEach((fn) => fn());
@@ -633,12 +656,12 @@ $$(".reveal").forEach((el) => { if (!el.closest(".hero")) io.observe(el); });
 function countUp(el) {
   if (el.dataset.done) return;
   el.dataset.done = 1;
-  const end = +el.dataset.count, suf = el.dataset.suffix || "";
+  const end = +el.dataset.count, suf = el.dataset.suffix || "", dec = +(el.dataset.decimals || 0);
   if (suf === "∞") { el.textContent = "∞"; return; }
   const t0 = performance.now(), dur = 1600;
   const step = (t) => {
-    const p = Math.min(1, (t - t0) / dur), v = Math.floor(end * (1 - Math.pow(1 - p, 4)));
-    el.textContent = v.toLocaleString() + (p === 1 ? suf : "");
+    const p = Math.min(1, (t - t0) / dur), v = end * (1 - Math.pow(1 - p, 4));
+    el.textContent = (p === 1 ? end : v).toFixed(dec) + (p === 1 ? suf : "");
     if (p < 1) requestAnimationFrame(step);
   };
   requestAnimationFrame(step);
@@ -655,7 +678,7 @@ $$("section[id]").forEach((s) => navIO.observe(s));
 
 
 /* ---------------- Clock ---------------- */
-const tickClock = () => ($("#clock").textContent = new Date().toLocaleTimeString(t("locale"), { hour12: false, timeZone: "Asia/Shanghai" }) + " · " + t("clock"));
+const tickClock = () => ($("#clock").textContent = new Date().toLocaleTimeString(t("locale"), { hour12: false, timeZone: "America/Los_Angeles" }) + " · " + t("clock"));
 tickClock();
 setInterval(tickClock, 1000);
 langListeners.push(tickClock);
@@ -673,7 +696,7 @@ langListeners.push(tickClock);
       welcome: `Welcome to <b>yang@universe</b> 👋  Type <b>help</b> to see commands.`,
       help: [["whoami", "who am I"], ["skills", "tech stack"], ["projects", "list projects"], ["contact", "get in touch"], ["github", "open GitHub"], ["neofetch", "system info"], ["date", "current time"], ["lang", "switch language (lang en / lang zh)"], ["matrix", "???"], ["clear", "clear screen"]],
       helpHead: "Available commands:",
-      whoami: "Yang — developer, maker, lifelong learner.",
+      whoami: "Yang Li — full-stack software engineer in Los Angeles. 4 years of scalable cloud systems.",
       opening: "Opening GitHub…", neo: "Wake up, Neo…",
       sudo: `<span class="p">Permission denied.</span> But we love the curiosity 😎`,
       secret: "🤫 The secret: write more code, attend fewer meetings.",
@@ -684,7 +707,7 @@ langListeners.push(tickClock);
       welcome: `欢迎来到 <b>yang@universe</b> 👋  输入 <b>help</b> 查看命令。`,
       help: [["whoami", "我是谁"], ["skills", "技能栈"], ["projects", "作品列表"], ["contact", "联系方式"], ["github", "打开 GitHub"], ["neofetch", "系统信息"], ["date", "当前时间"], ["lang", "切换语言（lang en / lang zh）"], ["matrix", "？？？"], ["clear", "清屏"]],
       helpHead: "可用命令：",
-      whoami: "Yang —— 开发者、创造者、永远的学习者。",
+      whoami: "Yang Li —— 洛杉矶的全栈软件工程师，4 年可扩展云系统经验。",
       opening: "正在打开 GitHub…", neo: "Wake up, Neo…",
       sudo: `<span class="p">权限不足：</span>但你的好奇心值得表扬 😎`,
       secret: "🤫 秘密是：多写代码，少开会。",
@@ -698,8 +721,8 @@ langListeners.push(tickClock);
     help: () => T().helpHead + "\n" + T().help.map(([c, d]) => `  <b>${c.padEnd(10)}</b> ${d}`).join("\n"),
     whoami: () => T().whoami,
     skills: () => CONFIG.skills.map((s) => `<span class="p">▸</span> ${s}`).join("\n"),
-    projects: () => CONFIG.projects.map((p, i) => `<b>[${i + 1}]</b> ${p.emoji} ${p.title} — ${L(p.desc)}`).join("\n"),
-    contact: () => `GitHub: <b>${CONFIG.contact.github}</b>\nEmail:  <b>${CONFIG.contact.email}</b>`,
+    projects: () => CONFIG.projects.map((p, i) => `<b>[${i + 1}]</b> ${L(p.title)} <span class="p">${p.metric} ${L(p.metricLabel)}</span>`).join("\n"),
+    contact: () => `GitHub:   <b>${CONFIG.contact.github}</b>\nEmail:    <b>${CONFIG.contact.email}</b>\nLinkedIn: <b>${CONFIG.contact.linkedin}</b>`,
     github: () => { open(CONFIG.contact.github, "_blank"); return T().opening; },
     date: () => new Date().toLocaleString(t("locale")),
     neofetch: () => `<b>       ▄▄▄▄▄▄▄       </b>  <span class="p">yang</span>@<span class="p">universe</span>
