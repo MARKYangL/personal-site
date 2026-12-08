@@ -43,6 +43,8 @@ const I18N = {
     "nav.about": "About", "nav.work": "Work", "nav.journey": "Journey", "nav.terminal": "Terminal", "nav.contact": "Contact",
     "nav.openTerm": "<kbd>/</kbd> Open terminal",
     "hero.tag": "Currently building something cool", "hero.hello": "Hi, I'm", "hero.cta": "See my work", "hero.scroll": "SCROLL",
+    "hero.hint": "✦ Sweep across the name · click anywhere for a shockwave",
+    "hero.hintTouch": "✦ Drag across the name · tap for a shockwave",
     "about.title": "About",
     "about.lead": "I turn <em>ideas</em> into <em>things that run</em>.",
     "about.p1": "I write code, build products and tinker with new tech. Great work lives where engineering meets taste — it should be fast, and it should feel good.",
@@ -58,6 +60,8 @@ const I18N = {
     "nav.about": "关于", "nav.work": "作品", "nav.journey": "经历", "nav.terminal": "终端", "nav.contact": "联系",
     "nav.openTerm": "<kbd>/</kbd> 打开终端",
     "hero.tag": "正在构建一些很酷的东西", "hero.hello": "你好，我是", "hero.cta": "看看作品", "hero.scroll": "向下滚动",
+    "hero.hint": "✦ 用鼠标扫过名字 · 点击任意处释放冲击波",
+    "hero.hintTouch": "✦ 手指划过名字 · 轻触释放冲击波",
     "about.title": "关于我",
     "about.lead": "我喜欢把 <em>想法</em> 变成 <em>能跑的东西</em>。",
     "about.p1": "写代码、做产品、折腾新技术。相信好的作品是工程与审美的交集——既要跑得快，也要看着爽。",
@@ -113,6 +117,7 @@ function applyLang() {
   document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
   $('meta[name="description"]').content = t("meta");
   $$("[data-i18n]").forEach((el) => (el.innerHTML = t(el.dataset.i18n)));
+  if (!fine) $(".stage-hint").innerHTML = t("hero.hintTouch");
   $("#hello").dataset.text = t("hero.hello");
   $$("[data-proj]").forEach((el) => (el.textContent = L(CONFIG.projects[el.dataset.proj].desc)));
   $$("[data-tl]").forEach((li) => {
@@ -161,6 +166,7 @@ $("#lang-toggle").addEventListener("click", () => setLang(lang === "en" ? "zh" :
 })();
 
 function start() {
+  if (particles) particles.start();
   $$(".scramble").forEach((el, i) => setTimeout(() => scramble(el), i * 250));
   typeLoop();
   setTimeout(() => $$(".hero .reveal").forEach((el) => el.classList.add("in")), 200);
@@ -202,102 +208,347 @@ async function typeLoop() {
 }
 langListeners.push(() => { if (typeGen) { $("#typed").textContent = ""; typeLoop(); } });
 
-/* ---------------- 3D 粒子背景（随滚动变形） ---------------- */
-(function particles() {
-  const cvs = $("#bg"), ctx = cvs.getContext("2d");
-  const N = innerWidth < 700 ? 900 : 1800;
-  let W, H, DPR;
-  const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
+/* ================================================================
+ *  WebGL particle engine
+ *  - Hero: the name "YANG" made of particles (sweep to scatter, click for a shockwave)
+ *  - Scroll: morphs galaxy → sphere → DNA helix → torus knot
+ *  - Depth of field, noise flow, additive glow
+ * ================================================================ */
+const particles = (function () {
+  const cvs = $("#bg");
+  const gl = cvs.getContext("webgl", { antialias: false, alpha: true, premultipliedAlpha: true, powerPreference: "high-performance" });
+  if (!gl) return null;
+  document.documentElement.classList.add("webgl");
 
-  // 预计算几种形状：球体 / 环面 / 波浪 / 螺旋
-  const shapes = [[], [], [], []];
+  const mobile = innerWidth < 700 || matchMedia("(pointer: coarse)").matches;
+  const N = mobile ? 18000 : 42000;
+  const DUST = 0.1; // share of particles floating as background dust
+
+  /* ---------- shaders ---------- */
+  const VS = `
+  precision highp float;
+  attribute vec3 aS0, aS1, aS2, aS3, aS4;
+  attribute vec4 aR; // colorT, size, phase, dust
+  uniform float uW0, uW1, uW2, uW3, uW4;
+  uniform float uTime, uAspect, uDPR, uSizeK, uForce, uHover, uIntro, uFlow, uShapeScale, uTextHalfW;
+  uniform vec2 uRot, uMouse, uTrail, uTextOffset, uShapeOffset;
+  uniform vec3 uClick;
+  varying vec3 vColor;
+  varying float vAlpha;
+
+  vec3 rotY(vec3 p, float a) { float c = cos(a), s = sin(a); return vec3(c*p.x + s*p.z, p.y, -s*p.x + c*p.z); }
+  vec3 rotX(vec3 p, float a) { float c = cos(a), s = sin(a); return vec3(p.x, c*p.y - s*p.z, s*p.y + c*p.z); }
+  vec3 grad(float t) {
+    vec3 c1 = vec3(0.486, 0.976, 1.0), c2 = vec3(0.643, 0.42, 1.0), c3 = vec3(1.0, 0.373, 0.635);
+    return t < 0.5 ? mix(c1, c2, t * 2.0) : mix(c2, c3, (t - 0.5) * 2.0);
+  }
+  vec2 push(vec2 sp, vec2 m, float r2, float k, float swirl) {
+    vec2 d = sp - m; float dist = length(d);
+    float f = exp(-dist * dist / r2);
+    vec2 dir = d / (dist + 1e-4);
+    return (dir + vec2(-dir.y, dir.x) * swirl) * f * k;
+  }
+
+  void main() {
+    float dust = step(0.5, aR.w);
+    float tw = uW0;
+    vec3 shape = (aS1*uW1 + aS2*uW2 + aS3*uW3 + aS4*uW4) * mix(uShapeScale, 1.0, dust);
+    float ph = aR.z * 6.2831;
+
+    // organic flow (stronger when scrolling fast)
+    vec3 q = shape * 3.0 + aS0 * 2.0;
+    vec3 flow = vec3(
+      sin(uTime*0.7 + ph + q.y) + sin(uTime*0.31 + q.z*1.7),
+      cos(uTime*0.6 + ph*1.3 + q.x) + sin(uTime*0.27 + q.x*1.3),
+      sin(uTime*0.5 + ph*0.7 + q.z) + cos(uTime*0.23 + q.y*1.9)
+    ) * uFlow * (1.0 + dust * 2.0);
+
+    vec3 p = rotX(rotY(shape, uRot.x), uRot.y) + vec3(uShapeOffset, 0.0) * (1.0 - tw);
+    vec3 t = rotX(rotY(aS0, uMouse.x * 0.12 * (1.0 - dust)), -uMouse.y * 0.08 * (1.0 - dust));
+    t.xy += uTextOffset * (1.0 - dust);
+    vec3 pos = p + t * tw + flow;
+
+    // intro: particles fly in from far away
+    vec3 far = normalize(aS2 + 1e-3) * (2.5 + aR.z * 4.0) + vec3(0.0, 0.0, 1.5);
+    float e = 1.0 - pow(1.0 - clamp(uIntro * 1.25 - aR.z * 0.25, 0.0, 1.0), 3.0);
+    pos = mix(far, pos, e);
+
+    float D = 3.2;
+    float persp = D / max(0.4, D - pos.z);
+    vec2 sp = pos.xy * persp;
+
+    // pointer interaction (screen space)
+    float k = 0.2 + aR.y * 0.35;
+    sp += push(sp, uMouse, 0.05, uForce * k, 0.6);
+    sp += push(sp, uTrail, 0.09, uForce * k * 0.6, -0.8);
+    sp += push(sp, uMouse, 0.012, 0.035 * uHover, 0.0);
+    float age = uTime - uClick.z;
+    if (age > 0.0 && age < 2.5) {
+      vec2 dc = sp - uClick.xy; float dl = length(dc); float r = age * 1.5;
+      float ring = exp(-(dl - r) * (dl - r) / 0.025);
+      float fade = 1.0 - age / 2.5;
+      sp += dc / (dl + 1e-4) * ring * (0.12 + aR.y * 0.14) * fade;
+    }
+
+    gl_Position = vec4(sp.x / uAspect, sp.y, 0.0, 1.0);
+
+    // depth of field: out-of-focus particles get big and faint (bokeh)
+    float blur = abs(pos.z) * 1.6;
+    gl_PointSize = (1.3 + aR.y * 2.0) * persp * (1.0 + blur * 3.0) * uDPR * uSizeK;
+    float a = (0.45 + 0.55 * aR.y) / (1.0 + blur * blur * 9.0);
+    a *= mix(1.0, 0.35, dust);
+    vAlpha = a * mix(0.75, 1.0, tw) * (0.25 + 0.75 * e);
+
+    float ct = mix(aR.x, clamp(aS0.x / (uTextHalfW * 2.0) + 0.5, 0.0, 1.0), tw * (1.0 - dust));
+    vColor = mix(grad(ct), vec3(0.85, 0.9, 1.0), dust * 0.6);
+  }`;
+
+  const FS = `
+  precision mediump float;
+  varying vec3 vColor;
+  varying float vAlpha;
+  void main() {
+    vec2 c = gl_PointCoord - 0.5;
+    float r = dot(c, c) * 4.0;
+    if (r > 1.0) discard;
+    float a = (exp(-r * 5.0) * 0.85 + (1.0 - r) * 0.15) * vAlpha;
+    gl_FragColor = vec4(vColor * a, a);
+  }`;
+
+  const compile = (type, src) => {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+    return s;
+  };
+  const prog = gl.createProgram();
+  gl.attachShader(prog, compile(gl.VERTEX_SHADER, VS));
+  gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FS));
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+  gl.useProgram(prog);
+
+  /* ---------- shapes ---------- */
+  const rnd = Math.random;
+  const gauss = () => Math.sqrt(-2 * Math.log(rnd() + 1e-9)) * Math.cos(6.2831853 * rnd());
+  const isDust = new Uint8Array(N).map(() => (rnd() < DUST ? 1 : 0));
+  const dustPos = new Float32Array(N * 3);
   for (let i = 0; i < N; i++) {
-    const t = i / N;
-    // 球（斐波那契分布）
-    const phi = Math.acos(1 - 2 * t), th = Math.PI * (1 + Math.sqrt(5)) * i;
-    shapes[0].push([Math.sin(phi) * Math.cos(th), Math.sin(phi) * Math.sin(th), Math.cos(phi)]);
-    // 环面
-    const u = t * Math.PI * 2 * 1, v = (i * 0.618 * Math.PI * 2) % (Math.PI * 2);
-    const R = 0.85, r = 0.35;
-    shapes[1].push([(R + r * Math.cos(v)) * Math.cos(u * 1), r * Math.sin(v), (R + r * Math.cos(v)) * Math.sin(u)]);
-    // 波浪平面
-    const gx = (i % 45) / 22 - 1, gz = Math.floor(i / 45) / (N / 45 / 2) - 1;
-    shapes[2].push([gx * 1.4, Math.sin(gx * 4) * Math.cos(gz * 4) * 0.2, gz * 1.4]);
-    // 双螺旋
-    const a = t * Math.PI * 16, side = i % 2 ? 1 : -1;
-    shapes[3].push([Math.cos(a) * 0.5 * side, (t - 0.5) * 2.4, Math.sin(a) * 0.5 * side]);
+    dustPos[i * 3] = (rnd() - 0.5) * 5;
+    dustPos[i * 3 + 1] = (rnd() - 0.5) * 2.8;
+    dustPos[i * 3 + 2] = -2.2 + rnd() * 3.2;
   }
-  const pts = shapes[0].map((p) => [...p]);
-  const hue = Array.from({ length: N }, (_, i) => i / N);
+  const build = (fn) => {
+    const a = new Float32Array(N * 3);
+    for (let i = 0; i < N; i++) {
+      const v = isDust[i] ? [dustPos[i * 3], dustPos[i * 3 + 1], dustPos[i * 3 + 2]] : fn(i);
+      a.set(v, i * 3);
+    }
+    return a;
+  };
 
-  function resize() {
-    DPR = Math.min(devicePixelRatio || 1, 2);
-    W = cvs.width = innerWidth * DPR;
-    H = cvs.height = innerHeight * DPR;
-    cvs.style.width = innerWidth + "px";
-    cvs.style.height = innerHeight + "px";
-  }
-  resize();
-  addEventListener("resize", resize);
-  addEventListener("pointermove", (e) => {
-    mouse.tx = (e.clientX / innerWidth - 0.5) * 2;
-    mouse.ty = (e.clientY / innerHeight - 0.5) * 2;
+  // galaxy
+  const galaxy = build(() => {
+    if (rnd() < 0.15) return [gauss() * 0.12, gauss() * 0.05, gauss() * 0.12];
+    const arm = (rnd() * 3) | 0, r = Math.pow(rnd(), 0.7) * 1.1 + 0.04;
+    const ang = r * 3.4 + arm * 2.0944 + gauss() * 0.22 / (r + 0.4);
+    return [Math.cos(ang) * r + gauss() * 0.03, gauss() * 0.05 * (1.2 - r), Math.sin(ang) * r + gauss() * 0.03];
+  });
+  // sphere (fibonacci shell)
+  const sphere = build((i) => {
+    const t = (i + 0.5) / N, phi = Math.acos(1 - 2 * t), th = Math.PI * (1 + Math.sqrt(5)) * i;
+    const r = 0.95 + gauss() * 0.015;
+    return [Math.sin(phi) * Math.cos(th) * r, Math.cos(phi) * r, Math.sin(phi) * Math.sin(th) * r];
+  });
+  // DNA double helix
+  const helix = build(() => {
+    const y = (rnd() - 0.5) * 2.4, a = y * 4.2;
+    if (rnd() < 0.18) {
+      const yq = Math.round(y * 8) / 8, aq = yq * 4.2, s = rnd() * 2 - 1;
+      return [Math.cos(aq) * 0.38 * s, yq + gauss() * 0.006, Math.sin(aq) * 0.38 * s];
+    }
+    const side = rnd() < 0.5 ? 0 : Math.PI;
+    return [Math.cos(a + side) * 0.38 + gauss() * 0.02, y, Math.sin(a + side) * 0.38 + gauss() * 0.02];
+  });
+  // torus knot (2,3)
+  const knot = build(() => {
+    const t = rnd() * Math.PI * 2, p = 2, q = 3, r = Math.cos(q * t) + 2;
+    const s = 0.28, tube = 0.07 * Math.sqrt(rnd());
+    const ang = rnd() * Math.PI * 2;
+    return [r * Math.cos(p * t) * s + Math.cos(ang) * tube, -Math.sin(q * t) * s + Math.sin(ang) * tube, r * Math.sin(p * t) * s + gauss() * tube * 0.5];
   });
 
-  const lerp = (a, b, t) => a + (b - a) * t;
-  const ease = (t) => t * t * (3 - 2 * t);
-  const C1 = [124, 249, 255], C2 = [164, 107, 255], C3 = [255, 95, 162];
-  const mix = (t) => {
-    const [a, b, k] = t < 0.5 ? [C1, C2, t * 2] : [C2, C3, (t - 0.5) * 2];
-    return a.map((v, i) => Math.round(lerp(v, b[i], k)));
-  };
-  const colors = hue.map((h) => mix(h));
-
-  let time = 0;
-  function frame() {
-    time += 0.004;
-    mouse.x = lerp(mouse.x, mouse.tx, 0.05);
-    mouse.y = lerp(mouse.y, mouse.ty, 0.05);
-
-    // 根据滚动进度在形状之间插值
-    const max = document.documentElement.scrollHeight - innerHeight || 1;
-    const prog = (scrollY / max) * (shapes.length - 1);
-    const si = Math.min(shapes.length - 2, Math.floor(prog));
-    const k = ease(Math.min(1, prog - si));
-    const A = shapes[si], B = shapes[si + 1];
-
-    ctx.clearRect(0, 0, W, H);
-    const ry = time + mouse.x * 0.6, rx = 0.3 + mouse.y * 0.4 + Math.sin(time * 0.7) * 0.1;
-    const cy = Math.cos(ry), sy = Math.sin(ry), cx = Math.cos(rx), sx = Math.sin(rx);
-    const scale = Math.min(W, H) * 0.36;
-    const ox = W * (innerWidth > 900 ? 0.68 : 0.5), oy = H * 0.5;
-    ctx.globalCompositeOperation = "lighter";
-
+  // particle text
+  const textBuf = new Float32Array(N * 3);
+  let textHalfW = 1;
+  function buildText(worldW) {
+    const fs = 220;
+    const font = `700 ${fs}px "Space Grotesk", "Noto Sans SC", system-ui, sans-serif`;
+    const c = document.createElement("canvas"), x = c.getContext("2d");
+    x.font = font;
+    const w = Math.ceil(x.measureText("YANG").width) + 40, h = Math.ceil(fs * 1.2);
+    c.width = w; c.height = h;
+    x.font = font; x.textBaseline = "middle"; x.fillStyle = "#fff";
+    x.fillText("YANG", 20, h / 2);
+    const d = x.getImageData(0, 0, w, h).data;
+    const px = [];
+    let x0 = w, x1 = 0, y0 = h, y1 = 0;
+    for (let yy = 0; yy < h; yy++)
+      for (let xx = 0; xx < w; xx++)
+        if (d[(yy * w + xx) * 4 + 3] > 128) {
+          px.push(xx, yy);
+          if (xx < x0) x0 = xx; if (xx > x1) x1 = xx; if (yy < y0) y0 = yy; if (yy > y1) y1 = yy;
+        }
+    const scale = worldW / (x1 - x0), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+    const n = px.length / 2;
     for (let i = 0; i < N; i++) {
-      const p = pts[i];
-      const tx = lerp(A[i][0], B[i][0], k), tz = lerp(A[i][2], B[i][2], k);
-      let ty = lerp(A[i][1], B[i][1], k);
-      if (si === 1 || si === 2) ty += Math.sin(tx * 3 + time * 6) * 0.05 * (si === 2 ? 1 - k : k);
-      p[0] = lerp(p[0], tx, 0.08); p[1] = lerp(p[1], ty, 0.08); p[2] = lerp(p[2], tz, 0.08);
-
-      // 旋转
-      let x = p[0] * cy - p[2] * sy;
-      let z = p[0] * sy + p[2] * cy;
-      let y = p[1] * cx - z * sx;
-      z = p[1] * sx + z * cx;
-
-      const persp = 2.6 / (2.6 + z);
-      const X = ox + x * scale * persp, Y = oy + y * scale * persp;
-      const size = Math.max(0.4, persp * 1.6 * DPR);
-      const alpha = Math.max(0.08, Math.min(1, (1.4 - z) * 0.5));
-      const c = colors[i];
-      ctx.fillStyle = `rgba(${c[0]},${c[1]},${c[2]},${alpha})`;
-      ctx.fillRect(X, Y, size, size);
+      if (isDust[i]) { textBuf.set([dustPos[i * 3], dustPos[i * 3 + 1], dustPos[i * 3 + 2]], i * 3); continue; }
+      const j = ((rnd() * n) | 0) * 2;
+      textBuf[i * 3] = (px[j] + rnd() - cx) * scale;
+      textBuf[i * 3 + 1] = -(px[j + 1] + rnd() - cy) * scale;
+      textBuf[i * 3 + 2] = gauss() * 0.02;
     }
-    ctx.globalCompositeOperation = "source-over";
-    if (!reduced) requestAnimationFrame(frame);
+    textHalfW = worldW / 2;
+    return (y1 - y0) / (x1 - x0); // height / width ratio
   }
-  frame();
+
+  const rand = new Float32Array(N * 4);
+  for (let i = 0; i < N; i++) rand.set([rnd(), Math.pow(rnd(), 2.2), rnd(), isDust[i]], i * 4);
+
+  const attr = (name, data, size, usage = gl.STATIC_DRAW) => {
+    const b = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, b);
+    gl.bufferData(gl.ARRAY_BUFFER, data, usage);
+    const loc = gl.getAttribLocation(prog, name);
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 0, 0);
+    return b;
+  };
+  const textGL = attr("aS0", textBuf, 3, gl.DYNAMIC_DRAW);
+  attr("aS1", galaxy, 3); attr("aS2", sphere, 3); attr("aS3", helix, 3); attr("aS4", knot, 3); attr("aR", rand, 4);
+
+  const U = {};
+  ["uW0","uW1","uW2","uW3","uW4","uTime","uAspect","uDPR","uSizeK","uForce","uHover","uIntro","uFlow","uShapeScale","uTextHalfW","uRot","uMouse","uTrail","uTextOffset","uShapeOffset","uClick"]
+    .forEach((n) => (U[n] = gl.getUniformLocation(prog, n)));
+
+  gl.enable(gl.BLEND);
+  gl.blendFunc(gl.ONE, gl.ONE); // additive glow
+  gl.clearColor(0, 0, 0, 0);
+
+  /* ---------- layout ---------- */
+  const stage = $("#stage");
+  let aspect = 1, dpr = 1;
+  function layoutText() {
+    const r = stage.getBoundingClientRect();
+    const u = 2 / innerHeight; // px → world units
+    const ratio = buildText(1); // probe ratio
+    const worldW = Math.min(r.width * u * 0.92, (r.height * u * 0.9) / ratio, aspect * 1.9);
+    buildText(worldW);
+    gl.bindBuffer(gl.ARRAY_BUFFER, textGL);
+    gl.bufferSubData(gl.ARRAY_BUFFER, 0, textBuf);
+  }
+  function resize() {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    cvs.width = innerWidth * dpr;
+    cvs.height = innerHeight * dpr;
+    cvs.style.width = innerWidth + "px";
+    cvs.style.height = innerHeight + "px";
+    gl.viewport(0, 0, cvs.width, cvs.height);
+    aspect = innerWidth / innerHeight;
+    layoutText();
+  }
+  resize();
+  let rt;
+  addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(resize, 150); });
+  if (document.fonts) document.fonts.ready.then(layoutText);
+
+  /* ---------- input ---------- */
+  const toWorld = (cx, cy) => [((cx / innerWidth) * 2 - 1) * aspect, 1 - (cy / innerHeight) * 2];
+  const m = { x: 99, y: 99, sx: 99, sy: 99, tx: 99, ty: 99, px: 99, py: 99, force: 0, hover: 0, in: false };
+  addEventListener("pointermove", (e) => {
+    [m.x, m.y] = toWorld(e.clientX, e.clientY);
+    if (!m.in) { m.sx = m.tx = m.px = m.x; m.sy = m.ty = m.py = m.y; m.in = true; }
+  });
+  document.addEventListener("pointerleave", () => (m.in = false));
+  addEventListener("blur", () => (m.in = false));
+  let click = [0, 0, -99];
+  addEventListener("pointerdown", (e) => {
+    if (e.target.closest("a, button, input, .term")) return;
+    const [x, y] = toWorld(e.clientX, e.clientY);
+    click = [x, y, time];
+  });
+
+  /* ---------- scroll → shape ---------- */
+  const anchors = [".hero", "#about", "#work", "#journey", "#terminal"].map((s) => $(s));
+  let lastScroll = scrollY, scrollVel = 0;
+  function weights() {
+    const mid = scrollY + innerHeight * 0.5;
+    const tops = anchors.map((el, i) => (i === 0 ? 0 : el.offsetTop));
+    let i = 0;
+    while (i < tops.length - 1 && mid > tops[i + 1]) i++;
+    const w = [0, 0, 0, 0, 0];
+    if (i >= tops.length - 1) { w[tops.length - 1] = 1; return w; }
+    const span = tops[i + 1] - tops[i];
+    const f = Math.min(1, Math.max(0, (mid - tops[i]) / span));
+    const k = f < 0.55 ? 0 : f > 1 ? 1 : ((f - 0.55) / 0.45) ** 2 * (3 - 2 * ((f - 0.55) / 0.45));
+    w[i] = 1 - k; w[i + 1] = k;
+    return w;
+  }
+
+  /* ---------- loop ---------- */
+  let time = 0, intro = 0, started = false, last = performance.now();
+  const lerp = (a, b, t) => a + (b - a) * t;
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    if (!reduced) time += dt;
+    if (started) intro = reduced ? 1 : Math.min(1, intro + dt / 2.6);
+
+    // pointer physics
+    const tx = m.in ? m.x : 99, ty = m.in ? m.y : 99;
+    m.sx = lerp(m.sx, tx, 0.35); m.sy = lerp(m.sy, ty, 0.35);
+    m.tx = lerp(m.tx, tx, 0.07); m.ty = lerp(m.ty, ty, 0.07);
+    const speed = m.in ? Math.hypot(m.x - m.px, m.y - m.py) / Math.max(dt, 1e-3) : 0;
+    m.px = m.x; m.py = m.y;
+    const target = Math.min(1.4, speed * 0.35);
+    m.force = target > m.force ? lerp(m.force, target, 0.3) : m.force * 0.94;
+    m.hover = lerp(m.hover, m.in ? 1 : 0, 0.1);
+
+    // scroll turbulence
+    scrollVel = lerp(scrollVel, Math.abs(scrollY - lastScroll) / Math.max(dt, 1e-3) / innerHeight, 0.1);
+    lastScroll = scrollY;
+
+    const w = weights();
+    const r = stage.getBoundingClientRect();
+    const [sx, sy] = toWorld(r.left + r.width / 2, r.top + r.height / 2);
+    const wide = innerWidth > 900;
+
+    gl.uniform1f(U.uW0, w[0]); gl.uniform1f(U.uW1, w[1]); gl.uniform1f(U.uW2, w[2]); gl.uniform1f(U.uW3, w[3]); gl.uniform1f(U.uW4, w[4]);
+    gl.uniform1f(U.uTime, time);
+    gl.uniform1f(U.uAspect, aspect);
+    gl.uniform1f(U.uDPR, dpr);
+    gl.uniform1f(U.uSizeK, Math.min(1.3, Math.max(0.75, innerHeight / 900)));
+    gl.uniform1f(U.uForce, reduced ? 0 : m.force);
+    gl.uniform1f(U.uHover, m.hover);
+    gl.uniform1f(U.uIntro, intro);
+    gl.uniform1f(U.uFlow, reduced ? 0 : 0.012 + Math.min(0.08, scrollVel * 0.04));
+    gl.uniform1f(U.uShapeScale, Math.min(0.62, aspect * 0.8));
+    gl.uniform1f(U.uTextHalfW, textHalfW);
+    gl.uniform2f(U.uRot, time * 0.12 + m.sx * (m.in ? 0.25 : 0) , 0.38 + (m.in ? m.sy * 0.15 : 0));
+    gl.uniform2f(U.uMouse, m.sx, m.sy);
+    gl.uniform2f(U.uTrail, m.tx, m.ty);
+    gl.uniform2f(U.uTextOffset, sx, sy);
+    gl.uniform2f(U.uShapeOffset, wide ? aspect * 0.42 : 0, 0);
+    gl.uniform3f(U.uClick, click[0], click[1], click[2]);
+
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.drawArrays(gl.POINTS, 0, N);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  return { start: () => (started = true) };
 })();
 
 /* ---------------- 自定义光标 & 磁吸 ---------------- */
