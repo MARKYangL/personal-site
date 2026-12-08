@@ -47,7 +47,7 @@
   </script>
 
   <link rel="preload" href="fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="style.css?v=11" />
+  <link rel="stylesheet" href="style.css?v=12" />
 </head>
 <body>
   <canvas id="bg"></canvas>
@@ -138,16 +138,17 @@
           <img src="lens.webp" alt="Lens: the original frame next to Sobel edges colored by direction" width="1200" height="630" loading="lazy" decoding="async" />
         </a>
         <div class="feature-body">
-          <span class="feature-kicker">WebGL2 · GLSL · JavaScript</span>
+          <span class="feature-kicker">WebGL2 · GLSL · Computer vision</span>
           <h3>Lens</h3>
-          <p data-i18n="lab.lens">Real-time image processing on the GPU, in the browser. Stack filters on your camera, an image or a video.</p>
+          <p data-i18n="lab.lens">Real-time image processing and computer vision on the GPU, in the browser. Stack filters on your camera, or watch a simulated highway enforcement camera at work.</p>
           <ul class="feature-points">
             <li data-i18n="lab.p1">11 shader filters, including 5-pass Canny edge detection, Kuwahara oil paint and a bilateral cartoon effect</li>
-            <li data-i18n="lab.p2">A render graph with ping-pong framebuffers and no per-frame allocation</li>
+            <li data-i18n="lab.p2">A traffic camera built from scratch: GPU background subtraction, vehicle tracking, calibrated speed measurement, lane-violation detection and licence plate reading (100% of plates and under 1% speed error against ground truth)</li>
             <li data-i18n="lab.p3">GPU output verified pixel by pixel against a JavaScript reference, with a built-in CPU vs GPU benchmark</li>
           </ul>
           <div class="feature-cta">
             <a href="https://markyangl.github.io/lens/" target="_blank" rel="noopener" class="btn primary"><span data-i18n="lab.demo">Live demo ↗</span></a>
+            <a href="https://markyangl.github.io/lens/traffic.html" target="_blank" rel="noopener" class="btn ghost"><span data-i18n="lab.traffic">Traffic camera ↗</span></a>
             <a href="https://github.com/MARKYangL/lens" target="_blank" rel="noopener" class="btn ghost"><span data-i18n="lab.code">Source code</span></a>
           </div>
         </div>
@@ -200,6 +201,6 @@
     </div>
   </div>
 
-  <script src="main.js?v=11"></script>
+  <script src="main.js?v=12"></script>
 </body>
 </html>
