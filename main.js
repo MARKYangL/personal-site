@@ -73,6 +73,7 @@ const I18N = {
     "contact.linkedin": "Connect on LinkedIn",
     "contact.big": "Let's build<br /><span class=\"gradient\">something great.</span>",
     clock: "Los Angeles", locale: "en-US",
+    title: "Yang Li · Full-Stack Software Engineer",
     meta: "Yang Li — full-stack software engineer in Los Angeles. Scalable cloud systems, AWS, Java, Python, React.",
   },
   zh: {
@@ -91,6 +92,7 @@ const I18N = {
     "contact.linkedin": "在 LinkedIn 上联系我",
     "contact.big": "一起<br /><span class=\"gradient\">做点了不起的事。</span>",
     clock: "洛杉矶时间", locale: "zh-CN",
+    title: "Yang Li · 全栈软件工程师",
     meta: "Yang Li —— 洛杉矶的全栈软件工程师，专注可扩展云系统、AWS、Java、Python、React。",
   },
 };
@@ -138,6 +140,7 @@ $("#year").textContent = new Date().getFullYear();
 
 function applyLang() {
   document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+  document.title = t("title");
   $('meta[name="description"]').content = t("meta");
   $$("[data-i18n]").forEach((el) => (el.innerHTML = t(el.dataset.i18n)));
   if (!fine) $(".stage-hint").innerHTML = t("hero.hintTouch");
@@ -174,10 +177,16 @@ function setLang(next) {
 }
 $("#lang-toggle").addEventListener("click", () => setLang(lang === "en" ? "zh" : "en"));
 
+let particles = null;
 function start() {
-  if (particles) particles.start();
+  $$(".hero .reveal").forEach((el) => el.classList.add("in"));
   $$(".scramble").forEach((el, i) => setTimeout(() => scramble(el), i * 250));
-  setTimeout(() => $$(".hero .reveal").forEach((el) => el.classList.add("in")), 200);
+  // let the text paint first, then spin up the particle engine
+  requestAnimationFrame(() => setTimeout(() => {
+    try { particles = initParticles(); } catch (e) { console.warn(e); }
+    if (particles) particles.start();
+    else document.documentElement.classList.add("no-webgl");
+  }, 0));
 }
 
 /* ---------------- Scramble text ---------------- */
@@ -204,7 +213,7 @@ function scramble(el) {
  *  - Scroll: morphs galaxy → sphere → DNA helix → torus knot
  *  - Depth of field, noise flow, additive glow
  * ================================================================ */
-const particles = (function () {
+function initParticles() {
   const cvs = $("#bg");
   const gl = cvs.getContext("webgl", { antialias: false, alpha: true, premultipliedAlpha: true, powerPreference: "high-performance" });
   if (!gl) return null;
@@ -339,21 +348,22 @@ const particles = (function () {
     return a;
   };
 
+  const shapeFns = [];
   // galaxy
-  const galaxy = build(() => {
+  shapeFns.push(() => {
     if (rnd() < 0.15) return [gauss() * 0.12, gauss() * 0.05, gauss() * 0.12];
     const arm = (rnd() * 3) | 0, r = Math.pow(rnd(), 0.7) * 1.1 + 0.04;
     const ang = r * 3.4 + arm * 2.0944 + gauss() * 0.22 / (r + 0.4);
     return [Math.cos(ang) * r + gauss() * 0.03, gauss() * 0.05 * (1.2 - r), Math.sin(ang) * r + gauss() * 0.03];
   });
   // sphere (fibonacci shell)
-  const sphere = build((i) => {
+  shapeFns.push((i) => {
     const t = (i + 0.5) / N, phi = Math.acos(1 - 2 * t), th = Math.PI * (1 + Math.sqrt(5)) * i;
     const r = 0.95 + gauss() * 0.015;
     return [Math.sin(phi) * Math.cos(th) * r, Math.cos(phi) * r, Math.sin(phi) * Math.sin(th) * r];
   });
   // DNA double helix
-  const helix = build(() => {
+  shapeFns.push(() => {
     const y = (rnd() - 0.5) * 2.4, a = y * 4.2;
     if (rnd() < 0.18) {
       const yq = Math.round(y * 8) / 8, aq = yq * 4.2, s = rnd() * 2 - 1;
@@ -363,7 +373,7 @@ const particles = (function () {
     return [Math.cos(a + side) * 0.38 + gauss() * 0.02, y, Math.sin(a + side) * 0.38 + gauss() * 0.02];
   });
   // torus knot (2,3)
-  const knot = build(() => {
+  shapeFns.push(() => {
     const t = rnd() * Math.PI * 2, p = 2, q = 3, r = Math.cos(q * t) + 2;
     const s = 0.28, tube = 0.07 * Math.sqrt(rnd());
     const ang = rnd() * Math.PI * 2;
@@ -373,11 +383,14 @@ const particles = (function () {
   // particle text
   const textBuf = new Float32Array(N * 3);
   let textHalfW = 1;
-  function buildText(worldW) {
-    const fs = 220, lh = fs * 1.02;
+  const sampleCache = new Map();
+  function sampleText() {
     const lines = aspect < 0.9 ? NAME_LINES_NARROW : NAME_LINES;
+    const key = lines.join("|");
+    if (sampleCache.has(key)) return sampleCache.get(key);
+    const fs = 220, lh = fs * 1.02;
     const font = `700 ${fs}px "Space Grotesk", system-ui, sans-serif`;
-    const c = document.createElement("canvas"), x = c.getContext("2d");
+    const c = document.createElement("canvas"), x = c.getContext("2d", { willReadFrequently: true });
     x.font = font;
     const w = Math.ceil(Math.max(...lines.map((l) => x.measureText(l).width))) + 40;
     const h = Math.ceil(lh * lines.length + fs * 0.4);
@@ -393,6 +406,12 @@ const particles = (function () {
           px.push(xx, yy);
           if (xx < x0) x0 = xx; if (xx > x1) x1 = xx; if (yy < y0) y0 = yy; if (yy > y1) y1 = yy;
         }
+    const res = { px, x0, x1, y0, y1, ratio: (y1 - y0) / (x1 - x0) };
+    sampleCache.set(key, res);
+    return res;
+  }
+  function buildText(S, worldW) {
+    const { px, x0, x1, y0, y1 } = S;
     const scale = worldW / (x1 - x0), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
     const n = px.length / 2;
     for (let i = 0; i < N; i++) {
@@ -403,7 +422,6 @@ const particles = (function () {
       textBuf[i * 3 + 2] = gauss() * 0.02;
     }
     textHalfW = worldW / 2;
-    return (y1 - y0) / (x1 - x0); // height / width ratio
   }
 
   const rand = new Float32Array(N * 4);
@@ -419,7 +437,17 @@ const particles = (function () {
     return b;
   };
   const textGL = attr("aS0", textBuf, 3, gl.DYNAMIC_DRAW);
-  attr("aS1", galaxy, 3); attr("aS2", sphere, 3); attr("aS3", helix, 3); attr("aS4", knot, 3); attr("aR", rand, 4);
+  const blank = new Float32Array(N * 3);
+  const shapeGL = ["aS1", "aS2", "aS3", "aS4"].map((n) => attr(n, blank, 3));
+  attr("aR", rand, 4);
+  const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 1));
+  // the sphere also gives the intro its fly-in directions, so it is needed right away
+  gl.bindBuffer(gl.ARRAY_BUFFER, shapeGL[1]);
+  gl.bufferData(gl.ARRAY_BUFFER, build(shapeFns[1]), gl.STATIC_DRAW);
+  shapeFns.forEach((fn, k) => k !== 1 && idle(() => {
+    gl.bindBuffer(gl.ARRAY_BUFFER, shapeGL[k]);
+    gl.bufferData(gl.ARRAY_BUFFER, build(fn), gl.STATIC_DRAW);
+  }, { timeout: 1500 + k * 300 }));
 
   const U = {};
   ["uW0","uW1","uW2","uW3","uW4","uTime","uAspect","uDPR","uSizeK","uForce","uHover","uIntro","uFlow","uShapeScale","uTextHalfW","uRot","uMouse","uTrail","uTilt","uTextOffset","uShapeOffset","uClick"]
@@ -432,12 +460,22 @@ const particles = (function () {
   /* ---------- layout ---------- */
   const stage = $("#stage");
   let aspect = 1, dpr = 1;
-  function layoutText() {
+  const anchors = [".hero", "#about", "#work", "#journey", "#contact"].map((s) => $(s));
+  let tops = [0, 0, 0, 0, 0], stageBox = { cx: 0, cy: 0, w: 1, h: 1 };
+  function measure() {
+    tops = anchors.map((el, i) => (i === 0 ? 0 : el.getBoundingClientRect().top + scrollY));
     const r = stage.getBoundingClientRect();
+    stageBox = { cx: r.left + r.width / 2, cy: r.top + scrollY + r.height / 2, w: r.width, h: r.height };
+  }
+  measure();
+  if (window.ResizeObserver) new ResizeObserver(measure).observe(document.body);
+  langListeners.push(() => requestAnimationFrame(measure));
+  function layoutText() {
+    measure();
     const u = 2 / innerHeight; // px → world units
-    const ratio = buildText(1); // probe ratio
-    const worldW = Math.min(r.width * u * 0.92, (r.height * u * 0.9) / ratio, aspect * 1.9);
-    buildText(worldW);
+    const S = sampleText();
+    const worldW = Math.min(stageBox.w * u * 0.92, (stageBox.h * u * 0.9) / S.ratio, aspect * 1.9);
+    buildText(S, worldW);
     gl.bindBuffer(gl.ARRAY_BUFFER, textGL);
     gl.bufferSubData(gl.ARRAY_BUFFER, 0, textBuf);
   }
@@ -454,7 +492,7 @@ const particles = (function () {
   resize();
   let rt;
   addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(resize, 150); });
-  if (document.fonts) document.fonts.ready.then(layoutText);
+  if (document.fonts) document.fonts.ready.then(() => { sampleCache.clear(); layoutText(); });
 
   /* ---------- input ---------- */
   const toWorld = (cx, cy) => [((cx / innerWidth) * 2 - 1) * aspect, 1 - (cy / innerHeight) * 2];
@@ -483,11 +521,9 @@ const particles = (function () {
   });
 
   /* ---------- scroll → shape ---------- */
-  const anchors = [".hero", "#about", "#work", "#journey", "#contact"].map((s) => $(s));
   let lastScroll = scrollY, scrollVel = 0;
   function weights() {
     const mid = scrollY + innerHeight * 0.5;
-    const tops = anchors.map((el, i) => (i === 0 ? 0 : el.offsetTop));
     let i = 0;
     while (i < tops.length - 1 && mid > tops[i + 1]) i++;
     const w = [0, 0, 0, 0, 0];
@@ -543,8 +579,7 @@ const particles = (function () {
     lastScroll = scrollY;
 
     const w = weights();
-    const r = stage.getBoundingClientRect();
-    const [sx, sy] = toWorld(r.left + r.width / 2, r.top + r.height / 2);
+    const [sx, sy] = toWorld(stageBox.cx, stageBox.cy - scrollY);
     const wide = innerWidth > 900;
 
     gl.uniform1f(U.uW0, w[0]); gl.uniform1f(U.uW1, w[1]); gl.uniform1f(U.uW2, w[2]); gl.uniform1f(U.uW3, w[3]); gl.uniform1f(U.uW4, w[4]);
@@ -573,7 +608,7 @@ const particles = (function () {
   requestAnimationFrame(frame);
 
   return { start: () => (started = true), stats: () => ({ drawCount, N }) };
-})();
+}
 
 /* ---------------- Tilt cards (desktop only) ---------------- */
 if (fine) {
@@ -650,7 +685,7 @@ langListeners.push(tickClock);
   const out = $("#term-out"), input = $("#term-in"), body = $("#term-body");
   const history = [];
   let hi = 0;
-  const print = (html) => { const d = document.createElement("div"); d.className = "o"; d.innerHTML = html; out.appendChild(d); body.scrollTop = body.scrollHeight; };
+  const print = (html) => { const d = document.createElement("div"); d.className = "o"; d.innerHTML = html; out.appendChild(d); if (!$("#term-overlay").hidden) body.scrollTop = body.scrollHeight; };
   const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
   const TXT = {
