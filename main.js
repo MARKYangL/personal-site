@@ -231,7 +231,7 @@ const particles = (function () {
   attribute vec4 aR; // colorT, size, phase, dust
   uniform float uW0, uW1, uW2, uW3, uW4;
   uniform float uTime, uAspect, uDPR, uSizeK, uForce, uHover, uIntro, uFlow, uShapeScale, uTextHalfW;
-  uniform vec2 uRot, uMouse, uTrail, uTextOffset, uShapeOffset;
+  uniform vec2 uRot, uMouse, uTrail, uTilt, uTextOffset, uShapeOffset;
   uniform vec3 uClick;
   varying vec3 vColor;
   varying float vAlpha;
@@ -264,7 +264,7 @@ const particles = (function () {
     ) * uFlow * (1.0 + dust * 2.0);
 
     vec3 p = rotX(rotY(shape, uRot.x), uRot.y) + vec3(uShapeOffset, 0.0) * (1.0 - tw);
-    vec3 t = rotX(rotY(aS0, uMouse.x * 0.12 * (1.0 - dust)), -uMouse.y * 0.08 * (1.0 - dust));
+    vec3 t = rotX(rotY(aS0, uTilt.x * 0.12 * (1.0 - dust)), -uTilt.y * 0.08 * (1.0 - dust));
     t.xy += uTextOffset * (1.0 - dust);
     vec3 pos = p + t * tw + flow;
 
@@ -429,7 +429,7 @@ const particles = (function () {
   attr("aS1", galaxy, 3); attr("aS2", sphere, 3); attr("aS3", helix, 3); attr("aS4", knot, 3); attr("aR", rand, 4);
 
   const U = {};
-  ["uW0","uW1","uW2","uW3","uW4","uTime","uAspect","uDPR","uSizeK","uForce","uHover","uIntro","uFlow","uShapeScale","uTextHalfW","uRot","uMouse","uTrail","uTextOffset","uShapeOffset","uClick"]
+  ["uW0","uW1","uW2","uW3","uW4","uTime","uAspect","uDPR","uSizeK","uForce","uHover","uIntro","uFlow","uShapeScale","uTextHalfW","uRot","uMouse","uTrail","uTilt","uTextOffset","uShapeOffset","uClick"]
     .forEach((n) => (U[n] = gl.getUniformLocation(prog, n)));
 
   gl.enable(gl.BLEND);
@@ -465,12 +465,17 @@ const particles = (function () {
 
   /* ---------- input ---------- */
   const toWorld = (cx, cy) => [((cx / innerWidth) * 2 - 1) * aspect, 1 - (cy / innerHeight) * 2];
-  const m = { x: 99, y: 99, sx: 99, sy: 99, tx: 99, ty: 99, px: 99, py: 99, force: 0, hover: 0, in: false };
+  // 99 = "no pointer" (far off-screen). Tilt uses its own value that eases back to 0, never the 99 placeholder.
+  const m = { x: 99, y: 99, sx: 99, sy: 99, tx: 99, ty: 99, px: 99, py: 99, force: 0, hover: 0, in: false, tiltX: 0, tiltY: 0 };
   addEventListener("pointermove", (e) => {
     [m.x, m.y] = toWorld(e.clientX, e.clientY);
     if (!m.in) { m.sx = m.tx = m.px = m.x; m.sy = m.ty = m.py = m.y; m.in = true; }
   });
   document.addEventListener("pointerleave", () => (m.in = false));
+  // touch: finger lifted = no pointer (otherwise the last touch point keeps pushing particles)
+  const lift = (e) => { if (e.pointerType !== "mouse") m.in = false; };
+  addEventListener("pointerup", lift);
+  addEventListener("pointercancel", lift);
   addEventListener("blur", () => (m.in = false));
   let click = [0, 0, -99];
   addEventListener("pointerdown", (e) => {
@@ -514,6 +519,8 @@ const particles = (function () {
     const target = Math.min(1.4, speed * 0.35);
     m.force = target > m.force ? lerp(m.force, target, 0.3) : m.force * 0.94;
     m.hover = lerp(m.hover, m.in ? 1 : 0, 0.1);
+    m.tiltX = lerp(m.tiltX, m.in ? Math.max(-2, Math.min(2, m.x)) : 0, 0.06);
+    m.tiltY = lerp(m.tiltY, m.in ? Math.max(-1, Math.min(1, m.y)) : 0, 0.06);
 
     // scroll turbulence
     scrollVel = lerp(scrollVel, Math.abs(scrollY - lastScroll) / Math.max(dt, 1e-3) / innerHeight, 0.1);
@@ -535,8 +542,9 @@ const particles = (function () {
     gl.uniform1f(U.uFlow, reduced ? 0 : 0.012 + Math.min(0.08, scrollVel * 0.04));
     gl.uniform1f(U.uShapeScale, Math.min(0.62, aspect * 0.8));
     gl.uniform1f(U.uTextHalfW, textHalfW);
-    gl.uniform2f(U.uRot, time * 0.12 + m.sx * (m.in ? 0.25 : 0) , 0.38 + (m.in ? m.sy * 0.15 : 0));
+    gl.uniform2f(U.uRot, time * 0.12 + m.tiltX * 0.25, 0.38 + m.tiltY * 0.15);
     gl.uniform2f(U.uMouse, m.sx, m.sy);
+    gl.uniform2f(U.uTilt, m.tiltX, m.tiltY);
     gl.uniform2f(U.uTrail, m.tx, m.ty);
     gl.uniform2f(U.uTextOffset, sx, sy);
     gl.uniform2f(U.uShapeOffset, wide ? aspect * 0.42 : 0, 0);
