@@ -1,29 +1,74 @@
 /* ================================================================
- *  内容配置 —— 改这里就能换成你自己的信息
+ *  Content — edit here. Every text has an English (en) and Chinese (zh) version.
+ *  内容配置 —— 改这里。每段文字都有英文 (en) 和中文 (zh) 两个版本。
  * ================================================================ */
+const DEFAULT_LANG = "en";
+
 const CONFIG = {
-  taglines: [
-    "全栈开发者 / Full-Stack Developer",
-    "把想法变成产品的人",
-    "热爱开源，热爱折腾",
-    "console.log('Hello, World!')",
-  ],
+  taglines: {
+    en: ["Full-Stack Developer", "I turn ideas into products", "Open source enthusiast", "console.log('Hello, World!')"],
+    zh: ["全栈开发者 / Full-Stack Developer", "把想法变成产品的人", "热爱开源，热爱折腾", "console.log('Hello, World!')"],
+  },
   skills: ["TypeScript", "React", "Node.js", "Python", "Go", "Rust", "Linux", "Docker", "PostgreSQL", "WebGL", "AI / LLM", "Design"],
   projects: [
-    { emoji: "🚀", title: "Project Nova", desc: "一个高性能的实时协作平台，支持千人同时在线编辑。", tags: ["TypeScript", "WebSocket", "CRDT"], link: "https://github.com/MARKYangL" },
-    { emoji: "🧠", title: "Mind Engine", desc: "基于大模型的个人知识库，自动整理、检索和关联你的笔记。", tags: ["Python", "LLM", "RAG"], link: "https://github.com/MARKYangL" },
-    { emoji: "🌌", title: "Stellar UI", desc: "一套带物理动效的组件库，让每一次交互都有手感。", tags: ["React", "Motion", "CSS"], link: "https://github.com/MARKYangL" },
-    { emoji: "⚡", title: "Bolt CLI", desc: "用 Rust 写的极速命令行工具，启动时间 < 5ms。", tags: ["Rust", "CLI"], link: "https://github.com/MARKYangL" },
-    { emoji: "🎮", title: "Pixel Arena", desc: "浏览器里的多人像素对战小游戏，周末项目的产物。", tags: ["Canvas", "Go", "Game"], link: "https://github.com/MARKYangL" },
-    { emoji: "📡", title: "Signal", desc: "轻量级服务监控面板，一行命令部署，支持告警推送。", tags: ["Go", "Docker", "Grafana"], link: "https://github.com/MARKYangL" },
+    { emoji: "🚀", title: "Project Nova", tags: ["TypeScript", "WebSocket", "CRDT"], link: "https://github.com/MARKYangL",
+      desc: { en: "A high-performance real-time collaboration platform for thousands of concurrent editors.", zh: "一个高性能的实时协作平台，支持千人同时在线编辑。" } },
+    { emoji: "🧠", title: "Mind Engine", tags: ["Python", "LLM", "RAG"], link: "https://github.com/MARKYangL",
+      desc: { en: "An LLM-powered personal knowledge base that organizes, searches and links your notes.", zh: "基于大模型的个人知识库，自动整理、检索和关联你的笔记。" } },
+    { emoji: "🌌", title: "Stellar UI", tags: ["React", "Motion", "CSS"], link: "https://github.com/MARKYangL",
+      desc: { en: "A component library with physics-based motion — every interaction feels tactile.", zh: "一套带物理动效的组件库，让每一次交互都有手感。" } },
+    { emoji: "⚡", title: "Bolt CLI", tags: ["Rust", "CLI"], link: "https://github.com/MARKYangL",
+      desc: { en: "A blazing-fast command-line tool written in Rust. Starts in under 5ms.", zh: "用 Rust 写的极速命令行工具，启动时间 < 5ms。" } },
+    { emoji: "🎮", title: "Pixel Arena", tags: ["Canvas", "Go", "Game"], link: "https://github.com/MARKYangL",
+      desc: { en: "A multiplayer pixel battle game in the browser. Born on a weekend.", zh: "浏览器里的多人像素对战小游戏，周末项目的产物。" } },
+    { emoji: "📡", title: "Signal", tags: ["Go", "Docker", "Grafana"], link: "https://github.com/MARKYangL",
+      desc: { en: "A lightweight service monitoring dashboard. One-line deploy, alerts included.", zh: "轻量级服务监控面板，一行命令部署，支持告警推送。" } },
   ],
   timeline: [
-    { time: "2026 — 现在", title: "独立开发 & 开源", desc: "做自己想做的产品，持续输出开源项目。" },
-    { time: "2023 — 2026", title: "高级工程师 @ 某科技公司", desc: "负责核心系统架构，带领团队交付多个关键项目。" },
-    { time: "2021 — 2023", title: "全栈工程师 @ 某创业公司", desc: "从 0 到 1 搭建产品，前后端一把梭。" },
-    { time: "2017 — 2021", title: "计算机科学 @ 某大学", desc: "写下第一行 Hello World，从此停不下来。" },
+    { time: { en: "2026 — Now", zh: "2026 — 现在" }, title: { en: "Indie Hacker & Open Source", zh: "独立开发 & 开源" },
+      desc: { en: "Building the products I want to exist and shipping open-source projects.", zh: "做自己想做的产品，持续输出开源项目。" } },
+    { time: { en: "2023 — 2026", zh: "2023 — 2026" }, title: { en: "Senior Engineer @ Tech Company", zh: "高级工程师 @ 某科技公司" },
+      desc: { en: "Owned core system architecture and led the team through several key launches.", zh: "负责核心系统架构，带领团队交付多个关键项目。" } },
+    { time: { en: "2021 — 2023", zh: "2021 — 2023" }, title: { en: "Full-Stack Engineer @ Startup", zh: "全栈工程师 @ 某创业公司" },
+      desc: { en: "Built the product from zero to one, front end to back end.", zh: "从 0 到 1 搭建产品，前后端一把梭。" } },
+    { time: { en: "2017 — 2021", zh: "2017 — 2021" }, title: { en: "B.S. Computer Science @ University", zh: "计算机科学 @ 某大学" },
+      desc: { en: "Wrote my first Hello World. Never stopped since.", zh: "写下第一行 Hello World，从此停不下来。" } },
   ],
   contact: { github: "https://github.com/MARKYangL", email: "hello@example.com" },
+};
+
+/* UI strings — 界面文字 */
+const I18N = {
+  en: {
+    "nav.about": "About", "nav.work": "Work", "nav.journey": "Journey", "nav.terminal": "Terminal", "nav.contact": "Contact",
+    "nav.openTerm": "<kbd>/</kbd> Open terminal",
+    "hero.tag": "Currently building something cool", "hero.hello": "Hi, I'm", "hero.cta": "See my work", "hero.scroll": "SCROLL",
+    "about.title": "About",
+    "about.lead": "I turn <em>ideas</em> into <em>things that run</em>.",
+    "about.p1": "I write code, build products and tinker with new tech. Great work lives where engineering meets taste — it should be fast, and it should feel good.",
+    "about.p2": "When I'm not coding, I'm probably reading, listening to music, or naming my next side project.",
+    "stats.repos": "repositories", "stats.commits": "commits", "stats.coffee": "cups of coffee", "stats.curiosity": "curiosity",
+    "work.title": "Selected Work", "journey.title": "Journey", "terminal.title": "Terminal", "contact.title": "Contact",
+    "contact.big": "Let's build<br /><span class=\"gradient\">something epic.</span>",
+    clock: "Beijing Time", locale: "en-US",
+    boot: ["[ok] Initializing universe…", "[ok] Loading particle engine…", "[ok] Injecting caffeine…", "[ok] Calibrating curiosity…", "[ok] All systems go ✦"],
+    meta: "Yang — developer, maker, explorer.",
+  },
+  zh: {
+    "nav.about": "关于", "nav.work": "作品", "nav.journey": "经历", "nav.terminal": "终端", "nav.contact": "联系",
+    "nav.openTerm": "<kbd>/</kbd> 打开终端",
+    "hero.tag": "正在构建一些很酷的东西", "hero.hello": "你好，我是", "hero.cta": "看看作品", "hero.scroll": "向下滚动",
+    "about.title": "关于我",
+    "about.lead": "我喜欢把 <em>想法</em> 变成 <em>能跑的东西</em>。",
+    "about.p1": "写代码、做产品、折腾新技术。相信好的作品是工程与审美的交集——既要跑得快，也要看着爽。",
+    "about.p2": "不写代码的时候，大概在读书、听歌、或者在想下一个 side project 叫什么名字。",
+    "stats.repos": "个仓库", "stats.commits": "次提交", "stats.coffee": "杯咖啡", "stats.curiosity": "好奇心",
+    "work.title": "精选作品", "journey.title": "经历", "terminal.title": "交互终端", "contact.title": "联系",
+    "contact.big": "一起<br /><span class=\"gradient\">做点牛逼的事？</span>",
+    clock: "北京时间", locale: "zh-CN",
+    boot: ["[ok] 初始化宇宙…", "[ok] 加载粒子引擎…", "[ok] 注入咖啡因…", "[ok] 校准好奇心…", "[ok] 一切就绪 ✦"],
+    meta: "Yang 的个人主页 —— 开发者 / 创造者 / 探索者",
+  },
 };
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -31,7 +76,18 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* ---------------- 渲染内容 ---------------- */
+/* ---------------- Language ---------------- */
+let lang = (() => {
+  const q = new URLSearchParams(location.search).get("lang");
+  if (q === "en" || q === "zh") return q;
+  try { const s = localStorage.getItem("lang"); if (s === "en" || s === "zh") return s; } catch {}
+  return DEFAULT_LANG;
+})();
+const t = (k) => I18N[lang][k] ?? I18N.en[k] ?? k;
+const L = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v[lang] ?? v.en : v);
+const langListeners = [];
+
+/* ---------------- Render ---------------- */
 $("#marquee").innerHTML = [...CONFIG.skills, ...CONFIG.skills].map((s) => `<span>${s}</span>`).join("");
 $("#cards").innerHTML = CONFIG.projects
   .map(
@@ -42,28 +98,62 @@ $("#cards").innerHTML = CONFIG.projects
       <span class="arrow">↗</span>
       <div class="emoji">${p.emoji}</div>
       <h3>${p.title}</h3>
-      <p>${p.desc}</p>
+      <p data-proj="${i}"></p>
     </div>
     <div class="tags">${p.tags.map((t) => `<span>${t}</span>`).join("")}</div>
   </a>`
   )
   .join("");
 $("#timeline").innerHTML = CONFIG.timeline
-  .map((t) => `<li class="reveal"><time>${t.time}</time><h3>${t.title}</h3><p>${t.desc}</p></li>`)
+  .map((_, i) => `<li class="reveal" data-tl="${i}"><time></time><h3></h3><p></p></li>`)
   .join("");
 $("#year").textContent = new Date().getFullYear();
 
-/* ---------------- 加载动画 ---------------- */
-const bootLines = ["[ok] 初始化宇宙…", "[ok] 加载粒子引擎…", "[ok] 注入咖啡因…", "[ok] 校准好奇心…", "[ok] 一切就绪 ✦"];
+function applyLang() {
+  document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+  $('meta[name="description"]').content = t("meta");
+  $$("[data-i18n]").forEach((el) => (el.innerHTML = t(el.dataset.i18n)));
+  $("#hello").dataset.text = t("hero.hello");
+  $$("[data-proj]").forEach((el) => (el.textContent = L(CONFIG.projects[el.dataset.proj].desc)));
+  $$("[data-tl]").forEach((li) => {
+    const it = CONFIG.timeline[li.dataset.tl];
+    li.querySelector("time").textContent = L(it.time);
+    li.querySelector("h3").textContent = L(it.title);
+    li.querySelector("p").textContent = L(it.desc);
+  });
+  $$("#lang-toggle [data-l]").forEach((s) => s.classList.toggle("on", s.dataset.l === lang));
+  langListeners.forEach((fn) => fn());
+}
+applyLang();
+$("#hello").textContent = t("hero.hello");
+
+function setLang(next) {
+  if (next === lang) return;
+  lang = next;
+  try { localStorage.setItem("lang", lang); } catch {}
+  const u = new URL(location.href);
+  u.searchParams.delete("lang");
+  history.replaceState(null, "", u);
+  document.documentElement.classList.add("switching");
+  setTimeout(() => {
+    applyLang();
+    scramble($("#hello"));
+    document.documentElement.classList.remove("switching");
+  }, reduced ? 0 : 250);
+}
+$("#lang-toggle").addEventListener("click", () => setLang(lang === "en" ? "zh" : "en"));
+
+/* ---------------- Loader ---------------- */
 (function boot() {
   let n = 0;
   const num = $("#loader-num"), fill = $("#loader-fill"), log = $("#loader-log");
+  const lines = t("boot");
   const tick = () => {
     n = Math.min(100, n + Math.random() * 9 + 3);
     num.textContent = Math.floor(n);
     fill.style.width = n + "%";
-    const li = Math.min(bootLines.length - 1, Math.floor((n / 100) * bootLines.length));
-    log.innerHTML = bootLines.slice(Math.max(0, li - 2), li + 1).join("<br>");
+    const li = Math.min(lines.length - 1, Math.floor((n / 100) * lines.length));
+    log.innerHTML = lines.slice(Math.max(0, li - 2), li + 1).join("<br>");
     if (n < 100) setTimeout(tick, reduced ? 0 : 60);
     else setTimeout(() => { $("#loader").classList.add("done"); start(); }, 300);
   };
@@ -76,15 +166,17 @@ function start() {
   setTimeout(() => $$(".hero .reveal").forEach((el) => el.classList.add("in")), 200);
 }
 
-/* ---------------- 文字乱码解码 ---------------- */
+/* ---------------- Scramble text ---------------- */
 const GLYPHS = "!<>-_\\/[]{}—=+*^?#01アイウエオカキ";
 function scramble(el) {
   const target = el.dataset.text;
+  const id = (el._sid = (el._sid || 0) + 1);
   let frame = 0;
   const total = 28;
   const run = () => {
+    if (el._sid !== id) return;
     el.textContent = [...target]
-      .map((c, i) => (frame / total > i / target.length ? c : GLYPHS[(Math.random() * GLYPHS.length) | 0]))
+      .map((c, i) => (frame / total > i / target.length || c === " " ? c : GLYPHS[(Math.random() * GLYPHS.length) | 0]))
       .join("");
     if (frame++ < total) requestAnimationFrame(run);
     else el.textContent = target;
@@ -92,18 +184,23 @@ function scramble(el) {
   run();
 }
 
-/* ---------------- 打字机 ---------------- */
+/* ---------------- Typewriter (restarts on language switch) ---------------- */
+let typeGen = 0;
 async function typeLoop() {
+  const gen = ++typeGen;
   const el = $("#typed");
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-  for (let i = 0; ; i = (i + 1) % CONFIG.taglines.length) {
-    const s = CONFIG.taglines[i];
-    for (let k = 1; k <= s.length; k++) { el.textContent = s.slice(0, k); await wait(55); }
+  const alive = () => gen === typeGen;
+  for (let i = 0; alive(); i++) {
+    const list = L(CONFIG.taglines);
+    const s = list[i % list.length];
+    for (let k = 1; k <= s.length && alive(); k++) { el.textContent = s.slice(0, k); await wait(55); }
     await wait(1800);
-    for (let k = s.length; k >= 0; k--) { el.textContent = s.slice(0, k); await wait(25); }
+    for (let k = s.length; k >= 0 && alive(); k--) { el.textContent = s.slice(0, k); await wait(25); }
     await wait(300);
   }
 }
+langListeners.push(() => { if (typeGen) { $("#typed").textContent = ""; typeLoop(); } });
 
 /* ---------------- 3D 粒子背景（随滚动变形） ---------------- */
 (function particles() {
@@ -297,47 +394,74 @@ const navIO = new IntersectionObserver(
 );
 $$("section[id]").forEach((s) => navIO.observe(s));
 
-/* ---------------- 时钟 ---------------- */
-setInterval(() => ($("#clock").textContent = new Date().toLocaleTimeString("zh-CN", { hour12: false }) + " · 北京时间"), 1000);
 
-/* ---------------- 交互终端 ---------------- */
+/* ---------------- Clock ---------------- */
+const tickClock = () => ($("#clock").textContent = new Date().toLocaleTimeString(t("locale"), { hour12: false, timeZone: "Asia/Shanghai" }) + " · " + t("clock"));
+tickClock();
+setInterval(tickClock, 1000);
+langListeners.push(tickClock);
+
+/* ---------------- Interactive terminal ---------------- */
 (function terminal() {
   const out = $("#term-out"), input = $("#term-in"), body = $("#term-body");
   const history = [];
   let hi = 0;
   const print = (html) => { const d = document.createElement("div"); d.className = "o"; d.innerHTML = html; out.appendChild(d); body.scrollTop = body.scrollHeight; };
+  const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+
+  const TXT = {
+    en: {
+      welcome: `Welcome to <b>yang@universe</b> 👋  Type <b>help</b> to see commands.`,
+      help: [["whoami", "who am I"], ["skills", "tech stack"], ["projects", "list projects"], ["contact", "get in touch"], ["github", "open GitHub"], ["neofetch", "system info"], ["date", "current time"], ["lang", "switch language (lang en / lang zh)"], ["matrix", "???"], ["clear", "clear screen"]],
+      helpHead: "Available commands:",
+      whoami: "Yang — developer, maker, lifelong learner.",
+      opening: "Opening GitHub…", neo: "Wake up, Neo…",
+      sudo: `<span class="p">Permission denied.</span> But we love the curiosity 😎`,
+      secret: "🤫 The secret: write more code, attend fewer meetings.",
+      nf: (c) => `command not found: ${c}  — try <b>help</b>`,
+      uptime: "never goes down", langOk: "Language switched to English.",
+    },
+    zh: {
+      welcome: `欢迎来到 <b>yang@universe</b> 👋  输入 <b>help</b> 查看命令。`,
+      help: [["whoami", "我是谁"], ["skills", "技能栈"], ["projects", "作品列表"], ["contact", "联系方式"], ["github", "打开 GitHub"], ["neofetch", "系统信息"], ["date", "当前时间"], ["lang", "切换语言（lang en / lang zh）"], ["matrix", "？？？"], ["clear", "清屏"]],
+      helpHead: "可用命令：",
+      whoami: "Yang —— 开发者、创造者、永远的学习者。",
+      opening: "正在打开 GitHub…", neo: "Wake up, Neo…",
+      sudo: `<span class="p">权限不足：</span>但你的好奇心值得表扬 😎`,
+      secret: "🤫 秘密是：多写代码，少开会。",
+      nf: (c) => `command not found: ${c}  —— 试试 <b>help</b>`,
+      uptime: "永不宕机", langOk: "已切换为中文。",
+    },
+  };
+  const T = () => TXT[lang];
 
   const cmds = {
-    help: () => `可用命令：
-  <b>whoami</b>     我是谁
-  <b>skills</b>     技能栈
-  <b>projects</b>   作品列表
-  <b>contact</b>    联系方式
-  <b>github</b>     打开 GitHub
-  <b>neofetch</b>   系统信息
-  <b>date</b>       当前时间
-  <b>matrix</b>     ？？？
-  <b>clear</b>      清屏`,
-    whoami: () => `Yang —— 开发者、创造者、永远的学习者。`,
+    help: () => T().helpHead + "\n" + T().help.map(([c, d]) => `  <b>${c.padEnd(10)}</b> ${d}`).join("\n"),
+    whoami: () => T().whoami,
     skills: () => CONFIG.skills.map((s) => `<span class="p">▸</span> ${s}`).join("\n"),
-    projects: () => CONFIG.projects.map((p, i) => `<b>[${i + 1}]</b> ${p.emoji} ${p.title} — ${p.desc}`).join("\n"),
+    projects: () => CONFIG.projects.map((p, i) => `<b>[${i + 1}]</b> ${p.emoji} ${p.title} — ${L(p.desc)}`).join("\n"),
     contact: () => `GitHub: <b>${CONFIG.contact.github}</b>\nEmail:  <b>${CONFIG.contact.email}</b>`,
-    github: () => { open(CONFIG.contact.github, "_blank"); return "正在打开 GitHub…"; },
-    date: () => new Date().toString(),
+    github: () => { open(CONFIG.contact.github, "_blank"); return T().opening; },
+    date: () => new Date().toLocaleString(t("locale")),
     neofetch: () => `<b>       ▄▄▄▄▄▄▄       </b>  <span class="p">yang</span>@<span class="p">universe</span>
 <b>     ▄█████████▄     </b>  ──────────────
 <b>    ███ ▀███▀ ███    </b>  <b>OS</b>: Human v${new Date().getFullYear() - 2000}.0
 <b>    ████▄ ▀ ▄████    </b>  <b>Shell</b>: curiosity
-<b>     ▀█████████▀     </b>  <b>Uptime</b>: 永不宕机
+<b>     ▀█████████▀     </b>  <b>Uptime</b>: ${T().uptime}
 <b>       ▀▀▀▀▀▀▀       </b>  <b>Fuel</b>: ☕ × ∞`,
-    matrix: () => { matrixRain(); return "Wake up, Neo…"; },
+    lang: (arg) => {
+      const next = arg === "en" || arg === "zh" ? arg : lang === "en" ? "zh" : "en";
+      setLang(next);
+      return TXT[next].langOk;
+    },
+    matrix: () => { matrixRain(); return T().neo; },
     clear: () => { out.innerHTML = ""; return null; },
-    sudo: () => `<span class="p">权限不足：</span>但你的好奇心值得表扬 😎`,
+    sudo: () => T().sudo,
     ls: () => `about.md  projects/  journey.log  secrets.txt`,
-    "cat secrets.txt": () => `🤫 秘密是：多写代码，少开会。`,
+    cat: (arg) => (arg === "secrets.txt" ? T().secret : arg ? `cat: ${esc(arg)}: No such file or directory` : "cat: missing operand"),
   };
 
-  print(`欢迎来到 <b>yang@universe</b> 👋  输入 <b>help</b> 查看命令。`);
+  print(T().welcome);
 
   input.addEventListener("keydown", (e) => {
     if (e.key === "Enter") {
@@ -345,9 +469,10 @@ setInterval(() => ($("#clock").textContent = new Date().toLocaleTimeString("zh-C
       input.value = "";
       if (!raw) return;
       history.push(raw); hi = history.length;
-      print(`<span style="color:#3dff9a">yang@universe:~$</span> ${raw.replace(/</g, "&lt;")}`);
-      const fn = cmds[raw.toLowerCase()] || cmds[raw.toLowerCase().split(" ")[0]];
-      const res = fn ? fn() : `command not found: ${raw.replace(/</g, "&lt;")}  —— 试试 <b>help</b>`;
+      print(`<span style="color:#3dff9a">yang@universe:~$</span> ${esc(raw)}`);
+      const [name, ...rest] = raw.split(/\s+/);
+      const fn = cmds[name.toLowerCase()];
+      const res = fn ? fn(rest.join(" ").toLowerCase()) : T().nf(esc(raw));
       if (res) print(res);
     } else if (e.key === "ArrowUp") {
       if (hi > 0) input.value = history[--hi]; e.preventDefault();
@@ -401,4 +526,4 @@ function matrixRain() {
 })();
 
 console.log("%c Hi there 👋 ", "background:linear-gradient(90deg,#7cf9ff,#a46bff,#ff5fa2);color:#05060a;font-size:20px;font-weight:bold;padding:6px 12px;border-radius:6px");
-console.log("翻到这里了？说明你也是同道中人。试试在页面上按 / 或 ↑↑↓↓←→←→BA");
+console.log("Found your way here? Press / or try ↑↑↓↓←→←→BA on the page.");
