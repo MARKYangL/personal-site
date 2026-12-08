@@ -47,7 +47,7 @@
   </script>
 
   <link rel="preload" href="fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="style.css?v=10" />
+  <link rel="stylesheet" href="style.css?v=11" />
 </head>
 <body>
   <canvas id="bg"></canvas>
@@ -58,6 +58,7 @@
     <nav>
       <a href="#about" data-i18n="nav.about">About</a>
       <a href="#work" data-i18n="nav.work">Highlights</a>
+      <a href="#lab" data-i18n="nav.lab">Projects</a>
       <a href="#journey" data-i18n="nav.journey">Journey</a>
       <a href="#contact" data-i18n="nav.contact">Contact</a>
     </nav>
@@ -125,10 +126,38 @@
       <div class="cards" id="cards"></div>
     </section>
 
+    <!-- SIDE PROJECTS -->
+    <section id="lab" class="section">
+      <div class="section-head reveal">
+        <span class="idx">03</span>
+        <h2 data-i18n="lab.title">Side Projects</h2>
+      </div>
+      <p class="section-sub reveal" data-i18n="lab.sub">Things I design and build on my own.</p>
+      <article class="feature reveal">
+        <a class="feature-media" href="https://markyangl.github.io/lens/" target="_blank" rel="noopener" aria-label="Lens live demo">
+          <img src="lens.webp" alt="Lens: the original frame next to Sobel edges colored by direction" width="1200" height="630" loading="lazy" decoding="async" />
+        </a>
+        <div class="feature-body">
+          <span class="feature-kicker">WebGL2 · GLSL · JavaScript</span>
+          <h3>Lens</h3>
+          <p data-i18n="lab.lens">Real-time image processing on the GPU, in the browser. Stack filters on your camera, an image or a video.</p>
+          <ul class="feature-points">
+            <li data-i18n="lab.p1">11 shader filters, including 5-pass Canny edge detection, Kuwahara oil paint and a bilateral cartoon effect</li>
+            <li data-i18n="lab.p2">A render graph with ping-pong framebuffers and no per-frame allocation</li>
+            <li data-i18n="lab.p3">GPU output verified pixel by pixel against a JavaScript reference, with a built-in CPU vs GPU benchmark</li>
+          </ul>
+          <div class="feature-cta">
+            <a href="https://markyangl.github.io/lens/" target="_blank" rel="noopener" class="btn primary"><span data-i18n="lab.demo">Live demo ↗</span></a>
+            <a href="https://github.com/MARKYangL/lens" target="_blank" rel="noopener" class="btn ghost"><span data-i18n="lab.code">Source code</span></a>
+          </div>
+        </div>
+      </article>
+    </section>
+
     <!-- JOURNEY -->
     <section id="journey" class="section">
       <div class="section-head reveal">
-        <span class="idx">03</span>
+        <span class="idx">04</span>
         <h2 data-i18n="journey.title">Journey</h2>
       </div>
       <ol class="timeline" id="timeline"></ol>
@@ -137,7 +166,7 @@
     <!-- CONTACT -->
     <section id="contact" class="section contact">
       <div class="section-head reveal">
-        <span class="idx">04</span>
+        <span class="idx">05</span>
         <h2 data-i18n="contact.title">Contact</h2>
       </div>
       <h3 class="contact-big reveal" data-i18n="contact.big">Let's build<br /><span class="gradient">something great.</span></h3>
@@ -171,6 +200,6 @@
     </div>
   </div>
 
-  <script src="main.js?v=10"></script>
+  <script src="main.js?v=11"></script>
 </body>
 </html>
