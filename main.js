@@ -46,6 +46,9 @@ const CONFIG = {
     { time: { en: "2023", zh: "2023" }, title: { en: "Associate's, Software Engineering · Centennial College", zh: "软件工程副学士 · Centennial College" }, desc: { en: "", zh: "" } },
     { time: { en: "2020", zh: "2020" }, title: { en: "Bachelor's, Computer Science · Dalhousie University", zh: "计算机科学学士 · Dalhousie University" }, desc: { en: "", zh: "" } },
   ],
+  // Visitor stats (GoatCounter, free & cookie-free). Put your site code here, e.g. "yangli"
+  // after signing up at https://www.goatcounter.com — leave empty to disable.
+  analytics: { goatcounter: "" },
   contact: {
     github: "https://github.com/MARKYangL",
     linkedin: "https://www.linkedin.com/in/yang-li-836444268/",
@@ -65,7 +68,7 @@ const I18N = {
     "about.lead": "I build <em>scalable systems</em> that <em>stay fast</em>.",
     "about.p1": "Full-stack software engineer with 4 years of experience designing and shipping cloud-based solutions — from distributed microservices on AWS to real-time image processing for high-speed camera systems.",
     "about.p2": "I care about operational excellence and performance: fewer outages, faster queries, less manual work. I work fluently in both English and Chinese.",
-    "stats.years": "years of experience", "stats.uptime": "uptime in production", "stats.accuracy": "model accuracy", "stats.faster": "faster ticket resolution",
+    "stats.years": "years of experience", "stats.yearsDetail": "Full-stack · Cloud", "stats.clouds": "cloud platforms", "stats.langs": "core languages", "stats.spoken": "working languages",
     "work.title": "Highlights", "work.sub": "Selected team projects I've contributed to.", "journey.title": "Journey", "contact.title": "Contact",
     "contact.linkedin": "Connect on LinkedIn",
     "contact.big": "Let's build<br /><span class=\"gradient\">something great.</span>",
@@ -83,7 +86,7 @@ const I18N = {
     "about.lead": "我做 <em>可扩展</em>、<em>跑得快</em> 的系统。",
     "about.p1": "4 年经验的全栈软件工程师，设计并交付云端解决方案——从 AWS 上的分布式微服务，到高速相机系统的实时图像处理。",
     "about.p2": "我在意稳定性和性能：更少的故障、更快的查询、更少的重复劳动。中英文都能流利工作。",
-    "stats.years": "年开发经验", "stats.uptime": "线上可用性", "stats.accuracy": "模型准确率", "stats.faster": "工单处理提速",
+    "stats.years": "年开发经验", "stats.yearsDetail": "全栈 · 云端", "stats.clouds": "个云平台", "stats.langs": "种主力编程语言", "stats.spoken": "种工作语言",
     "work.title": "项目亮点", "work.sub": "我参与过的部分团队项目。", "journey.title": "经历", "contact.title": "联系",
     "contact.linkedin": "在 LinkedIn 上联系我",
     "contact.big": "一起<br /><span class=\"gradient\">做点了不起的事。</span>",
@@ -206,6 +209,7 @@ const particles = (function () {
 
   const mobile = innerWidth < 700 || matchMedia("(pointer: coarse)").matches;
   const N = mobile ? 18000 : 42000;
+  const NAME_LINES = ["YANG LI"], NAME_LINES_NARROW = ["YANG", "LI"];
   const DUST = 0.1; // share of particles floating as background dust
 
   /* ---------- shaders ---------- */
@@ -367,14 +371,16 @@ const particles = (function () {
   const textBuf = new Float32Array(N * 3);
   let textHalfW = 1;
   function buildText(worldW) {
-    const fs = 220;
-    const font = `700 ${fs}px "Space Grotesk", "Noto Sans SC", system-ui, sans-serif`;
+    const fs = 220, lh = fs * 1.02;
+    const lines = aspect < 0.9 ? NAME_LINES_NARROW : NAME_LINES;
+    const font = `700 ${fs}px "Space Grotesk", system-ui, sans-serif`;
     const c = document.createElement("canvas"), x = c.getContext("2d");
     x.font = font;
-    const w = Math.ceil(x.measureText("YANG").width) + 40, h = Math.ceil(fs * 1.2);
+    const w = Math.ceil(Math.max(...lines.map((l) => x.measureText(l).width))) + 40;
+    const h = Math.ceil(lh * lines.length + fs * 0.4);
     c.width = w; c.height = h;
-    x.font = font; x.textBaseline = "middle"; x.fillStyle = "#fff";
-    x.fillText("YANG", 20, h / 2);
+    x.font = font; x.textBaseline = "middle"; x.textAlign = "center"; x.fillStyle = "#fff";
+    lines.forEach((l, k) => x.fillText(l, w / 2, fs * 0.2 + lh * (k + 0.5)));
     const d = x.getImageData(0, 0, w, h).data;
     const px = [];
     let x0 = w, x1 = 0, y0 = h, y1 = 0;
@@ -462,10 +468,15 @@ const particles = (function () {
   addEventListener("pointercancel", lift);
   addEventListener("blur", () => (m.in = false));
   let click = [0, 0, -99];
-  addEventListener("pointerdown", (e) => {
+  addEventListener("click", (e) => {
     if (e.target.closest("a, button, input, .term-overlay")) return;
     const [x, y] = toWorld(e.clientX, e.clientY);
     click = [x, y, time];
+  });
+  stage.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "mouse") return;
+    [m.x, m.y] = toWorld(e.clientX, e.clientY);
+    m.sx = m.tx = m.px = m.x; m.sy = m.ty = m.py = m.y; m.in = true;
   });
 
   /* ---------- scroll → shape ---------- */
@@ -488,9 +499,27 @@ const particles = (function () {
   /* ---------- loop ---------- */
   let time = 0, intro = 0, started = false, last = performance.now();
   const lerp = (a, b, t) => a + (b - a) * t;
+
+  // Adaptive quality: if the device can't keep up, draw fewer particles (never below 30%);
+  // if it has plenty of headroom for a while, slowly bring them back.
+  const MIN_COUNT = Math.floor(N * 0.3);
+  let drawCount = N, perfAcc = 0, perfFrames = 0, goodWindows = 0;
+  function adapt(rawDt) {
+    if (!started || intro < 1 || rawDt > 0.25) return; // skip intro & tab switches
+    perfAcc += rawDt;
+    if (++perfFrames < 45) return;
+    const avg = perfAcc / perfFrames;
+    perfAcc = 0; perfFrames = 0;
+    if (avg > 1 / 40 && drawCount > MIN_COUNT) { drawCount = Math.max(MIN_COUNT, Math.floor(drawCount * 0.75)); goodWindows = 0; }
+    else if (avg < 1 / 56) { if (++goodWindows >= 4 && drawCount < N) { drawCount = Math.min(N, Math.floor(drawCount * 1.15)); goodWindows = 0; } }
+    else goodWindows = 0;
+  }
+
   function frame(now) {
-    const dt = Math.min(0.05, (now - last) / 1000);
+    const rawDt = (now - last) / 1000;
+    const dt = Math.min(0.05, rawDt);
     last = now;
+    adapt(rawDt);
     if (!reduced) time += dt;
     if (started) intro = reduced ? 1 : Math.min(1, intro + dt / 2.6);
 
@@ -535,12 +564,12 @@ const particles = (function () {
     gl.uniform3f(U.uClick, click[0], click[1], click[2]);
 
     gl.clear(gl.COLOR_BUFFER_BIT);
-    gl.drawArrays(gl.POINTS, 0, N);
+    gl.drawArrays(gl.POINTS, 0, drawCount);
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
 
-  return { start: () => (started = true) };
+  return { start: () => (started = true), stats: () => ({ drawCount, N }) };
 })();
 
 /* ---------------- Tilt cards (desktop only) ---------------- */
@@ -759,3 +788,12 @@ console.log("%c Hi there 👋 ", "background:linear-gradient(90deg,#7cf9ff,#a46b
 console.log("Found your way here? Press / or try ↑↑↓↓←→←→BA on the page.");
 
 start();
+
+/* ---------------- Visitor stats (only when configured, only on the real site) ---------------- */
+if (CONFIG.analytics.goatcounter && /^https?:$/.test(location.protocol) && !/^(localhost|127\.)/.test(location.hostname)) {
+  const s = document.createElement("script");
+  s.async = true;
+  s.dataset.goatcounter = `https://${CONFIG.analytics.goatcounter}.goatcounter.com/count`;
+  s.src = "https://gc.zgo.at/count.js";
+  document.head.appendChild(s);
+}

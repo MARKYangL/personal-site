@@ -24,8 +24,29 @@
   <meta name="twitter:description" content="Full-stack software engineer in Los Angeles. 4 years building scalable cloud systems." />
   <meta name="twitter:image" content="https://markyangl.github.io/personal-site/og.png" />
 
+  <!-- Structured data: helps search engines show "Yang Li — Full-Stack Software Engineer" -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Yang Li",
+    "jobTitle": "Full-Stack Software Engineer",
+    "url": "https://markyangl.github.io/personal-site/",
+    "image": "https://markyangl.github.io/personal-site/og.png",
+    "address": { "@type": "PostalAddress", "addressLocality": "Los Angeles", "addressRegion": "CA", "addressCountry": "US" },
+    "worksFor": { "@type": "Organization", "name": "MK Bear Present LTD" },
+    "alumniOf": [
+      { "@type": "CollegeOrUniversity", "name": "Dalhousie University" },
+      { "@type": "CollegeOrUniversity", "name": "Centennial College" }
+    ],
+    "knowsAbout": ["Java", "Python", "C++", "C#", "JavaScript", "React", "Node.js", "AWS", "Azure", "Google Cloud", "Docker", "Kubernetes", "PostgreSQL", "Distributed Systems", "System Design"],
+    "knowsLanguage": ["en", "zh"],
+    "sameAs": ["https://www.linkedin.com/in/yang-li-836444268/", "https://github.com/MARKYangL"]
+  }
+  </script>
+
   <link rel="preload" href="fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="style.css?v=6" />
+  <link rel="stylesheet" href="style.css?v=7" />
 </head>
 <body>
   <canvas id="bg"></canvas>
@@ -56,7 +77,7 @@
         <span class="sr-only">Yang Li</span>
       </h1>
       <div class="hero-stage" id="stage" aria-hidden="true">
-        <span class="big gradient stage-fallback">YANG</span>
+        <span class="big gradient stage-fallback">YANG LI</span>
       </div>
       <p class="stage-hint reveal" data-i18n="hero.hint">✦ Sweep across the name · click anywhere for a shockwave</p>
       <p class="hero-sub reveal" data-i18n="hero.sub">I build scalable cloud systems — from AWS microservices to real-time image pipelines.</p>
@@ -85,10 +106,10 @@
           <p data-i18n="about.p2"></p>
         </div>
         <div class="stats">
-          <div class="stat reveal" data-tilt><b data-count="4" data-suffix="+">0</b><span data-i18n="stats.years">years of experience</span></div>
-          <div class="stat reveal" data-tilt><b data-count="99.9" data-decimals="1" data-suffix="%">0</b><span data-i18n="stats.uptime">uptime in production</span></div>
-          <div class="stat reveal" data-tilt><b data-count="95" data-suffix="%">0</b><span data-i18n="stats.accuracy">model accuracy</span></div>
-          <div class="stat reveal" data-tilt><b data-count="30" data-suffix="%">0</b><span data-i18n="stats.faster">faster ticket resolution</span></div>
+          <div class="stat reveal" data-tilt><b data-count="4" data-suffix="+">0</b><span data-i18n="stats.years">years of experience</span><small data-i18n="stats.yearsDetail">Full-stack · Cloud</small></div>
+          <div class="stat reveal" data-tilt><b data-count="3">0</b><span data-i18n="stats.clouds">cloud platforms</span><small>AWS · Azure · GCP</small></div>
+          <div class="stat reveal" data-tilt><b data-count="4">0</b><span data-i18n="stats.langs">core languages</span><small>Java · Python · C++ · C#</small></div>
+          <div class="stat reveal" data-tilt><b data-count="2">0</b><span data-i18n="stats.spoken">working languages</span><small>English · 中文</small></div>
         </div>
       </div>
     </section>
@@ -149,6 +170,6 @@
     </div>
   </div>
 
-  <script src="main.js?v=6"></script>
+  <script src="main.js?v=7"></script>
 </body>
 </html>

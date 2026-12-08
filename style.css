@@ -97,6 +97,9 @@ html[lang="zh-CN"] .hero-title .line { letter-spacing: .02em; }
   display: grid; place-items: center; margin: 6px 0 4px;
 }
 .stage-fallback { line-height: 1; }
+/* let horizontal drags on the name move particles instead of being eaten by the browser; vertical still scrolls */
+.hero-stage { touch-action: pan-y; }
+@media (max-width: 700px) { .hero-stage { height: clamp(190px, 30vh, 300px); } }
 html.webgl .stage-fallback { visibility: hidden; }
 .stage-hint { font: 12px var(--mono); color: var(--muted); letter-spacing: .08em; margin-bottom: 22px; opacity: .8; }
 html:not(.webgl) .stage-hint { display: none; }
@@ -176,7 +179,8 @@ html:not(.webgl) .stage-hint { display: none; }
 }
 .stat:hover { border-color: rgba(124,249,255,.4); }
 .stat b { display: block; font: 800 clamp(32px, 4vw, 48px) var(--mono); letter-spacing: -1px; }
-.stat span { color: var(--muted); font-size: 14px; }
+.stat span { color: var(--muted); font-size: 14px; display: block; }
+.stat small { display: block; margin-top: 10px; font: 11px var(--mono); color: var(--c1); opacity: .85; letter-spacing: .03em; }
 @media (max-width: 900px) { .about-grid { grid-template-columns: 1fr; } }
 
 /* cards */
