@@ -41,7 +41,7 @@
   <script>
     // language: same preference as the main site
     let lang = "en";
-    try { lang = localStorage.getItem("lang") || (navigator.language || "").toLowerCase().startsWith("zh") && "zh" || "en"; } catch (e) {}
+    try { lang = localStorage.getItem("lang") || (((navigator.languages && navigator.languages[0]) || navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en"); } catch (e) {}
     if (lang === "zh") {
       document.documentElement.lang = "zh-CN";
       document.getElementById("t").textContent = "这个页面飘进了深空。";

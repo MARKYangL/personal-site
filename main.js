@@ -2,7 +2,7 @@
  *  Content — edit here. Every text has an English (en) and Chinese (zh) version.
  *  内容配置 —— 改这里。每段文字都有英文 (en) 和中文 (zh) 两个版本。
  * ================================================================ */
-const DEFAULT_LANG = "en";
+const DEFAULT_LANG = "en"; // used only if the device language cannot be read
 
 const CONFIG = {
   name: "Yang Li",
@@ -105,6 +105,9 @@ let lang = (() => {
   const q = new URLSearchParams(location.search).get("lang");
   if (q === "en" || q === "zh") return q;
   try { const s = localStorage.getItem("lang"); if (s === "en" || s === "zh") return s; } catch {}
+  // no saved choice: follow the visitor's device language (any Chinese variant → zh, anything else → en)
+  const dev = ((navigator.languages && navigator.languages[0]) || navigator.language || "").toLowerCase();
+  if (dev) return dev.startsWith("zh") ? "zh" : "en";
   return DEFAULT_LANG;
 })();
 const t = (k) => I18N[lang][k] ?? I18N.en[k] ?? k;
