@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yang · MARKYangL</title>
+  <meta name="description" content="Yang 的个人主页 —— 开发者 / 创造者 / 探索者" />
+  <meta name="theme-color" content="#05060a" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2305060a'/><text x='50' y='68' font-size='58' text-anchor='middle' fill='%237cf9ff' font-family='monospace' font-weight='700'>Y</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Space+Grotesk:wght@400;500;700&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 加载动画 -->
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="loader-count"><span id="loader-num">0</span>%</div>
+      <div class="loader-bar"><i id="loader-fill"></i></div>
+      <div class="loader-log" id="loader-log"></div>
+    </div>
+  </div>
+
+  <canvas id="bg"></canvas>
+  <div class="noise"></div>
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-dot" id="cursor-dot"></div>
+  <div class="progress" id="progress"></div>
+
+  <header class="nav">
+    <a href="#top" class="logo" data-magnetic>Y<span>.</span></a>
+    <nav>
+      <a href="#about" data-magnetic>关于</a>
+      <a href="#work" data-magnetic>作品</a>
+      <a href="#journey" data-magnetic>经历</a>
+      <a href="#terminal" data-magnetic>终端</a>
+      <a href="#contact" data-magnetic>联系</a>
+    </nav>
+    <button class="kbd-hint" id="open-term" data-magnetic><kbd>/</kbd> 打开终端</button>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-tag reveal"><span class="pulse"></span> 正在构建一些很酷的东西</div>
+      <h1 class="hero-title">
+        <span class="line"><span class="scramble" data-text="你好，我是">你好，我是</span></span>
+        <span class="line big"><span class="gradient scramble" data-text="YANG">YANG</span></span>
+      </h1>
+      <p class="hero-sub reveal">
+        <span class="typed" id="typed"></span><span class="caret">▌</span>
+      </p>
+      <div class="hero-cta reveal">
+        <a href="#work" class="btn primary" data-magnetic><span>看看作品</span></a>
+        <a href="https://github.com/MARKYangL" target="_blank" rel="noopener" class="btn ghost" data-magnetic><span>GitHub ↗</span></a>
+      </div>
+      <div class="scroll-hint"><span></span>向下滚动</div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee">
+      <div class="marquee-track" id="marquee"></div>
+    </div>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <div class="section-head reveal">
+        <span class="idx">01</span>
+        <h2>关于我</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p class="lead">我喜欢把 <em>想法</em> 变成 <em>能跑的东西</em>。</p>
+          <p>写代码、做产品、折腾新技术。相信好的作品是工程与审美的交集——既要跑得快，也要看着爽。</p>
+          <p>不写代码的时候，大概在读书、听歌、或者在想下一个 side project 叫什么名字。</p>
+        </div>
+        <div class="stats">
+          <div class="stat reveal" data-tilt><b data-count="128">0</b><span>个仓库</span></div>
+          <div class="stat reveal" data-tilt><b data-count="4200" data-suffix="+">0</b><span>次提交</span></div>
+          <div class="stat reveal" data-tilt><b data-count="9999" data-suffix="+">0</b><span>杯咖啡</span></div>
+          <div class="stat reveal" data-tilt><b data-count="1" data-suffix="∞">0</b><span>好奇心</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK -->
+    <section id="work" class="section">
+      <div class="section-head reveal">
+        <span class="idx">02</span>
+        <h2>精选作品</h2>
+      </div>
+      <div class="cards" id="cards"></div>
+    </section>
+
+    <!-- JOURNEY -->
+    <section id="journey" class="section">
+      <div class="section-head reveal">
+        <span class="idx">03</span>
+        <h2>经历</h2>
+      </div>
+      <ol class="timeline" id="timeline"></ol>
+    </section>
+
+    <!-- TERMINAL -->
+    <section id="terminal" class="section">
+      <div class="section-head reveal">
+        <span class="idx">04</span>
+        <h2>交互终端</h2>
+      </div>
+      <div class="term reveal" id="term">
+        <div class="term-bar">
+          <i></i><i></i><i></i>
+          <span>yang@universe: ~</span>
+        </div>
+        <div class="term-body" id="term-body">
+          <div id="term-out"></div>
+          <div class="term-line">
+            <span class="prompt">yang@universe:~$</span>
+            <input id="term-in" autocomplete="off" spellcheck="false" aria-label="终端输入" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section contact">
+      <div class="section-head reveal">
+        <span class="idx">05</span>
+        <h2>联系</h2>
+      </div>
+      <h3 class="contact-big reveal">一起<br /><span class="gradient">做点牛逼的事？</span></h3>
+      <div class="contact-links reveal">
+        <a href="https://github.com/MARKYangL" target="_blank" rel="noopener" data-magnetic>GitHub</a>
+        <a href="mailto:hello@example.com" data-magnetic>Email</a>
+        <a href="#" data-magnetic>Twitter / X</a>
+        <a href="#" data-magnetic>Blog</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© <span id="year"></span> Yang</span>
+    <span id="clock"></span>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
