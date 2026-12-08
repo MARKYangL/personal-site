@@ -48,7 +48,7 @@ const CONFIG = {
   ],
   // Visitor stats (GoatCounter, free & cookie-free). Put your site code here, e.g. "yangli"
   // after signing up at https://www.goatcounter.com — leave empty to disable.
-  analytics: { goatcounter: "" },
+  analytics: { goatcounter: "markli" },
   contact: {
     github: "https://github.com/MARKYangL",
     linkedin: "https://www.linkedin.com/in/yang-li-836444268/",
