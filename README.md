@@ -8,16 +8,14 @@ A zero-dependency static personal site, bilingual (English by default, Chinese a
 
 ## 特性
 
-- 中英双语：按访客设备语言自动选择（系统是中文就显示中文，其他显示英文）；导航栏 `EN / 中` 一键切换并记住选择；`?lang=zh` / `?lang=en` 直接打开指定语言
-- WebGL 粒子引擎（桌面约 4.2 万、手机约 1.8 万个粒子）：发光叠加、景深虚化、噪声流动
-- 粒子名字：首屏的 "YANG LI" 由粒子组成（窄屏自动分两行），打开页面时从四面八方汇聚；鼠标/手指扫过会吹散粒子，点击释放冲击波
-- 滚动变形：名字 → 星系 → 球体 → DNA 双螺旋 → 环面结
-- 终端彩蛋：按 `/` 弹出（`help`、`whoami`、`projects`、`contact`、`neofetch`、`matrix`、`exit`），`Esc` 关闭
-- 字体放在仓库里自带，不依赖 Google Fonts，国内也能正常加载；中文使用系统自带字体
+- 中英双语：按访客设备语言自动选择（系统是中文就显示中文，其他显示英文）；导航栏的 `EN | 中` 分段控件一键切换并记住选择；`?lang=zh` / `?lang=en` 直接打开指定语言
+- iOS 风格的视觉：系统色（强调色 `#007AFF`）、浅灰分组背景 `#F2F2F7` 上的白色圆角卡片（圆角 20 px）、半透明导航栏（`blur(20px) saturate(180%)`），跟随系统自动切换浅色 / 深色
+- 动效用弹簧曲线：SwiftUI 的 `.smooth` / `.snappy` / `.bouncy`（时长 0.5 s，bounce 0 / 0.15 / 0.3）换算成 CSS `linear()`；按钮按下缩到 0.96，松手回弹
+- 不打包字体，直接用系统字体（苹果设备上是 San Francisco，中文用系统中文字体）
+- 终端彩蛋：按 `/` 或点页脚的 Terminal 打开（`help`、`whoami`、`projects`、`contact`、`neofetch`、`matrix`、`exit`），`Esc` 关闭
 - 分享预览图（`og.png`），链接发到微信 / LinkedIn / X 时会显示卡片
-- 自适应画质：设备跑不动时自动减少粒子（最低 30%），流畅时再慢慢加回来
-- 自定义 404 页面（可互动的粒子 "404"），以及 `robots.txt`、`sitemap.xml` 和给搜索引擎看的个人信息结构化数据
-- 响应式，支持 `prefers-reduced-motion`；不支持 WebGL 时自动回退为普通文字
+- 自定义 404 页面，以及 `robots.txt`、`sitemap.xml` 和给搜索引擎看的个人信息结构化数据
+- 响应式，支持 `prefers-reduced-motion`（位移动画改为 150 ms 淡入淡出）
 
 ## 自定义
 
@@ -42,7 +40,3 @@ python3 -m http.server 8000
 ```
 
 然后打开 http://localhost:8000
-
-## 字体
-
-`fonts/` 里是 [Space Grotesk](https://github.com/floriankarsten/space-grotesk) 和 [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) 的拉丁字符子集，均为 SIL Open Font License 1.1 授权。

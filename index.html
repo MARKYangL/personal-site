@@ -5,9 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Yang Li · Full-Stack Software Engineer</title>
   <meta name="description" content="Yang Li — full-stack software engineer in Los Angeles. Scalable cloud systems, AWS, Java, Python, React." />
-  <meta name="theme-color" content="#05060a" />
+  <meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
   <meta name="google-site-verification" content="S-N3izkc0sChSiwKKndSUGmMzfwKDitJ46cJ1Hd56ko" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2305060a'/><text x='50' y='68' font-size='58' text-anchor='middle' fill='%237cf9ff' font-family='monospace' font-weight='700'>Y</text></svg>" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23007AFF'/><text x='50' y='69' font-size='60' text-anchor='middle' fill='white' font-family='-apple-system,Helvetica,Arial,sans-serif' font-weight='600'>Y</text></svg>" />
   <link rel="canonical" href="https://markyangl.github.io/personal-site/" />
   <link rel="alternate" hreflang="en" href="https://markyangl.github.io/personal-site/?lang=en" />
   <link rel="alternate" hreflang="zh-CN" href="https://markyangl.github.io/personal-site/?lang=zh" />
@@ -46,15 +47,11 @@
   }
   </script>
 
-  <link rel="preload" href="fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="style.css?v=13" />
+  <link rel="stylesheet" href="style.css?v=14" />
 </head>
 <body>
-  <canvas id="bg"></canvas>
-  <div class="progress" id="progress"></div>
-
-  <header class="nav">
-    <a href="#top" class="logo">Y<span>.</span></a>
+  <header class="bar">
+    <a href="#top" class="brand">Yang Li</a>
     <nav>
       <a href="#about" data-i18n="nav.about">About</a>
       <a href="#work" data-i18n="nav.work">Highlights</a>
@@ -62,76 +59,48 @@
       <a href="#journey" data-i18n="nav.journey">Journey</a>
       <a href="#contact" data-i18n="nav.contact">Contact</a>
     </nav>
-    <div class="nav-right">
-      <button class="kbd-hint" id="open-term" data-i18n="nav.openTerm"><kbd>/</kbd> Terminal</button>
-      <button class="lang" id="lang-toggle" aria-label="EN / 中 — switch language">
-        <span data-l="en">EN</span><i>/</i><span data-l="zh">中</span>
-      </button>
+    <div class="seg" id="lang-toggle" role="group" aria-label="Language">
+      <button type="button" data-l="en" lang="en">EN</button>
+      <button type="button" data-l="zh" lang="zh-CN">中</button>
     </div>
   </header>
 
   <main id="top">
-    <!-- HERO -->
     <section class="hero">
-      <div class="hero-tag reveal"><span class="pulse"></span> <span data-i18n="hero.tag">Full-Stack Software Engineer · Los Angeles</span></div>
-      <h1 class="hero-title">
-        <span class="line"><span class="scramble" id="hello" data-text="Hi, I'm">Hi, I'm</span></span>
-        <span class="sr-only">Yang Li</span>
-      </h1>
-      <div class="hero-stage" id="stage" aria-hidden="true">
-        <span class="big gradient stage-fallback">YANG LI</span>
-      </div>
-      <p class="stage-hint reveal" data-i18n="hero.hint">✦ Sweep across the name · click anywhere for a shockwave</p>
+      <p class="hero-tag reveal" data-i18n="hero.tag">Full-Stack Software Engineer · Los Angeles</p>
+      <h1 class="reveal">Yang Li</h1>
       <p class="hero-sub reveal" data-i18n="hero.sub">I build scalable cloud systems — from AWS microservices to real-time image pipelines.</p>
       <div class="hero-cta reveal">
-        <a href="#work" class="btn primary"><span data-i18n="hero.cta">See highlights</span></a>
-        <a href="https://www.linkedin.com/in/yang-li-836444268/" target="_blank" rel="noopener" class="btn ghost"><span>LinkedIn ↗</span></a>
+        <a href="#work" class="btn primary" data-i18n="hero.cta">See highlights</a>
+        <a href="https://www.linkedin.com/in/yang-li-836444268/" target="_blank" rel="noopener" class="btn tinted">LinkedIn ↗</a>
       </div>
-      <div class="scroll-hint"><span></span><b data-i18n="hero.scroll">SCROLL</b></div>
     </section>
 
-    <!-- MARQUEE -->
-    <div class="marquee">
-      <div class="marquee-track" id="marquee"></div>
-    </div>
-
-    <!-- ABOUT -->
     <section id="about" class="section">
-      <div class="section-head reveal">
-        <span class="idx">01</span>
-        <h2 data-i18n="about.title">About</h2>
-      </div>
+      <h2 class="reveal" data-i18n="about.title">About</h2>
       <div class="about-grid">
-        <div class="about-text reveal">
+        <div class="about-text panel reveal">
           <p class="lead" data-i18n="about.lead">I build <em>scalable systems</em> that <em>stay fast</em>.</p>
           <p data-i18n="about.p1"></p>
           <p data-i18n="about.p2"></p>
         </div>
         <div class="stats">
-          <div class="stat reveal" data-tilt><b data-count="4" data-suffix="+">0</b><span data-i18n="stats.years">years of experience</span><small data-i18n="stats.yearsDetail">Full-stack · Cloud</small></div>
-          <div class="stat reveal" data-tilt><b data-count="3">0</b><span data-i18n="stats.clouds">cloud platforms</span><small>AWS · Azure · GCP</small></div>
-          <div class="stat reveal" data-tilt><b data-count="4">0</b><span data-i18n="stats.langs">core languages</span><small>Java · Python · C++ · C#</small></div>
-          <div class="stat reveal" data-tilt><b data-count="2">0</b><span data-i18n="stats.spoken">working languages</span><small>English · 中文</small></div>
+          <div class="stat reveal"><b>4+</b><span data-i18n="stats.years">years of experience</span><small data-i18n="stats.yearsDetail">Full-stack · Cloud</small></div>
+          <div class="stat reveal"><b>3</b><span data-i18n="stats.clouds">cloud platforms</span><small>AWS · Azure · GCP</small></div>
+          <div class="stat reveal"><b>4</b><span data-i18n="stats.langs">core languages</span><small>Java · Python · C++ · C#</small></div>
+          <div class="stat reveal"><b>2</b><span data-i18n="stats.spoken">working languages</span><small>English · 中文</small></div>
         </div>
       </div>
     </section>
 
-    <!-- HIGHLIGHTS -->
     <section id="work" class="section">
-      <div class="section-head reveal">
-        <span class="idx">02</span>
-        <h2 data-i18n="work.title">Highlights</h2>
-      </div>
+      <h2 class="reveal" data-i18n="work.title">Highlights</h2>
       <p class="section-sub reveal" data-i18n="work.sub">Selected team projects I've contributed to.</p>
       <div class="cards" id="cards"></div>
     </section>
 
-    <!-- SIDE PROJECTS -->
     <section id="lab" class="section">
-      <div class="section-head reveal">
-        <span class="idx">03</span>
-        <h2 data-i18n="lab.title">Side Projects</h2>
-      </div>
+      <h2 class="reveal" data-i18n="lab.title">Side Projects</h2>
       <p class="section-sub reveal" data-i18n="lab.sub">Things I design and build on my own.</p>
       <article class="feature reveal">
         <a class="feature-media" href="https://markyangl.github.io/lens/" target="_blank" rel="noopener" aria-label="Lens live demo">
@@ -140,40 +109,32 @@
         <div class="feature-body">
           <span class="feature-kicker">WebGL2 · GLSL · Computer vision</span>
           <h3>Lens</h3>
-          <p data-i18n="lab.lens">Real-time image processing and computer vision on the GPU, in the browser. Stack filters on your camera, or watch a highway enforcement camera at work on simulated and real traffic.</p>
+          <p data-i18n="lab.lens">Real-time image processing and computer vision on the GPU, in the browser.</p>
           <ul class="feature-points">
-            <li data-i18n="lab.p1">11 shader filters, including 5-pass Canny edge detection, Kuwahara oil paint and a bilateral cartoon effect</li>
-            <li data-i18n="lab.p2">A traffic camera built from scratch: GPU background subtraction, vehicle tracking, calibrated speed measurement, lane-violation detection and licence plate reading (100% of plates and under 1% speed error against ground truth), also running on real freeway footage calibrated from its lane markings</li>
-            <li data-i18n="lab.p3">GPU output verified pixel by pixel against a JavaScript reference, with a built-in CPU vs GPU benchmark</li>
+            <li data-i18n="lab.p1"></li>
+            <li data-i18n="lab.p2"></li>
+            <li data-i18n="lab.p3"></li>
           </ul>
           <div class="feature-cta">
-            <a href="https://markyangl.github.io/lens/" target="_blank" rel="noopener" class="btn primary"><span data-i18n="lab.demo">Live demo ↗</span></a>
-            <a href="https://markyangl.github.io/lens/traffic.html" target="_blank" rel="noopener" class="btn ghost"><span data-i18n="lab.traffic">Traffic camera ↗</span></a>
-            <a href="https://github.com/MARKYangL/lens" target="_blank" rel="noopener" class="btn ghost"><span data-i18n="lab.code">Source code</span></a>
+            <a href="https://markyangl.github.io/lens/" target="_blank" rel="noopener" class="btn primary small" data-i18n="lab.demo">Live demo ↗</a>
+            <a href="https://markyangl.github.io/lens/traffic.html" target="_blank" rel="noopener" class="btn tinted small" data-i18n="lab.traffic">Traffic camera ↗</a>
+            <a href="https://github.com/MARKYangL/lens" target="_blank" rel="noopener" class="btn tinted small" data-i18n="lab.code">Source code</a>
           </div>
         </div>
       </article>
     </section>
 
-    <!-- JOURNEY -->
     <section id="journey" class="section">
-      <div class="section-head reveal">
-        <span class="idx">04</span>
-        <h2 data-i18n="journey.title">Journey</h2>
-      </div>
-      <ol class="timeline" id="timeline"></ol>
+      <h2 class="reveal" data-i18n="journey.title">Journey</h2>
+      <ol class="timeline reveal" id="timeline"></ol>
     </section>
 
-    <!-- CONTACT -->
     <section id="contact" class="section contact">
-      <div class="section-head reveal">
-        <span class="idx">05</span>
-        <h2 data-i18n="contact.title">Contact</h2>
-      </div>
-      <h3 class="contact-big reveal" data-i18n="contact.big">Let's build<br /><span class="gradient">something great.</span></h3>
+      <h2 class="reveal" data-i18n="contact.title">Contact</h2>
+      <p class="contact-big reveal" data-i18n="contact.big">Let's build something great.</p>
       <div class="contact-links reveal">
-        <a href="https://www.linkedin.com/in/yang-li-836444268/" target="_blank" rel="noopener" class="primary-link"><span data-i18n="contact.linkedin">Connect on LinkedIn</span> ↗</a>
-        <a href="https://github.com/MARKYangL" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/yang-li-836444268/" target="_blank" rel="noopener" class="btn primary"><span data-i18n="contact.linkedin">Connect on LinkedIn</span> ↗</a>
+        <a href="https://github.com/MARKYangL" target="_blank" rel="noopener" class="btn tinted">GitHub</a>
       </div>
     </section>
   </main>
@@ -181,6 +142,7 @@
   <footer class="footer">
     <span>© <span id="year"></span> Yang Li</span>
     <span id="clock"></span>
+    <button type="button" id="open-term" data-i18n="nav.openTerm">Terminal</button>
   </footer>
 
   <!-- Terminal (pop-up, press / to open, Esc to close) -->
@@ -201,6 +163,6 @@
     </div>
   </div>
 
-  <script src="main.js?v=13"></script>
+  <script src="main.js?v=14"></script>
 </body>
 </html>
