@@ -182,6 +182,12 @@ function start() {
   $$(".hero .reveal").forEach((el) => el.classList.add("in"));
 }
 
+/* ---------------- Demo video: plays only while visible, never with reduced motion ---------------- */
+const demo = $(".demo-video");
+if (demo && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  new IntersectionObserver(([e]) => (e.isIntersecting ? demo.play().catch(() => {}) : demo.pause()), { threshold: 0.25 }).observe(demo);
+}
+
 /* ---------------- Scroll: reveal / nav highlight ---------------- */
 const io = new IntersectionObserver(
   (entries) => entries.forEach((e) => {

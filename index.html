@@ -46,7 +46,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="style.css?v=16" />
+  <link rel="stylesheet" href="style.css?v=17" />
 </head>
 <body>
   <header class="bar">
@@ -100,9 +100,17 @@
       <h2 class="reveal" data-i18n="lab.title">Side Projects</h2>
       <p class="section-sub reveal" data-i18n="lab.sub">Things I design and build on my own.</p>
       <article class="feature reveal">
-        <a class="feature-media" href="https://markyangl.github.io/lens/" target="_blank" rel="noopener" aria-label="Lens live demo">
-          <img src="lens.webp" alt="Lens: a lake scene, original on the left and the cartoon filter on the right" width="1200" height="630" loading="lazy" decoding="async" />
-        </a>
+        <div class="feature-media">
+          <a href="https://markyangl.github.io/lens/traffic.html" target="_blank" rel="noopener" aria-label="Lens traffic camera live demo">
+            <video class="demo-video" muted loop playsinline preload="none" poster="traffic-poster.webp" width="880" height="496" aria-label="Simulated traffic: each car is tracked with its speed and plate; a speeding car turns red">
+              <source src="traffic.webm" type="video/webm" />
+              <source src="traffic.mp4" type="video/mp4" />
+            </video>
+          </a>
+          <a href="https://markyangl.github.io/lens/" target="_blank" rel="noopener" aria-label="Lens live demo">
+            <img src="lens.webp" alt="Lens: a lake scene, original on the left and the cartoon filter on the right" width="1200" height="630" loading="lazy" decoding="async" />
+          </a>
+        </div>
         <div class="feature-body">
           <span class="feature-kicker">WebGL2 · GLSL · Computer vision</span>
           <h3>Lens</h3>
@@ -177,6 +185,6 @@
     </div>
   </div>
 
-  <script src="main.js?v=16"></script>
+  <script src="main.js?v=17"></script>
 </body>
 </html>

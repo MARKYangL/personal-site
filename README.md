@@ -14,7 +14,8 @@ A static personal site with no dependencies and no build step, in English and Ch
 - **System fonts.** No web fonts are bundled.
 - **Terminal.** Press `/` or click Terminal in the footer; try `help`. `Esc` closes it.
 - Share image, a 404 page, `robots.txt`, `sitemap.xml` and structured data for search engines.
-- Responsive. With reduced motion turned on, movement becomes a 150 ms fade.
+- **Demo clip.** The Lens card plays a 9 s loop of the traffic camera on simulated traffic (no real footage), only while it is on screen.
+- Responsive. With reduced motion turned on, movement becomes a 150 ms fade and the demo clip stays paused.
 
 ## Run locally
 
