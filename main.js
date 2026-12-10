@@ -1,6 +1,5 @@
 /* ================================================================
- *  Content — edit here. Every text has an English (en) and Chinese (zh) version.
- *  内容配置 —— 改这里。每段文字都有英文 (en) 和中文 (zh) 两个版本。
+ *  Content. Every text has an English (en) and a Chinese (zh) version.
  * ================================================================ */
 const DEFAULT_LANG = "en"; // used only if the device language cannot be read
 
@@ -55,15 +54,13 @@ const CONFIG = {
   },
 };
 
-/* UI strings — 界面文字 */
+/* UI strings */
 const I18N = {
   en: {
     "nav.about": "About", "nav.work": "Highlights", "nav.lab": "Projects", "nav.journey": "Journey", "nav.contact": "Contact",
     "nav.openTerm": "Terminal",
-    "hero.tag": "Full-Stack Software Engineer · Los Angeles", "hero.hello": "Hi, I'm", "hero.cta": "See highlights",
-    "hero.sub": "I build scalable cloud systems — from AWS microservices to real-time image pipelines.", "hero.scroll": "SCROLL",
-    "hero.hint": "✦ Sweep across the name · click anywhere for a shockwave",
-    "hero.hintTouch": "✦ Drag across the name · tap for a shockwave",
+    "hero.tag": "Full-Stack Software Engineer · Los Angeles", "hero.cta": "See highlights",
+    "hero.sub": "I build scalable cloud systems — from AWS microservices to real-time image pipelines.",
     "about.title": "About",
     "about.lead": "I build <em>scalable systems</em> that <em>stay fast</em>.",
     "about.p1": "Full-stack software engineer with 4 years of experience designing and shipping cloud-based solutions — from distributed microservices on AWS to real-time image processing for high-speed camera systems.",
@@ -85,10 +82,8 @@ const I18N = {
   zh: {
     "nav.about": "关于", "nav.work": "亮点", "nav.lab": "个人项目", "nav.journey": "经历", "nav.contact": "联系",
     "nav.openTerm": "终端",
-    "hero.tag": "全栈软件工程师 · 洛杉矶", "hero.hello": "你好，我是", "hero.cta": "查看项目亮点",
-    "hero.sub": "我做可扩展的云端系统——从 AWS 微服务到实时图像处理管道。", "hero.scroll": "向下滚动",
-    "hero.hint": "✦ 用鼠标扫过名字 · 点击任意处释放冲击波",
-    "hero.hintTouch": "✦ 手指划过名字 · 轻触释放冲击波",
+    "hero.tag": "全栈软件工程师 · 洛杉矶", "hero.cta": "查看项目亮点",
+    "hero.sub": "我做可扩展的云端系统——从 AWS 微服务到实时图像处理管道。",
     "about.title": "关于我",
     "about.lead": "我做 <em>可扩展</em>、<em>跑得快</em> 的系统。",
     "about.p1": "4 年经验的全栈软件工程师，设计并交付云端解决方案——从 AWS 上的分布式微服务，到高速相机系统的实时图像处理。",
@@ -325,7 +320,7 @@ langListeners.push(tickClock);
   cmds.exit = () => { setTimeout(closeTerm, 150); return "bye 👋"; };
 })();
 
-/* ---------------- 彩蛋：矩阵雨 ---------------- */
+/* ---------------- Easter egg: matrix rain ---------------- */
 function matrixRain() {
   const c = document.createElement("canvas");
   Object.assign(c.style, { position: "fixed", inset: 0, zIndex: 500, pointerEvents: "none", transition: "opacity 1s" });
@@ -347,7 +342,7 @@ function matrixRain() {
   })();
 }
 
-/* ---------------- 彩蛋：Konami Code ---------------- */
+/* ---------------- Easter egg: Konami code ---------------- */
 (() => {
   const seq = ["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"];
   let i = 0;
