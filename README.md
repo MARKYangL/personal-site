@@ -1,5 +1,7 @@
 # Yang Li · Personal Site
 
+English | [简体中文](README.zh-CN.md)
+
 Live: https://markyangl.github.io/personal-site/
 
 A static personal site with no dependencies and no build step, in English and Chinese.
