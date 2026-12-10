@@ -35,7 +35,7 @@ const CONFIG = {
   ],
   timeline: [
     { time: { en: "Aug 2023 — Present", zh: "2023.08 — 至今" }, title: { en: "Full Stack Engineer · MK Bear Present LTD", zh: "全栈工程师 · MK Bear Present LTD" },
-      desc: { en: "Los Angeles. AWS microservices at 99.9% uptime, a React + Node.js web app that raised user engagement by 20%, and PostgreSQL tuning for 25% faster queries.", zh: "洛杉矶。AWS 微服务保持 99.9% 可用性；React + Node.js 网页应用让用户参与度提升 20%；PostgreSQL 调优让查询提速 25%。" } },
+      desc: { en: "AWS microservices at 99.9% uptime, a React + Node.js web app that raised user engagement by 20%, and PostgreSQL tuning for 25% faster queries.", zh: "AWS 微服务保持 99.9% 可用性；React + Node.js 网页应用让用户参与度提升 20%；PostgreSQL 调优让查询提速 25%。" } },
     { time: { en: "Dec 2021 — Aug 2023", zh: "2021.12 — 2023.08" }, title: { en: "Software Developer · Jin Hui Technology Smart Co., Ltd", zh: "软件开发工程师 · Jin Hui Technology Smart Co., Ltd" },
       desc: { en: "Remote. Real-time image processing for high-speed camera systems (+15% speed), performance testing, latency optimization and technical documentation.", zh: "远程。为高速相机系统开发实时图像处理（速度提升 15%），负责性能测试、延迟优化和技术文档。" } },
     { time: { en: "Sep 2021 — Nov 2021", zh: "2021.09 — 2021.11" }, title: { en: "Software Developer Intern · Jin Hui Technology", zh: "软件开发实习生 · Jin Hui Technology" },
@@ -59,7 +59,7 @@ const I18N = {
   en: {
     "nav.about": "About", "nav.work": "Highlights", "nav.lab": "Projects", "nav.journey": "Journey", "nav.contact": "Contact",
     "nav.openTerm": "Terminal",
-    "hero.tag": "Full-Stack Software Engineer · Los Angeles", "hero.cta": "See highlights",
+    "hero.tag": "Full-Stack Software Engineer", "hero.cta": "See highlights",
     "hero.sub": "I build scalable cloud systems — from AWS microservices to real-time image pipelines.",
     "about.title": "About",
     "about.lead": "I build <em>scalable systems</em> that <em>stay fast</em>.",
@@ -71,18 +71,20 @@ const I18N = {
     "lab.title": "Side Projects", "lab.sub": "Things I design and build on my own.",
     "lab.lens": "Real-time image processing and computer vision on the GPU, in the browser. Stack filters on your camera, or watch a highway enforcement camera at work on simulated and real traffic.",
     "lab.p1": "11 shader filters, including 5-pass Canny edge detection, Kuwahara oil paint and a bilateral cartoon effect",
-    "lab.p2": "A traffic camera built from scratch: GPU background subtraction, vehicle tracking, calibrated speed measurement, lane-violation detection and licence plate reading (100% of plates and under 1% speed error against ground truth), also running on real freeway footage calibrated from its lane markings",
+    "lab.p2": "A traffic camera built from scratch: vehicle tracking, calibrated speed measurement, lane-violation detection and licence plate reading, scored against simulator ground truth (100% of plates, under 1% speed error)",
+    "lab.p4": "On real freeway footage and public Caltrans cameras, a YOLOX-Tiny neural network runs on the same WebGL2 engine with no inference library, so it still sees cars at night and in stopped traffic",
+    "lab.p5": "Traffic Watch: a scheduled job runs the camera on public streams every hour and publishes the speeds and volumes to a live dashboard",
     "lab.p3": "GPU output verified pixel by pixel against a JavaScript reference, with a built-in CPU vs GPU benchmark",
-    "lab.demo": "Live demo ↗", "lab.traffic": "Traffic camera ↗", "lab.code": "Source code",
+    "lab.demo": "Live demo ↗", "lab.traffic": "Traffic camera ↗", "lab.dash": "Traffic dashboard ↗", "lab.code": "Source code",
     "contact.big": "Let's build something great.",
-    clock: "Los Angeles", locale: "en-US",
+    locale: "en-US",
     title: "Yang Li · Full-Stack Software Engineer",
-    meta: "Yang Li — full-stack software engineer in Los Angeles. Scalable cloud systems, AWS, Java, Python, React.",
+    meta: "Yang Li — full-stack software engineer. Scalable cloud systems, AWS, Java, Python, React.",
   },
   zh: {
     "nav.about": "关于", "nav.work": "亮点", "nav.lab": "个人项目", "nav.journey": "经历", "nav.contact": "联系",
     "nav.openTerm": "终端",
-    "hero.tag": "全栈软件工程师 · 洛杉矶", "hero.cta": "查看项目亮点",
+    "hero.tag": "全栈软件工程师", "hero.cta": "查看项目亮点",
     "hero.sub": "我做可扩展的云端系统——从 AWS 微服务到实时图像处理管道。",
     "about.title": "关于我",
     "about.lead": "我做 <em>可扩展</em>、<em>跑得快</em> 的系统。",
@@ -94,13 +96,15 @@ const I18N = {
     "lab.title": "个人项目", "lab.sub": "我自己设计和开发的作品。",
     "lab.lens": "在浏览器里用 GPU 做实时图像处理和计算机视觉：可以给摄像头画面叠加滤镜，也可以看一个高速违章抓拍摄像头在模拟车流和真实录像上如何工作。",
     "lab.p1": "11 个着色器滤镜，包括 5 个 pass 的 Canny 边缘检测、Kuwahara 油画和双边滤波卡通效果",
-    "lab.p2": "从零实现的交通摄像头：GPU 背景建模、车辆跟踪、基于标定的测速、压线检测和车牌识别（与真实值对比，车牌识别正确率 100%，测速误差 1% 以内），并能在用车道标线标定的真实高速录像上运行",
+    "lab.p2": "从零实现的交通摄像头：车辆跟踪、基于标定的测速、压线检测和车牌识别，并用模拟器的真实值评分（车牌识别正确率 100%，测速误差 1% 以内）",
+    "lab.p4": "在真实高速录像和公开的 Caltrans 摄像头上，YOLOX-Tiny 神经网络运行在同一个 WebGL2 引擎上，不依赖任何推理库，夜间和拥堵停车时也能识别车辆",
+    "lab.p5": "Traffic Watch：定时任务每小时用这个摄像头分析公开直播，把车速和车流量发布到在线看板",
     "lab.p3": "GPU 结果与 JavaScript 参考实现逐像素比对验证，并内置 CPU 对比 GPU 的性能测试",
-    "lab.demo": "在线体验 ↗", "lab.traffic": "交通摄像头 ↗", "lab.code": "源代码",
+    "lab.demo": "在线体验 ↗", "lab.traffic": "交通摄像头 ↗", "lab.dash": "交通看板 ↗", "lab.code": "源代码",
     "contact.big": "一起做点了不起的事。",
-    clock: "洛杉矶时间", locale: "zh-CN",
+    locale: "zh-CN",
     title: "Yang Li · 全栈软件工程师",
-    meta: "Yang Li —— 洛杉矶的全栈软件工程师，专注可扩展云系统、AWS、Java、Python、React。",
+    meta: "Yang Li —— 全栈软件工程师，专注可扩展云系统、AWS、Java、Python、React。",
   },
 };
 
@@ -204,11 +208,6 @@ const navIO = new IntersectionObserver(
 $$("section[id]").forEach((s) => navIO.observe(s));
 
 
-/* ---------------- Clock ---------------- */
-const tickClock = () => ($("#clock").textContent = new Date().toLocaleTimeString(t("locale"), { hour12: false, timeZone: "America/Los_Angeles" }) + " · " + t("clock"));
-tickClock();
-setInterval(tickClock, 1000);
-langListeners.push(tickClock);
 
 /* ---------------- Interactive terminal ---------------- */
 (function terminal() {
@@ -223,7 +222,7 @@ langListeners.push(tickClock);
       welcome: `Welcome to <b>yang@universe</b> 👋  Type <b>help</b> to see commands.`,
       help: [["whoami", "who am I"], ["skills", "tech stack"], ["projects", "list projects"], ["contact", "get in touch"], ["github", "open GitHub"], ["neofetch", "system info"], ["date", "current time"], ["lang", "switch language (lang en / lang zh)"], ["matrix", "???"], ["clear", "clear screen"]],
       helpHead: "Available commands:",
-      whoami: "Yang Li — full-stack software engineer in Los Angeles. 4 years of scalable cloud systems.",
+      whoami: "Yang Li — full-stack software engineer. 4 years of scalable cloud systems.",
       opening: "Opening GitHub…", neo: "Wake up, Neo…",
       sudo: `<span class="p">Permission denied.</span> But we love the curiosity 😎`,
       secret: "🤫 The secret: write more code, attend fewer meetings.",
@@ -234,7 +233,7 @@ langListeners.push(tickClock);
       welcome: `欢迎来到 <b>yang@universe</b> 👋  输入 <b>help</b> 查看命令。`,
       help: [["whoami", "我是谁"], ["skills", "技能栈"], ["projects", "作品列表"], ["contact", "联系方式"], ["github", "打开 GitHub"], ["neofetch", "系统信息"], ["date", "当前时间"], ["lang", "切换语言（lang en / lang zh）"], ["matrix", "？？？"], ["clear", "清屏"]],
       helpHead: "可用命令：",
-      whoami: "Yang Li —— 洛杉矶的全栈软件工程师，4 年可扩展云系统经验。",
+      whoami: "Yang Li —— 全栈软件工程师，4 年可扩展云系统经验。",
       opening: "正在打开 GitHub…", neo: "Wake up, Neo…",
       sudo: `<span class="p">权限不足：</span>但你的好奇心值得表扬 😎`,
       secret: "🤫 秘密是：多写代码，少开会。",
