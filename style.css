@@ -136,6 +136,12 @@ main { max-width: 1020px; margin: 0 auto; padding: 0 20px; }
 
 /* ---------- highlights ---------- */
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+/* five cards on a wide screen: three in the first row, two wider ones in the second */
+@media (min-width: 980px) {
+  .cards { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .cards > * { grid-column: span 2; }
+  .cards > :nth-child(n+4):nth-last-child(-n+2) { grid-column: span 3; }
+}
 .card { background: var(--card); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; }
 .card .metric b { display: block; font-size: 34px; line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; color: var(--accent); }
 .card .metric span { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
