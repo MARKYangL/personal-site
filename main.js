@@ -5,7 +5,7 @@ const DEFAULT_LANG = "en"; // used only if the device language cannot be read
 
 const CONFIG = {
   name: "Yang Li",
-  skills: ["Java", "Python", "C++", "C#", "JavaScript", "React", "Node.js", "SQL", "PostgreSQL", "MongoDB", "Docker", "Kubernetes", "AWS", "Azure", "GCP", "Jenkins", "Power BI", "TypeScript", "WebGL2", "Cloudflare Workers", "Gemini API"],
+  skills: ["Java", "Python", "JavaScript", "React", "Node.js", "SQL", "PostgreSQL", "MongoDB", "Docker", "Kubernetes", "AWS", "Azure", "GCP", "Jenkins", "Power BI", "TypeScript", "WebGL2", "Cloudflare Workers", "Gemini API"],
   // link is optional — leave it out and the card has no arrow / is not clickable
   projects: [
     { metric: "99.9%", metricLabel: { en: "uptime", zh: "可用性" },
