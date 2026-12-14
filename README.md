@@ -9,7 +9,7 @@ A static personal site with no dependencies and no build step, in English and Ch
 ## Features
 
 - **Bilingual.** The language follows the visitor's device (Chinese for a Chinese system, English otherwise). The `EN | 中` control switches it and remembers the choice, and `?lang=en` / `?lang=zh` opens a language directly.
-- **iOS-style design.** System colours with `#007AFF` as the only accent, white 20 px cards on a `#F2F2F7` grouped background, and a translucent navigation bar. Light or dark follows the system.
+- **iOS-style design.** System colours with one blue accent (`#0066CC`, iOS blue darkened so text and buttons meet WCAG AA 4.5:1 contrast), white 20 px cards on a `#F2F2F7` grouped background, and a translucent navigation bar. Light or dark follows the system.
 - **Spring motion.** SwiftUI's `.smooth`, `.snappy` and `.bouncy` springs (0.5 s, bounce 0 / 0.15 / 0.3) are written as CSS `linear()` curves. Buttons scale to 0.96 when pressed and spring back.
 - **System fonts.** No web fonts are bundled.
 - **Terminal.** Press `/` or click Terminal in the footer; try `help`. `Esc` closes it.

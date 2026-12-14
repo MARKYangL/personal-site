@@ -5,13 +5,16 @@
   --bg: #F2F2F7;            /* systemGroupedBackground */
   --card: #FFFFFF;          /* secondarySystemGroupedBackground */
   --fg: #000000;            /* label */
-  --muted: rgba(60, 60, 67, 0.6);   /* secondaryLabel */
+  --muted: rgba(60, 60, 67, 0.78);  /* secondaryLabel, darkened to reach 4.5:1 contrast */
   --faint: rgba(60, 60, 67, 0.3);   /* tertiaryLabel */
   --line: rgba(60, 60, 67, 0.29);   /* separator */
   --fill: rgba(118, 118, 128, 0.12); /* tertiarySystemFill */
   --fill-2: rgba(120, 120, 128, 0.2); /* systemFill */
-  --accent: #007AFF;
-  --accent-tint: rgba(0, 122, 255, 0.12);
+  /* iOS blue darkened for WCAG AA (4.5:1): text, white-on-blue buttons, and text on the tint */
+  --accent: #0066CC;
+  --accent-fill: #0066CC;
+  --accent-ink: #0058B0;
+  --accent-tint: rgba(0, 102, 204, 0.12);
   --bar: rgba(242, 242, 247, 0.72);
   --thumb: #FFFFFF;
   --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
@@ -38,6 +41,8 @@
     --fill: rgba(118, 118, 128, 0.24);
     --fill-2: rgba(120, 120, 128, 0.36);
     --accent: #0A84FF;
+    --accent-fill: #0A6EDB;
+    --accent-ink: #409CFF;
     --accent-tint: rgba(10, 132, 255, 0.18);
     --bar: rgba(0, 0, 0, 0.72);
     --thumb: #636366;
@@ -99,8 +104,8 @@ a { color: inherit; text-decoration: none; }
   transition: scale var(--bouncy-t) var(--bouncy), opacity 200ms var(--ease-out);
 }
 .btn:active { scale: 0.96; opacity: 0.75; transition: scale 100ms var(--ease-out), opacity 100ms var(--ease-out); }
-.btn.primary { background: var(--accent); color: #fff; }
-.btn.tinted { background: var(--accent-tint); color: var(--accent); }
+.btn.primary { background: var(--accent-fill); color: #fff; }
+.btn.tinted { background: var(--accent-tint); color: var(--accent-ink); }
 .btn.small { height: 34px; padding: 0 14px; border-radius: 17px; font-size: 15px; }
 
 /* ---------- layout ---------- */
@@ -225,6 +230,7 @@ main { max-width: 1020px; margin: 0 auto; padding: 0 20px; }
 .term-body .o { white-space: pre-wrap; }
 .term-body .o b { color: var(--accent); font-weight: 600; }
 .term-body .o .p { color: #FF9500; }
+.term-body .o a { color: inherit; }
 .term-line { display: flex; gap: 10px; }
 .prompt { color: #34C759; white-space: nowrap; }
 #term-in { flex: 1; background: none; border: 0; outline: 0; color: var(--fg); font: inherit; caret-color: var(--accent); }

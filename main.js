@@ -5,7 +5,7 @@ const DEFAULT_LANG = "en"; // used only if the device language cannot be read
 
 const CONFIG = {
   name: "Yang Li",
-  skills: ["Java", "Python", "C++", "C#", "JavaScript", "React", "Node.js", "SQL", "PostgreSQL", "MongoDB", "Docker", "Kubernetes", "AWS", "Azure", "GCP", "Jenkins", "Power BI"],
+  skills: ["Java", "Python", "C++", "C#", "JavaScript", "React", "Node.js", "SQL", "PostgreSQL", "MongoDB", "Docker", "Kubernetes", "AWS", "Azure", "GCP", "Jenkins", "Power BI", "TypeScript", "WebGL2", "Cloudflare Workers", "Gemini API"],
   // link is optional — leave it out and the card has no arrow / is not clickable
   projects: [
     { metric: "99.9%", metricLabel: { en: "uptime", zh: "可用性" },
@@ -28,6 +28,12 @@ const CONFIG = {
       title: { en: "Workflow Automation", zh: "工作流自动化" },
       desc: { en: "Automated data analysis workflows with Python and Power BI, and tuned PostgreSQL indexes to make database queries 25% faster.", zh: "用 Python 和 Power BI 自动化数据分析流程，并优化 PostgreSQL 索引，让数据库查询提速 25%。" },
       tags: ["Python", "Power BI", "PostgreSQL"] },
+  ],
+  // side projects, listed by the terminal's "projects" command (the cards are in index.html)
+  side: [
+    { name: "Lens", url: "https://markyangl.github.io/lens/", what: { en: "GPU computer vision in the browser", zh: "浏览器里的 GPU 计算机视觉" } },
+    { name: "Traffic Watch", url: "https://markyangl.github.io/traffic-watch/", what: { en: "hourly freeway speed dashboard", zh: "每小时更新的高速车速看板" } },
+    { name: "Traffic Ask", url: "https://markyangl.github.io/traffic-ask/", what: { en: "ask traffic data in plain language", zh: "用自然语言问车流数据" } },
   ],
   timeline: [
     { time: { en: "Aug 2023 — Present", zh: "2023.08 — 至今" }, title: { en: "Full Stack Engineer · MK Bear Present LTD", zh: "全栈工程师 · MK Bear Present LTD" },
@@ -60,7 +66,7 @@ const I18N = {
     "about.title": "About",
     "about.lead": "I build <em>scalable systems</em> that <em>stay fast</em>.",
     "about.p1": "Full-stack software engineer with 4 years of experience designing and shipping cloud-based solutions — from distributed microservices on AWS to real-time image processing for high-speed camera systems.",
-    "about.p2": "I care about operational excellence and performance: fewer outages, faster queries, less manual work. I work fluently in both English and Chinese.",
+    "about.p2": "I care about operational excellence and performance: fewer outages, faster queries, less manual work. On my own I build computer vision on the GPU and AI apps that answer only from real data. I work fluently in both English and Chinese.",
     "stats.years": "years of experience", "stats.yearsDetail": "Full-stack · Cloud", "stats.langs": "core languages",
     "work.title": "Highlights", "work.sub": "Selected team projects I've contributed to.", "journey.title": "Journey", "contact.title": "Contact",
     "contact.linkedin": "Connect on LinkedIn",
@@ -72,7 +78,7 @@ const I18N = {
     "contact.big": "Open to full-stack and cloud engineering roles.", "contact.note": "LinkedIn is the quickest way to reach me.",
     locale: "en-US",
     title: "Yang Li · Full-Stack Software Engineer",
-    meta: "Yang Li — full-stack software engineer. Scalable cloud systems, AWS, Java, Python, React.",
+    meta: "Yang Li — full-stack software engineer: cloud systems on AWS, real-time computer vision, and AI apps. Projects: Lens, Traffic Watch, Traffic Ask.",
   },
   zh: {
     "nav.about": "关于", "nav.work": "亮点", "nav.lab": "个人项目", "nav.journey": "经历", "nav.contact": "联系",
@@ -82,7 +88,7 @@ const I18N = {
     "about.title": "关于我",
     "about.lead": "我做 <em>可扩展</em>、<em>跑得快</em> 的系统。",
     "about.p1": "4 年经验的全栈软件工程师，设计并交付云端解决方案——从 AWS 上的分布式微服务，到高速相机系统的实时图像处理。",
-    "about.p2": "我在意稳定性和性能：更少的故障、更快的查询、更少的重复劳动。中英文都能流利工作。",
+    "about.p2": "我在意稳定性和性能：更少的故障、更快的查询、更少的重复劳动。业余时间我做 GPU 上的计算机视觉，以及只根据真实数据回答的 AI 应用。中英文都能流利工作。",
     "stats.years": "年开发经验", "stats.yearsDetail": "全栈 · 云端", "stats.langs": "种主力编程语言",
     "work.title": "项目亮点", "work.sub": "我参与过的部分团队项目。", "journey.title": "经历", "contact.title": "联系",
     "contact.linkedin": "在 LinkedIn 上联系我",
@@ -94,7 +100,7 @@ const I18N = {
     "contact.big": "正在寻找全栈和云方向的工作机会。", "contact.note": "在 LinkedIn 上联系我最快。",
     locale: "zh-CN",
     title: "Yang Li · 全栈软件工程师",
-    meta: "Yang Li —— 全栈软件工程师，专注可扩展云系统、AWS、Java、Python、React。",
+    meta: "Yang Li —— 全栈软件工程师：AWS 云系统、实时计算机视觉和 AI 应用。个人项目：Lens、Traffic Watch、Traffic Ask。",
   },
 };
 
@@ -194,7 +200,7 @@ const io = new IntersectionObserver(
 );
 $$(".reveal").forEach((el) => { if (!el.closest(".hero")) io.observe(el); });
 
-const navLinks = $$(".nav nav a");
+const navLinks = $$(".bar nav a");
 const navIO = new IntersectionObserver(
   (entries) => entries.forEach((e) => {
     if (e.isIntersecting) navLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id));
@@ -216,9 +222,10 @@ $$("section[id]").forEach((s) => navIO.observe(s));
   const TXT = {
     en: {
       welcome: `Welcome to <b>yang@universe</b> 👋  Type <b>help</b> to see commands.`,
+      sideHead: "Side projects:", teamHead: "Team highlights:",
       help: [["whoami", "who am I"], ["skills", "tech stack"], ["projects", "list projects"], ["contact", "get in touch"], ["github", "open GitHub"], ["neofetch", "system info"], ["date", "current time"], ["lang", "switch language (lang en / lang zh)"], ["matrix", "???"], ["clear", "clear screen"]],
       helpHead: "Available commands:",
-      whoami: "Yang Li — full-stack software engineer. 4 years of scalable cloud systems.",
+      whoami: "Yang Li — full-stack software engineer. 4 years of scalable cloud systems, plus computer vision and AI side projects.",
       opening: "Opening GitHub…", neo: "Wake up, Neo…",
       sudo: `<span class="p">Permission denied.</span> But we love the curiosity 😎`,
       secret: "🤫 The secret: write more code, attend fewer meetings.",
@@ -227,9 +234,10 @@ $$("section[id]").forEach((s) => navIO.observe(s));
     },
     zh: {
       welcome: `欢迎来到 <b>yang@universe</b> 👋  输入 <b>help</b> 查看命令。`,
+      sideHead: "个人项目：", teamHead: "团队项目亮点：",
       help: [["whoami", "我是谁"], ["skills", "技能栈"], ["projects", "作品列表"], ["contact", "联系方式"], ["github", "打开 GitHub"], ["neofetch", "系统信息"], ["date", "当前时间"], ["lang", "切换语言（lang en / lang zh）"], ["matrix", "？？？"], ["clear", "清屏"]],
       helpHead: "可用命令：",
-      whoami: "Yang Li —— 全栈软件工程师，4 年可扩展云系统经验。",
+      whoami: "Yang Li —— 全栈软件工程师，4 年可扩展云系统经验，个人项目做计算机视觉和 AI 应用。",
       opening: "正在打开 GitHub…", neo: "Wake up, Neo…",
       sudo: `<span class="p">权限不足：</span>但你的好奇心值得表扬 😎`,
       secret: "🤫 秘密是：多写代码，少开会。",
@@ -243,7 +251,12 @@ $$("section[id]").forEach((s) => navIO.observe(s));
     help: () => T().helpHead + "\n" + T().help.map(([c, d]) => `  <b>${c.padEnd(10)}</b> ${d}`).join("\n"),
     whoami: () => T().whoami,
     skills: () => CONFIG.skills.map((s) => `<span class="p">▸</span> ${s}`).join("\n"),
-    projects: () => CONFIG.projects.map((p, i) => `<b>[${i + 1}]</b> ${L(p.title)} <span class="p">${p.metric} ${L(p.metricLabel)}</span>`).join("\n"),
+    projects: () => [
+      T().sideHead,
+      ...CONFIG.side.map((p) => `  <b>${p.name.padEnd(14)}</b> ${L(p.what)}  <a href="${p.url}" target="_blank" rel="noopener">${p.url.replace("https://", "")}</a>`),
+      T().teamHead,
+      ...CONFIG.projects.map((p, i) => `  <b>[${i + 1}]</b> ${L(p.title)} <span class="p">${p.metric} ${L(p.metricLabel)}</span>`),
+    ].join("\n"),
     contact: () => `LinkedIn: <b>${CONFIG.contact.linkedin}</b>\nGitHub:   <b>${CONFIG.contact.github}</b>`,
     github: () => { open(CONFIG.contact.github, "_blank"); return T().opening; },
     date: () => new Date().toLocaleString(t("locale")),
