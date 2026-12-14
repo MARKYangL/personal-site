@@ -24,3 +24,13 @@
 ```bash
 python3 -m http.server 8000
 ```
+
+## 简历
+
+简历写在 `resume/resume.html` 里，用 Playwright 打印成 PDF：
+
+```bash
+node resume/build.js
+```
+
+它会生成 `resume.pdf`，也就是网站链接的公开版（只有 LinkedIn、网站和 GitHub）。如果存在 `resume/contact.private.txt`（一行：电话 | 邮箱 | 城市），还会生成投递用的 `resume/Yang_Li_Resume.pdf`。这两个文件都不会提交到仓库。字体用的是 Carlito，它是和 Calibri 等宽的 TrueType 字体，简历筛选系统能准确读出文字。
