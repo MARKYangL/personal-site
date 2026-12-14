@@ -64,7 +64,7 @@ li { margin: 1pt 0; }
 <div class="proj">
 <div class="row"><span><b>Traffic Ask</b> <span class="stack">· TypeScript, Gemini API, Cloudflare Workers, D1, React</span></span><a href="https://markyangl.github.io/traffic-ask/">markyangl.github.io/traffic-ask</a></div>
 <ul>
-<li>Ask freeway traffic data in English or Chinese; the model may only call six validated data tools, and every query is shown under the answer.</li>
+<li>Ask freeway traffic data in English or Chinese; the model may only call six validated data tools, each query shown.</li>
 <li>Serverless on the free plan: statistics computed in SQL to fit 10 ms of CPU per request; 152 automated tests, and an evaluation of 23 questions passes 21.</li>
 </ul>
 <div class="row"><span><b>Lens</b> <span class="stack">· TypeScript, WebGL2, GLSL, computer vision</span></span><a href="https://markyangl.github.io/lens/">markyangl.github.io/lens</a></div>
@@ -72,9 +72,10 @@ li { margin: 1pt 0; }
 <li>Real-time image processing on the GPU in the browser: 11 shader filters and a traffic camera with tracking, calibrated speed and plate reading (100% of plates, under 1% speed error against simulator ground truth).</li>
 <li>Runs a YOLOX-Tiny network on the same WebGL2 engine with no inference library, so it finds cars in real footage at night and in stopped traffic.</li>
 </ul>
-<div class="row"><span><b>Traffic Watch</b> <span class="stack">· TypeScript, React, Playwright, GitHub Actions</span></span><a href="https://markyangl.github.io/traffic-watch/">markyangl.github.io/traffic-watch</a></div>
+<div class="row"><span><b>Traffic Watch</b> <span class="stack">· TypeScript, Python, React, Playwright, GitHub Actions</span></span><a href="https://markyangl.github.io/traffic-watch/">markyangl.github.io/traffic-watch</a></div>
 <ul>
 <li>Hourly pipeline that measures speed and volume from public Caltrans cameras with Lens in headless Chrome and publishes a bilingual dashboard; keeps only numbers, never video or plates.</li>
+<li>Weekly per-camera reports in Python (pandas, matplotlib, pytest): typical speed, busiest hours, week-over-week change.</li>
 </ul>
 </div>
 
