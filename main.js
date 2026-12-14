@@ -26,8 +26,8 @@ const CONFIG = {
       tags: ["Machine Learning", "Data Pipelines", "Automation"] },
     { metric: "−30%", metricLabel: { en: "ticket resolution time", zh: "工单处理时间" },
       title: { en: "Workflow Automation", zh: "工作流自动化" },
-      desc: { en: "Automated data analysis workflows with Python and Power BI, and tuned PostgreSQL indexes to make database queries 25% faster.", zh: "用 Python 和 Power BI 实现数据分析流程自动化，并优化 PostgreSQL 索引，使数据库查询提速 25%。" },
-      tags: ["Python", "Power BI", "PostgreSQL"] },
+      desc: { en: "Automated data analysis workflows with Python and Power BI, so support tickets were resolved 30% faster.", zh: "用 Python 和 Power BI 实现数据分析流程自动化，工单处理时间缩短 30%。" },
+      tags: ["Python", "Power BI", "Automation"] },
   ],
   // side projects, listed by the terminal's "projects" command (the cards are in index.html)
   side: [
@@ -69,7 +69,7 @@ const I18N = {
     "about.p2": "I care about operational excellence and performance: fewer outages, faster queries, less manual work. On my own I build computer vision on the GPU and AI apps that answer only from real data. I work fluently in both English and Chinese.",
     "stats.years": "years of experience", "stats.yearsDetail": "Full-stack · Cloud", "stats.langs": "core languages",
     "work.title": "Highlights", "work.sub": "Selected team projects I've contributed to.", "journey.title": "Journey", "contact.title": "Contact",
-    "contact.linkedin": "Connect on LinkedIn",
+    "contact.linkedin": "Connect on LinkedIn", "resume": "Résumé (PDF)",
     "lab.title": "Side Projects", "lab.sub": "Things I design and build on my own.",
     "lab.lens": "Real-time image processing and computer vision on the GPU, in the browser: camera filters, and a highway camera that tracks, times and reads cars.",
     "lab.p2": "Tracking, calibrated speed and plate reading, scored against simulator ground truth: 100% of plates, under 1% speed error",
@@ -91,7 +91,7 @@ const I18N = {
     "about.p2": "我重视系统的稳定性和性能，追求故障更少、查询更快、人工操作更少。工作之外，我也在做自己的项目：在浏览器里用 GPU 跑计算机视觉，以及一个只依据真实数据作答的 AI 问答应用。中英文均可作为工作语言。",
     "stats.years": "年开发经验", "stats.yearsDetail": "全栈 · 云端", "stats.langs": "种主力编程语言",
     "work.title": "项目亮点", "work.sub": "我参与过的部分团队项目。", "journey.title": "经历", "contact.title": "联系",
-    "contact.linkedin": "在 LinkedIn 上联系我",
+    "contact.linkedin": "在 LinkedIn 上联系我", "resume": "简历 (PDF)",
     "lab.title": "个人项目", "lab.sub": "独立设计并开发的项目。",
     "lab.lens": "在浏览器中用 GPU 做实时图像处理和计算机视觉：既有摄像头滤镜，也有一套能跟踪车辆、测速和识别车牌的高速公路摄像头系统。",
     "lab.p2": "车辆跟踪、基于标定的测速和车牌识别，以模拟器真值为基准评估：车牌识别准确率 100%，测速误差低于 1%",
