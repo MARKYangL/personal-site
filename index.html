@@ -46,7 +46,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="style.css?v=21" />
+  <link rel="stylesheet" href="style.css?v=22" />
 </head>
 <body>
   <header class="bar">
@@ -68,7 +68,7 @@
     <section class="hero">
       <p class="hero-tag reveal" data-i18n="hero.tag">Full-Stack Software Engineer</p>
       <h1 class="reveal">Yang Li</h1>
-      <p class="hero-sub reveal" data-i18n="hero.sub">I build scalable cloud systems — from AWS microservices to real-time image pipelines.</p>
+      <p class="hero-sub reveal" data-i18n="hero.sub">I build scalable cloud systems — from AWS microservices and real-time image pipelines to AI apps.</p>
       <div class="hero-cta reveal">
         <a href="#lab" class="btn primary" data-i18n="hero.cta">See projects</a>
         <a href="https://www.linkedin.com/in/yang-li-836444268/" target="_blank" rel="noopener" class="btn tinted">LinkedIn ↗</a>
@@ -110,10 +110,8 @@
           <h3>Lens</h3>
           <p data-i18n="lab.lens">Real-time image processing and computer vision on the GPU, in the browser.</p>
           <ul class="feature-points">
-            <li data-i18n="lab.p1"></li>
             <li data-i18n="lab.p2"></li>
             <li data-i18n="lab.p4"></li>
-            <li data-i18n="lab.p3"></li>
           </ul>
           <div class="feature-cta">
             <a href="https://markyangl.github.io/lens/" target="_blank" rel="noopener" class="btn primary small" data-i18n="lab.demo">Live demo ↗</a>
@@ -122,38 +120,44 @@
           </div>
         </div>
       </article>
-      <article class="feature solo reveal">
-        <div class="feature-body">
-          <span class="feature-kicker">TypeScript · React · Playwright · GitHub Actions</span>
-          <h3>Traffic Watch</h3>
-          <p data-i18n="tw.desc">Speed and volume from live freeway cameras, measured by Lens on a schedule and published to a public dashboard.</p>
-          <ul class="feature-points">
-            <li data-i18n="tw.p1"></li>
-            <li data-i18n="tw.p2"></li>
-            <li data-i18n="tw.p3"></li>
-          </ul>
-          <div class="feature-cta">
-            <a href="https://markyangl.github.io/traffic-watch/" target="_blank" rel="noopener" class="btn primary small" data-i18n="tw.dash">Dashboard ↗</a>
-            <a href="https://github.com/MARKYangL/traffic-watch" target="_blank" rel="noopener" class="btn tinted small" data-i18n="lab.code">Source code</a>
+      <div class="feature-pair">
+        <article class="feature reveal">
+          <a class="feature-shot" href="https://markyangl.github.io/traffic-watch/" target="_blank" rel="noopener" aria-label="Traffic Watch live page">
+            <img src="watch.webp" alt="Traffic Watch dashboard: typical speed by weekday and hour, as a heatmap" width="880" height="495" loading="lazy" decoding="async" />
+          </a>
+          <div class="feature-body">
+            <span class="feature-kicker">TypeScript · React · Playwright · GitHub Actions</span>
+            <h3>Traffic Watch</h3>
+            <p data-i18n="tw.desc">Speed and volume from live freeway cameras, measured by Lens on a schedule and published to a public dashboard.</p>
+            <ul class="feature-points">
+              <li data-i18n="tw.p1"></li>
+              <li data-i18n="tw.p2"></li>
+            </ul>
+            <div class="feature-cta">
+              <a href="https://markyangl.github.io/traffic-watch/" target="_blank" rel="noopener" class="btn primary small" data-i18n="tw.dash">Dashboard ↗</a>
+              <a href="https://github.com/MARKYangL/traffic-watch" target="_blank" rel="noopener" class="btn tinted small" data-i18n="lab.code">Source code</a>
+            </div>
           </div>
-        </div>
-      </article>
-      <article class="feature solo reveal">
-        <div class="feature-body">
-          <span class="feature-kicker">Gemini · Cloudflare Workers · D1 · React · TypeScript</span>
-          <h3>Traffic Ask</h3>
-          <p data-i18n="ta.desc">Ask about freeway traffic in English or Chinese; an AI model answers with a chart, using only typed data queries.</p>
-          <ul class="feature-points">
-            <li data-i18n="ta.p1"></li>
-            <li data-i18n="ta.p2"></li>
-            <li data-i18n="ta.p3"></li>
-          </ul>
-          <div class="feature-cta">
-            <a href="https://markyangl.github.io/traffic-ask/" target="_blank" rel="noopener" class="btn primary small" data-i18n="lab.demo">Live demo ↗</a>
-            <a href="https://github.com/MARKYangL/traffic-ask" target="_blank" rel="noopener" class="btn tinted small" data-i18n="lab.code">Source code</a>
+        </article>
+        <article class="feature reveal">
+          <a class="feature-shot" href="https://markyangl.github.io/traffic-ask/" target="_blank" rel="noopener" aria-label="Traffic Ask live page">
+            <img src="ask.webp" alt="Traffic Ask: the question “What is the typical speed on weekends?” answered with a bar chart and the data query it used" width="880" height="495" loading="lazy" decoding="async" />
+          </a>
+          <div class="feature-body">
+            <span class="feature-kicker">Gemini · Cloudflare Workers · D1 · React · TypeScript</span>
+            <h3>Traffic Ask</h3>
+            <p data-i18n="ta.desc">Ask about freeway traffic in English or Chinese; an AI model answers with a chart, using only typed data queries.</p>
+            <ul class="feature-points">
+              <li data-i18n="ta.p1"></li>
+              <li data-i18n="ta.p2"></li>
+            </ul>
+            <div class="feature-cta">
+              <a href="https://markyangl.github.io/traffic-ask/" target="_blank" rel="noopener" class="btn primary small" data-i18n="lab.demo">Live demo ↗</a>
+              <a href="https://github.com/MARKYangL/traffic-ask" target="_blank" rel="noopener" class="btn tinted small" data-i18n="lab.code">Source code</a>
+            </div>
           </div>
-        </div>
-      </article>
+        </article>
+      </div>
     </section>
 
     <section id="work" class="section">
@@ -201,6 +205,6 @@
     </div>
   </div>
 
-  <script src="main.js?v=21"></script>
+  <script src="main.js?v=22"></script>
 </body>
 </html>

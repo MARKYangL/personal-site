@@ -165,9 +165,16 @@ main { max-width: 1020px; margin: 0 auto; padding: 0 20px; }
 .feature-points li { padding: 10px 0; border-top: 0.5px solid var(--line); }
 .feature-cta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
 .feature + .feature { margin-top: 16px; }
-.feature.solo { grid-template-columns: 1fr; }
+/* two smaller projects side by side, each with its screenshot on top */
+.feature-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.feature-pair .feature { grid-template-columns: 1fr; grid-template-rows: auto 1fr; margin-top: 0; }
+.feature-shot { display: block; aspect-ratio: 16 / 9; background: var(--fill); }
+.feature-shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.feature-pair .feature-body h3 { font-size: 24px; }
+.feature-pair .feature-cta { margin-top: auto; padding-top: 4px; }
 @media (max-width: 860px) {
   .feature { grid-template-columns: 1fr; }
+  .feature-pair { grid-template-columns: 1fr; }
 }
 
 /* ---------- journey: inset grouped list ---------- */
