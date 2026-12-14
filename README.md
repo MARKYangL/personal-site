@@ -24,13 +24,3 @@ A static personal site with no dependencies and no build step, in English and Ch
 ```bash
 python3 -m http.server 8000
 ```
-
-## Résumé
-
-The résumé is written in `resume/resume.html` and printed to PDF with Playwright:
-
-```bash
-node resume/build.js
-```
-
-This writes `resume.pdf`, the public copy the site links to (LinkedIn, site and GitHub only). If `resume/contact.private.txt` exists (one line: phone | email | city), it also writes `resume/Yang_Li_Resume.pdf` for applications. Both of those files are git-ignored. The font is Carlito, a TrueType font with Calibri's metrics, so résumé parsers read the text cleanly.
