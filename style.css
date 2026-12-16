@@ -161,7 +161,7 @@ main { max-width: 1020px; margin: 0 auto; padding: 0 20px; }
 .feature-media a { display: block; }
 .feature-media img, .feature-media video { display: block; width: 100%; height: auto; }
 .feature-media a + a { border-top: 1px solid #000; flex: 1; }
-.feature-media a + a img { height: 100%; object-fit: cover; }
+.feature-media a + a img, .feature-media a + a video { height: 100%; object-fit: cover; }
 .feature-body { padding: 24px; display: flex; flex-direction: column; gap: 12px; }
 .feature-kicker { font-size: 13px; color: var(--muted); }
 .feature-body h3 { font-size: 28px; line-height: 1.1; font-weight: 700; letter-spacing: -0.01em; }

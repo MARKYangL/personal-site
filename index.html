@@ -47,7 +47,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="style.css?v=28" />
+  <link rel="stylesheet" href="style.css?v=29" />
 </head>
 <body>
   <header class="bar">
@@ -104,7 +104,10 @@
             </video>
           </a>
           <a href="https://markyangl.github.io/lens/" target="_blank" rel="noopener" aria-label="Lens live demo">
-            <img src="lens.webp" alt="Lens: a lake scene, original on the left and the cartoon filter on the right" width="1200" height="630" loading="lazy" decoding="async" />
+            <video class="demo-video" muted loop playsinline preload="none" poster="lens-poster.webp" width="880" height="496" aria-label="Lens filters on four drawn scenes (a lake, a pixel-art game level, a rainy neon city and a sakura street at dusk), with the original and the effect side by side">
+              <source src="lens.webm" type="video/webm" />
+              <source src="lens.mp4" type="video/mp4" />
+            </video>
           </a>
         </div>
         <div class="feature-body">
@@ -209,6 +212,6 @@
     </div>
   </div>
 
-  <script src="main.js?v=28"></script>
+  <script src="main.js?v=29"></script>
 </body>
 </html>

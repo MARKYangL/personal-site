@@ -182,9 +182,9 @@ function start() {
 }
 
 /* ---------------- Demo video: plays only while visible, never with reduced motion ---------------- */
-const demo = $(".demo-video");
-if (demo && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  new IntersectionObserver(([e]) => (e.isIntersecting ? demo.play().catch(() => {}) : demo.pause()), { threshold: 0.25 }).observe(demo);
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const clipIO = new IntersectionObserver((entries) => entries.forEach((e) => (e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause())), { threshold: 0.25 });
+  $$(".demo-video").forEach((v) => clipIO.observe(v));
 }
 
 /* ---------------- Scroll: reveal / nav highlight ---------------- */
