@@ -1,6 +1,7 @@
 // Builds two PDFs from resume.html:
-//   ../resume.pdf          public, served by the site: LinkedIn, site and GitHub only
-//   Yang_Li_Resume.pdf     private, for applications: adds the line in contact.private.txt
+//   ../resume.pdf          public, served by the site: the template as written (LinkedIn, site and GitHub only)
+//   Yang_Li_Resume.pdf     private, for applications: the contact line also carries contact.private.txt,
+//                          and the first job its city (the parts between <!--contact--> and <!--place--> marks)
 // contact.private.txt (phone | email | city) and the private PDF are git-ignored.
 // Run from anywhere: node resume/build.js   (needs Playwright; the font is Carlito, Calibri-compatible)
 const { chromium } = require("playwright");
@@ -11,9 +12,14 @@ const tpl = fs.readFileSync(path.join(__dirname, "resume.html"), "utf8");
 const link = (url, text) => `<a href="${url}">${text}</a>`;
 const li = link("https://www.linkedin.com/in/yang-li-836444268/", "linkedin.com/in/yang-li-836444268");
 const site = link("https://markyangl.github.io/personal-site/", "markyangl.github.io/personal-site");
-const gh = link("https://github.com/MARKYangL", "github.com/MARKYangL");
 
-const versions = [{ out: path.join(__dirname, "..", "resume.pdf"), contact: `${li} | ${site} | ${gh}`, la: "" }];
+// the template is the public résumé as it stands (it is also served as a page); null leaves a part as written
+const versions = [{ out: path.join(__dirname, "..", "resume.pdf"), contact: null, la: null }];
+const fill = (html, mark, value) => {
+  const re = new RegExp(`<!--${mark}-->[\\s\\S]*?<!--/${mark}-->`);
+  if (!re.test(html)) throw new Error(`resume.html has no <!--${mark}--> part`);
+  return value == null ? html : html.replace(re, value);
+};
 const contactFile = path.join(__dirname, "contact.private.txt");
 if (fs.existsSync(contactFile)) {
   const priv = fs.readFileSync(contactFile, "utf8").trim();
@@ -26,7 +32,7 @@ if (fs.existsSync(contactFile)) {
   const browser = await chromium.launch();
   for (const v of versions) {
     const page = await browser.newPage();
-    await page.setContent(tpl.replace("%%CONTACT%%", v.contact).replace("%%LA%%", v.la), { waitUntil: "load" });
+    await page.setContent(fill(fill(tpl, "contact", v.contact), "place", v.la), { waitUntil: "load" });
     await page.pdf({ path: v.out, format: "Letter", printBackground: true, preferCSSPageSize: true });
     await page.close();
     console.log("wrote", path.relative(process.cwd(), v.out));
