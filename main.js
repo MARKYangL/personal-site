@@ -6,26 +6,21 @@ const DEFAULT_LANG = "en"; // used only if the device language cannot be read
 const CONFIG = {
   name: "Yang Li",
   skills: ["Java", "Python", "JavaScript", "React", "Node.js", "SQL", "PostgreSQL", "MongoDB", "Docker", "Kubernetes", "AWS", "Azure", "GCP", "Jenkins", "Power BI", "TypeScript", "WebGL2", "Cloudflare Workers", "Gemini API"],
-  // link is optional — leave it out and the card has no arrow / is not clickable
+  // link is optional: with one, the title is a link
   projects: [
-    { metric: "99.9%", metricLabel: { en: "uptime", zh: "可用性" },
-      title: { en: "Cloud Microservices Platform", zh: "云端微服务平台" },
+    { title: { en: "Cloud Microservices Platform", zh: "云端微服务平台" },
       desc: { en: "Designed and deployed a scalable microservices architecture on AWS, keeping 99.9% uptime while cutting operational costs by 10%.", zh: "在 AWS 上设计并部署可扩展的微服务架构，保持 99.9% 可用性，同时降低 10% 运维成本。" },
       tags: ["AWS", "Microservices", "Docker"] },
-    { metric: "−20%", metricLabel: { en: "API response time", zh: "API 响应时间" },
-      title: { en: "Full-Stack Web Application", zh: "全栈 Web 应用" },
-      desc: { en: "React front end, Node.js back end and PostgreSQL, with query optimization and caching, shipped through Jenkins CI/CD pipelines.", zh: "基于 React、Node.js 和 PostgreSQL，通过查询优化和缓存缩短响应时间，并用 Jenkins 搭建 CI/CD 持续交付。" },
+    { title: { en: "Full-Stack Web Application", zh: "全栈 Web 应用" },
+      desc: { en: "React front end, Node.js back end and PostgreSQL. Query optimization and caching cut API response time by 20%; shipped through Jenkins CI/CD pipelines.", zh: "基于 React、Node.js 和 PostgreSQL，通过查询优化和缓存把 API 响应时间缩短 20%，并用 Jenkins 搭建 CI/CD 持续交付。" },
       tags: ["React", "Node.js", "PostgreSQL", "Jenkins"] },
-    { metric: "+15%", metricLabel: { en: "processing speed", zh: "处理速度" },
-      title: { en: "Real-Time Imaging for High-Speed Cameras", zh: "高速相机实时图像处理" },
-      desc: { en: "Designed and optimized real-time image processing algorithms and the RESTful APIs that carry high-speed camera data, working closely with hardware engineers.", zh: "为高速相机系统设计并优化实时图像处理算法和图像数据传输的 RESTful API，与硬件工程师紧密协作。" },
+    { title: { en: "Real-Time Imaging for High-Speed Cameras", zh: "高速相机实时图像处理" },
+      desc: { en: "Designed and optimized real-time image processing algorithms (15% faster) and the RESTful APIs that carry high-speed camera data, working closely with hardware engineers.", zh: "为高速相机系统设计并优化实时图像处理算法（处理速度提升 15%）和图像数据传输的 RESTful API，与硬件工程师紧密协作。" },
       tags: ["Python", "Computer Vision", "REST"] },
-    { metric: "+20%", metricLabel: { en: "prediction accuracy", zh: "预测准确率" },
-      title: { en: "AI Data Pipeline", zh: "AI 数据管道" },
+    { title: { en: "AI Data Pipeline", zh: "AI 数据管道" },
       desc: { en: "Integrated AI models into data pipelines, raising prediction accuracy by 20%, and automated data preprocessing to cut manual work by 25%.", zh: "将 AI 模型接入数据管道，预测准确率提升 20%；实现数据预处理自动化，人工工作量减少 25%。" },
       tags: ["Machine Learning", "Data Pipelines", "Automation"] },
-    { metric: "−30%", metricLabel: { en: "ticket resolution time", zh: "工单处理时间" },
-      title: { en: "Workflow Automation", zh: "工作流自动化" },
+    { title: { en: "Workflow Automation", zh: "工作流自动化" },
       desc: { en: "Automated data analysis workflows with Python and Power BI, so support tickets were resolved 30% faster.", zh: "用 Python 和 Power BI 实现数据分析流程自动化，工单处理时间缩短 30%。" },
       tags: ["Python", "Power BI", "Automation"] },
   ],
@@ -37,19 +32,19 @@ const CONFIG = {
     { name: "Traffic Ask", url: "https://markyangl.github.io/traffic-ask/", what: { en: "ask traffic data in plain language", zh: "用自然语言问车流数据" } },
   ],
   timeline: [
-    { time: { en: "Aug 2023 — Present", zh: "2023.08 — 至今" }, title: { en: "Full Stack Engineer · MK Bear Present LTD", zh: "全栈工程师 · MK Bear Present LTD" },
+    { time: { en: "Aug 2023 – Present", zh: "2023.08 – 至今" }, title: { en: "Full Stack Engineer · MK Bear Present LTD", zh: "全栈工程师 · MK Bear Present LTD" },
       desc: { en: "AWS microservices at 99.9% uptime, a React + Node.js web app that raised user engagement by 20%, and PostgreSQL tuning for 25% faster queries.", zh: "负责 AWS 微服务（可用性 99.9%）；开发 React + Node.js Web 应用，用户参与度提升 20%；PostgreSQL 调优使查询提速 25%。" } },
-    { time: { en: "Dec 2021 — Aug 2023", zh: "2021.12 — 2023.08" }, title: { en: "Software Developer · Jin Hui Technology Smart Co., Ltd", zh: "软件开发工程师 · Jin Hui Technology Smart Co., Ltd" },
+    { time: { en: "Dec 2021 – Aug 2023", zh: "2021.12 – 2023.08" }, title: { en: "Software Developer · Jin Hui Technology Smart Co., Ltd", zh: "软件开发工程师 · Jin Hui Technology Smart Co., Ltd" },
       desc: { en: "Remote. Real-time image processing for high-speed camera systems (+15% speed), performance testing, latency optimization and technical documentation.", zh: "远程工作。为高速相机系统开发实时图像处理（处理速度提升 15%），并负责性能测试、延迟优化和技术文档。" } },
-    { time: { en: "Sep 2021 — Nov 2021", zh: "2021.09 — 2021.11" }, title: { en: "Software Developer Intern · Jin Hui Technology", zh: "软件开发实习生 · Jin Hui Technology" },
+    { time: { en: "Sep 2021 – Nov 2021", zh: "2021.09 – 2021.11" }, title: { en: "Software Developer Intern · Jin Hui Technology", zh: "软件开发实习生 · Jin Hui Technology" },
       desc: { en: "Integrated AI models into data pipelines (+20% prediction accuracy) and automated preprocessing, cutting manual work by 25%.", zh: "将 AI 模型接入数据管道（预测准确率提升 20%），并实现数据预处理自动化，人工工作量减少 25%。" } },
-    { time: { en: "Oct 2019 — Aug 2021", zh: "2019.10 — 2021.08" }, title: { en: "Hardware & Software Technician · Self-Employed", zh: "软硬件技术支持 · 自由职业" },
+    { time: { en: "Oct 2019 – Aug 2021", zh: "2019.10 – 2021.08" }, title: { en: "Hardware & Software Technician · Self-Employed", zh: "软硬件技术支持 · 自由职业" },
       desc: { en: "Handled 50+ client requests a day and built Python diagnostic tools that cut troubleshooting time by 40%.", zh: "每天处理 50 多个客户请求；开发 Python 诊断工具，排障时间缩短 40%。" } },
     { time: { en: "2023", zh: "2023" }, title: { en: "Associate's, Software Engineering · Centennial College", zh: "软件工程副学士 · Centennial College" }, desc: { en: "", zh: "" } },
     { time: { en: "2020", zh: "2020" }, title: { en: "Bachelor's, Computer Science · Dalhousie University", zh: "计算机科学学士 · Dalhousie University" }, desc: { en: "", zh: "" } },
   ],
   // Visitor stats (GoatCounter, free & cookie-free). Put your site code here, e.g. "yangli"
-  // after signing up at https://www.goatcounter.com — leave empty to disable.
+  // after signing up at https://www.goatcounter.com; leave empty to disable.
   analytics: { goatcounter: "markli" },
   contact: {
     github: "https://github.com/MARKYangL",
@@ -63,12 +58,11 @@ const I18N = {
     "nav.about": "About", "nav.work": "Highlights", "nav.lab": "Projects", "nav.journey": "Journey", "nav.contact": "Contact",
     "nav.openTerm": "Terminal",
     "hero.tag": "Full-Stack Software Engineer", "hero.cta": "See projects",
-    "hero.sub": "I build scalable cloud systems — from AWS microservices and real-time image pipelines to AI apps.",
+    "hero.sub": "I build cloud systems on AWS, real-time image processing for cameras, and AI apps.",
     "about.title": "About",
-    "about.lead": "I build <em>scalable systems</em> that <em>stay fast</em>.",
-    "about.p1": "Full-stack software engineer with 4 years of experience designing and shipping cloud-based solutions — from distributed microservices on AWS to real-time image processing for high-speed camera systems.",
-    "about.p2": "I care about operational excellence and performance: fewer outages, faster queries, less manual work. On my own I build computer vision on the GPU and AI apps that answer only from real data. I work fluently in both English and Chinese.",
-    "stats.years": "years of experience", "stats.yearsDetail": "Full-stack · Cloud", "stats.langs": "core languages",
+    "about.p1": "I am a full-stack software engineer with 4 years of experience. At work I have designed and shipped distributed microservices on AWS and real-time image processing for high-speed camera systems.",
+    "about.p2": "I care about systems that stay up and stay fast: fewer outages, faster queries, less manual work. On my own I build computer vision on the GPU and AI apps that answer only from real data.",
+    "about.p3": "I work mainly in Java, Python and TypeScript, and fluently in both English and Chinese.",
     "work.title": "Highlights", "work.sub": "Selected team projects I've contributed to.", "journey.title": "Journey", "contact.title": "Contact",
     "contact.linkedin": "Connect on LinkedIn", "resume": "Résumé (PDF)",
     "lab.title": "Side Projects", "lab.sub": "Things I design and build on my own.",
@@ -79,18 +73,17 @@ const I18N = {
     "contact.big": "Open to full-stack and cloud engineering roles.", "contact.note": "LinkedIn is the quickest way to reach me.",
     locale: "en-US",
     title: "Yang Li · Full-Stack Software Engineer",
-    meta: "Yang Li — full-stack software engineer: cloud systems on AWS, real-time computer vision, and AI apps. Projects: Lens, Traffic Watch, Traffic Ask.",
+    meta: "Yang Li, full-stack software engineer: cloud systems on AWS, real-time computer vision, and AI apps. Projects: Lens, Traffic Watch, Traffic Ask.",
   },
   zh: {
     "nav.about": "关于", "nav.work": "亮点", "nav.lab": "个人项目", "nav.journey": "经历", "nav.contact": "联系",
     "nav.openTerm": "终端",
     "hero.tag": "全栈软件工程师", "hero.cta": "查看个人项目",
-    "hero.sub": "专注可扩展的云端系统，涵盖 AWS 微服务、实时图像处理和 AI 应用。",
+    "hero.sub": "我做 AWS 上的云端系统、相机的实时图像处理，以及 AI 应用。",
     "about.title": "关于我",
-    "about.lead": "专注打造<em>可扩展</em>、<em>高性能</em>的系统。",
-    "about.p1": "全栈软件工程师，4 年工作经验，主要负责云端系统的设计与落地：从 AWS 上的分布式微服务，到高速相机的实时图像处理。",
-    "about.p2": "我重视系统的稳定性和性能，追求故障更少、查询更快、人工操作更少。工作之外，我也在做自己的项目：在浏览器里用 GPU 跑计算机视觉，以及一个只依据真实数据作答的 AI 问答应用。中英文均可作为工作语言。",
-    "stats.years": "年开发经验", "stats.yearsDetail": "全栈 · 云端", "stats.langs": "种主力编程语言",
+    "about.p1": "我是全栈软件工程师，有 4 年工作经验。工作中设计并上线过 AWS 上的分布式微服务，也做过高速相机的实时图像处理。",
+    "about.p2": "我重视系统的稳定性和性能，追求故障更少、查询更快、人工操作更少。工作之外，我也在做自己的项目：在浏览器里用 GPU 跑计算机视觉，以及一个只依据真实数据作答的 AI 问答应用。",
+    "about.p3": "主要使用 Java、Python 和 TypeScript，中英文均可作为工作语言。",
     "work.title": "项目亮点", "work.sub": "我参与过的部分团队项目。", "journey.title": "经历", "contact.title": "联系",
     "contact.linkedin": "在 LinkedIn 上联系我", "resume": "简历 (PDF)",
     "lab.title": "个人项目", "lab.sub": "独立设计并开发的项目。",
@@ -101,7 +94,7 @@ const I18N = {
     "contact.big": "正在寻找全栈开发和云计算方向的工作机会。", "contact.note": "在 LinkedIn 上联系我最快。",
     locale: "zh-CN",
     title: "Yang Li · 全栈软件工程师",
-    meta: "Yang Li —— 全栈软件工程师：AWS 云系统、实时计算机视觉和 AI 应用。个人项目：Lens、Traffic Watch、Traffic Ask。",
+    meta: "Yang Li，全栈软件工程师：AWS 云系统、实时计算机视觉和 AI 应用。个人项目：Lens、Traffic Watch、Traffic Ask。",
   },
 };
 
@@ -126,15 +119,7 @@ const langListeners = [];
 
 /* ---------------- Render ---------------- */
 $("#cards").innerHTML = CONFIG.projects
-  .map(
-    (p, i) => `
-  <${p.link ? `a href="${p.link}" target="_blank" rel="noopener"` : "div"} class="card reveal">
-    <div class="metric"><b>${p.metric}</b><span data-proj-metric="${i}"></span></div>
-    <h3 data-proj-title="${i}"></h3>
-    <p data-proj="${i}"></p>
-    <div class="tags">${p.tags.map((t) => `<span>${t}</span>`).join("")}</div>
-  </${p.link ? "a" : "div"}>`
-  )
+  .map((p, i) => `<li><h3>${p.link ? `<a href="${p.link}" target="_blank" rel="noopener" data-proj-title="${i}"></a>` : `<span data-proj-title="${i}"></span>`}</h3><p data-proj="${i}"></p><small>${p.tags.join(" · ")}</small></li>`)
   .join("");
 $("#timeline").innerHTML = CONFIG.timeline
   .map((_, i) => `<li data-tl="${i}"><time></time><h3></h3><p></p></li>`)
@@ -148,7 +133,6 @@ function applyLang() {
   $$("[data-i18n]").forEach((el) => (el.innerHTML = t(el.dataset.i18n)));
   $$("[data-proj]").forEach((el) => (el.textContent = L(CONFIG.projects[el.dataset.proj].desc)));
   $$("[data-proj-title]").forEach((el) => (el.textContent = L(CONFIG.projects[el.dataset.projTitle].title)));
-  $$("[data-proj-metric]").forEach((el) => (el.textContent = L(CONFIG.projects[el.dataset.projMetric].metricLabel)));
   $$("[data-tl]").forEach((li) => {
     const it = CONFIG.timeline[li.dataset.tl];
     li.querySelector("time").textContent = L(it.time);
@@ -177,30 +161,13 @@ function setLang(next) {
 }
 $$("#lang-toggle [data-l]").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.l)));
 
-function start() {
-  $$(".hero .reveal").forEach((el) => el.classList.add("in"));
-}
-
 /* ---------------- Demo video: plays only while visible, never with reduced motion ---------------- */
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const clipIO = new IntersectionObserver((entries) => entries.forEach((e) => (e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause())), { threshold: 0.25 });
   $$(".demo-video").forEach((v) => clipIO.observe(v));
 }
 
-/* ---------------- Scroll: reveal / nav highlight ---------------- */
-const io = new IntersectionObserver(
-  (entries) => entries.forEach((e) => {
-    if (!e.isIntersecting) return;
-    const el = e.target;
-    const siblings = [...el.parentElement.children].filter((c) => c.classList.contains("reveal"));
-    el.style.transitionDelay = Math.min(4, Math.max(0, siblings.indexOf(el))) * 60 + "ms";
-    el.classList.add("in");
-    io.unobserve(el);
-  }),
-  { threshold: 0.15 }
-);
-$$(".reveal").forEach((el) => { if (!el.closest(".hero")) io.observe(el); });
-
+/* ---------------- Scroll: nav highlight ---------------- */
 const navLinks = $$(".bar nav a");
 const navIO = new IntersectionObserver(
   (entries) => entries.forEach((e) => {
@@ -226,11 +193,11 @@ $$("section[id]").forEach((s) => navIO.observe(s));
       sideHead: "Side projects:", teamHead: "Team highlights:",
       help: [["whoami", "who am I"], ["skills", "tech stack"], ["projects", "list projects"], ["contact", "get in touch"], ["github", "open GitHub"], ["neofetch", "system info"], ["date", "current time"], ["lang", "switch language (lang en / lang zh)"], ["matrix", "???"], ["clear", "clear screen"]],
       helpHead: "Available commands:",
-      whoami: "Yang Li — full-stack software engineer. 4 years of scalable cloud systems, plus computer vision and AI side projects.",
+      whoami: "Yang Li, full-stack software engineer. 4 years of cloud systems, plus computer vision and AI side projects.",
       opening: "Opening GitHub…", neo: "Wake up, Neo…",
       sudo: `<span class="p">Permission denied.</span> But we love the curiosity 😎`,
       secret: "🤫 The secret: write more code, attend fewer meetings.",
-      nf: (c) => `command not found: ${c}  — try <b>help</b>`,
+      nf: (c) => `command not found: ${c}. Try <b>help</b>`,
       uptime: "never goes down", langOk: "Language switched to English.",
     },
     zh: {
@@ -238,11 +205,11 @@ $$("section[id]").forEach((s) => navIO.observe(s));
       sideHead: "个人项目：", teamHead: "团队项目亮点：",
       help: [["whoami", "我是谁"], ["skills", "技能栈"], ["projects", "作品列表"], ["contact", "联系方式"], ["github", "打开 GitHub"], ["neofetch", "系统信息"], ["date", "当前时间"], ["lang", "切换语言（lang en / lang zh）"], ["matrix", "？？？"], ["clear", "清屏"]],
       helpHead: "可用命令：",
-      whoami: "Yang Li —— 全栈软件工程师，4 年可扩展云系统经验；个人项目涉及计算机视觉和 AI 应用。",
+      whoami: "Yang Li，全栈软件工程师，4 年云端系统经验；个人项目涉及计算机视觉和 AI 应用。",
       opening: "正在打开 GitHub…", neo: "Wake up, Neo…",
       sudo: `<span class="p">权限不足：</span>但你的好奇心值得表扬 😎`,
       secret: "🤫 秘密是：多写代码，少开会。",
-      nf: (c) => `command not found: ${c}  —— 试试 <b>help</b>`,
+      nf: (c) => `command not found: ${c}，试试 <b>help</b>`,
       uptime: "永不宕机", langOk: "已切换为中文。",
     },
   };
@@ -256,7 +223,7 @@ $$("section[id]").forEach((s) => navIO.observe(s));
       T().sideHead,
       ...CONFIG.side.map((p) => `  <b>${p.name.padEnd(17)}</b> ${L(p.what)}  <a href="${p.url}" target="_blank" rel="noopener">${p.url.replace("https://", "")}</a>`),
       T().teamHead,
-      ...CONFIG.projects.map((p, i) => `  <b>[${i + 1}]</b> ${L(p.title)} <span class="p">${p.metric} ${L(p.metricLabel)}</span>`),
+      ...CONFIG.projects.map((p, i) => `  <b>[${i + 1}]</b> ${L(p.title)} <span class="p">${p.tags.join(" · ")}</span>`),
     ].join("\n"),
     contact: () => `LinkedIn: <b>${CONFIG.contact.linkedin}</b>\nGitHub:   <b>${CONFIG.contact.github}</b>`,
     github: () => { open(CONFIG.contact.github, "_blank"); return T().opening; },
@@ -364,7 +331,6 @@ function matrixRain() {
 console.log("%c Hi there 👋 ", "background:#007AFF;color:#fff;font-size:20px;font-weight:600;padding:6px 12px;border-radius:8px");
 console.log("Found your way here? Press / or try ↑↑↓↓←→←→BA on the page.");
 
-start();
 
 /* ---------------- Visitor stats (only when configured, only on the real site) ---------------- */
 if (CONFIG.analytics.goatcounter && /^https?:$/.test(location.protocol) && !/^(localhost|127\.)/.test(location.hostname)) {
