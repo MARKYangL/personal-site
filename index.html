@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Yang Li · Full-Stack Software Engineer</title>
-  <meta name="description" content="Yang Li — full-stack software engineer: cloud systems on AWS, real-time computer vision, and AI apps. Projects: Lens, Traffic Watch, Traffic Ask." />
+  <meta name="description" content="Yang Li, full-stack software engineer: cloud systems on AWS, real-time computer vision, and AI apps. Projects: Lens, Traffic Watch, Traffic Ask." />
   <meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
   <meta name="google-site-verification" content="S-N3izkc0sChSiwKKndSUGmMzfwKDitJ46cJ1Hd56ko" />
@@ -27,7 +27,7 @@
   <meta name="twitter:description" content="Full-stack software engineer: cloud systems, computer vision and AI apps." />
   <meta name="twitter:image" content="https://markyangl.github.io/personal-site/og.png" />
 
-  <!-- Structured data: helps search engines show "Yang Li — Full-Stack Software Engineer" -->
+  <!-- Structured data: helps search engines show "Yang Li, Full-Stack Software Engineer" -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -47,7 +47,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="style.css?v=32" />
+  <link rel="stylesheet" href="style.css?v=33" />
 </head>
 <body>
   <header class="bar">
@@ -67,10 +67,10 @@
 
   <main id="top">
     <section class="hero">
-      <p class="hero-tag reveal" data-i18n="hero.tag">Full-Stack Software Engineer</p>
-      <h1 class="reveal">Yang Li</h1>
-      <p class="hero-sub reveal" data-i18n="hero.sub">I build scalable cloud systems — from AWS microservices and real-time image pipelines to AI apps.</p>
-      <div class="hero-cta reveal">
+      <p class="hero-tag" data-i18n="hero.tag">Full-Stack Software Engineer</p>
+      <h1>Yang Li</h1>
+      <p class="hero-sub" data-i18n="hero.sub">I build cloud systems on AWS, real-time image processing for cameras, and AI apps.</p>
+      <div class="hero-cta">
         <a href="#lab" class="btn primary" data-i18n="hero.cta">See projects</a>
         <a href="https://www.linkedin.com/in/yang-li-836444268/" target="_blank" rel="noopener" class="btn tinted">LinkedIn ↗</a>
         <a href="resume.pdf" target="_blank" rel="noopener" class="btn tinted" data-i18n="resume">Résumé (PDF)</a>
@@ -78,24 +78,18 @@
     </section>
 
     <section id="about" class="section">
-      <h2 class="reveal" data-i18n="about.title">About</h2>
-      <div class="about-grid">
-        <div class="about-text panel reveal">
-          <p class="lead" data-i18n="about.lead">I build <em>scalable systems</em> that <em>stay fast</em>.</p>
-          <p data-i18n="about.p1"></p>
-          <p data-i18n="about.p2"></p>
-        </div>
-        <div class="stats">
-          <div class="stat reveal"><b>4+</b><span data-i18n="stats.years">years of experience</span><small data-i18n="stats.yearsDetail">Full-stack · Cloud</small></div>
-          <div class="stat reveal"><b>3</b><span data-i18n="stats.langs">core languages</span><small>Java · Python · TypeScript</small></div>
-        </div>
+      <h2 data-i18n="about.title">About</h2>
+      <div class="about-text">
+        <p data-i18n="about.p1"></p>
+        <p data-i18n="about.p2"></p>
+        <p data-i18n="about.p3"></p>
       </div>
     </section>
 
     <section id="lab" class="section">
-      <h2 class="reveal" data-i18n="lab.title">Side Projects</h2>
-      <p class="section-sub reveal" data-i18n="lab.sub">Things I design and build on my own.</p>
-      <article class="feature reveal">
+      <h2 data-i18n="lab.title">Side Projects</h2>
+      <p class="section-sub" data-i18n="lab.sub">Things I design and build on my own.</p>
+      <article class="feature">
         <div class="feature-media">
           <a href="https://markyangl.github.io/lens/traffic.html" target="_blank" rel="noopener" aria-label="Lens traffic camera live demo">
             <video class="demo-video" muted loop playsinline preload="none" poster="traffic-poster.webp" width="880" height="496" aria-label="Simulated traffic: each car is tracked with its speed and plate; a speeding car turns red">
@@ -126,7 +120,7 @@
         </div>
       </article>
       <div class="feature-pair">
-        <article class="feature reveal">
+        <article class="feature">
           <a class="feature-shot" href="https://markyangl.github.io/traffic-watch/" target="_blank" rel="noopener" aria-label="Traffic Watch live page">
             <img src="watch.webp" alt="Traffic Watch dashboard: typical speed by weekday and hour, as a heatmap" width="880" height="495" loading="lazy" decoding="async" />
           </a>
@@ -145,7 +139,7 @@
             </div>
           </div>
         </article>
-        <article class="feature reveal">
+        <article class="feature">
           <a class="feature-shot" href="https://markyangl.github.io/traffic-ask/" target="_blank" rel="noopener" aria-label="Traffic Ask live page">
             <img src="ask.webp" alt="Traffic Ask: the question “What is the typical speed on weekends?” answered with a bar chart and the data query it used" width="880" height="495" loading="lazy" decoding="async" />
           </a>
@@ -167,21 +161,21 @@
     </section>
 
     <section id="work" class="section">
-      <h2 class="reveal" data-i18n="work.title">Highlights</h2>
-      <p class="section-sub reveal" data-i18n="work.sub">Selected team projects I've contributed to.</p>
-      <div class="cards" id="cards"></div>
+      <h2 data-i18n="work.title">Highlights</h2>
+      <p class="section-sub" data-i18n="work.sub">Selected team projects I've contributed to.</p>
+      <ul class="work-list" id="cards"></ul>
     </section>
 
     <section id="journey" class="section">
-      <h2 class="reveal" data-i18n="journey.title">Journey</h2>
-      <ol class="timeline reveal" id="timeline"></ol>
+      <h2 data-i18n="journey.title">Journey</h2>
+      <ol class="timeline" id="timeline"></ol>
     </section>
 
     <section id="contact" class="section contact">
-      <h2 class="reveal" data-i18n="contact.title">Contact</h2>
-      <p class="contact-big reveal" data-i18n="contact.big">Open to full-stack and cloud engineering roles.</p>
-      <p class="contact-note reveal" data-i18n="contact.note">LinkedIn is the quickest way to reach me.</p>
-      <div class="contact-links reveal">
+      <h2 data-i18n="contact.title">Contact</h2>
+      <p class="contact-big" data-i18n="contact.big">Open to full-stack and cloud engineering roles.</p>
+      <p class="contact-note" data-i18n="contact.note">LinkedIn is the quickest way to reach me.</p>
+      <div class="contact-links">
         <a href="https://www.linkedin.com/in/yang-li-836444268/" target="_blank" rel="noopener" class="btn primary"><span data-i18n="contact.linkedin">Connect on LinkedIn</span> ↗</a>
         <a href="https://github.com/MARKYangL" target="_blank" rel="noopener" class="btn tinted">GitHub</a>
         <a href="resume.pdf" target="_blank" rel="noopener" class="btn tinted" data-i18n="resume">Résumé (PDF)</a>
@@ -212,6 +206,6 @@
     </div>
   </div>
 
-  <script src="main.js?v=32"></script>
+  <script src="main.js?v=33"></script>
 </body>
 </html>
